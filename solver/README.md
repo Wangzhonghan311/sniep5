@@ -1,10 +1,10 @@
 # Exact SNIEP₅ solver
 
-Run these commands in the solver directory with Python 3.9 or later, SymPy 1.14.0 and Node.js available.
+Run these commands in the solver directory with Python 3.9 or later, SymPy 1.14.0 and Node.js available. See the [release reproduction instructions](../README.md#exact-algebra-and-rational-spectrum-regression) for the virtual environment setup.
 
 ```sh
 python3 sniep5.py 1000 363 350 -680 -747 --out result.json
-python3 core_solver.py --coeff 1 -8 -863 4439 152046 -1120815 --out core.json
+python3 core_solver.py --coeff 1 -8 -863 4439 152046 -1120815 --out core_result.json
 node exterior_exact.js
 OMP_NUM_THREADS=1 python3 regression.py
 ```
