@@ -12,6 +12,25 @@ reflection assignment and 144 admissible parameter pairs in the non-reflection
 test. The main theorems depend only on `propext`, `Classical.choice`, and
 `Quot.sound`.
 
+## Palomar submission
+
+[`Challenge.lean`](Challenge.lean) states Theorem 1.1, both finite bounds,
+and the three classical results. Its spectrum, algebraic tests, and matrix
+patterns are defined in the statement file. Its imports come from Mathlib.
+[`Solution.lean`](Solution.lean) proves the five corresponding declarations
+from the existing development, whose statement definitions are in
+[`Sniep5/Statement.lean`](Sniep5/Statement.lean). Those definitions and the
+Challenge definitions use the same imports and declaration order so Lean
+elaborates them identically. [`comparator.json`](comparator.json) names
+the declarations and the three permitted axioms. The source, scope, and
+production account are recorded in [`formalization.yaml`](formalization.yaml).
+
+On this branch, `lake build` builds the library, Challenge, Solution, and Audit.
+`bash check_lean4.sh` runs the warning-free build and checks the library's 241
+axiom reports plus all 11 reports in `Audit.lean`, including the five Solution
+proofs. On Linux with Bubblewrap, run `lake comparator` to compare the five
+statements and replay their proofs with the pinned Lean toolchain.
+
 ## Reproduce v2.0.0
 
 This release corresponds to Zenodo DOI `10.5281/zenodo.25075851` and Git tag
@@ -84,4 +103,8 @@ Wang, Zhonghan (2026). *A finite algebraic criterion for the symmetric
 nonnegative inverse eigenvalue problem in dimension five*. Version 2.0.0.
 Zenodo. [10.5281/zenodo.25075851](https://doi.org/10.5281/zenodo.25075851).
 
-[Licenses](LICENSE)
+## Licenses
+
+The Lean formalization and the Python and JavaScript code are licensed under
+[Apache-2.0](LICENSE). The manuscript in `paper/` is licensed under
+[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).

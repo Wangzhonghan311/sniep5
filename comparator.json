@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Sniep5.Palomar.sniep5_global_criterion",
+    "Sniep5.Palomar.sniep5_global_criterion_with_finite_bounds",
+    "Sniep5.Palomar.mcdonald_neumann_ineq_proved",
+    "Sniep5.Palomar.spector_zero_trace_iff_proved",
+    "Sniep5.Palomar.loewy_mcdonald_2004_thm4_proved"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

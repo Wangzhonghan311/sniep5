@@ -56,12 +56,6 @@ def delta_lam (lam : Spec5) : ℝ[X] :=
 
 def S_lam (lam : Spec5) : ℝ[X] := R_lam lam / (t_lam lam ^ 20 * delta_lam lam ^ 29)
 
-def AdmissiblePair (lam : Spec5) (u j : ℝ) : Prop :=
-  0 ≤ u ∧ u < trace5 lam/5 ∧ 0 < j ∧
-    BranchC.PolynomialTest (trace5 lam-5*u) (spectrumCoeff (shiftSpectrum lam u) 2)
-      (spectrumCoeff (shiftSpectrum lam u) 3) (spectrumCoeff (shiftSpectrum lam u) 4)
-      (spectrumCoeff (shiftSpectrum lam u) 5) j
-
 theorem branchC_iff_exists_admissiblePair (lam : Spec5) :
     BranchCCondition lam ↔ ∃ u j, AdmissiblePair lam u j := by
   constructor

@@ -1,5 +1,6 @@
 module
 
+public import Sniep5.Statement
 public import Sniep5.OuterAndShift
 
 @[expose] public section
@@ -79,19 +80,6 @@ theorem tridiagonal3_charpoly (a b c x y : ℝ) :
   ring
 
 namespace BranchR
-
-def Y (rho mu beta q k tau r : ℝ) : ℝ :=
-  let d := q - mu
-  k * (rho + beta) - rho * beta - mu * q + tau * d + 2 * (tau - d) * r - 4 * r^2
-
-def Ar (mu q r : ℝ) : ℝ := 2 * (r + (q - mu))
-
-def F (rho mu beta q k tau r e : ℝ) : ℝ :=
-  let d := q - mu
-  let y := Y rho mu beta q k tau r
-  let A := Ar mu q r
-  A*e^2 + (y + A*(tau - 4*r - d))*e +
-    (-(2*r+d)*y - (tau-2*r)*mu*q + rho*beta*k)
 
 def x2 (mu q e : ℝ) : ℝ := (mu - e) * (q + e)
 noncomputable def y2 (rho mu beta q k tau r e : ℝ) : ℝ :=

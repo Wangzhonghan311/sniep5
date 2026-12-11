@@ -248,12 +248,6 @@ private theorem critSet_subset (ht : 0 ≤ tau) : critSet rho mu beta q k tau �
     exact right_mem_Icc.2 (by positivity)
   · exact hi
 
-/-- A list partition into nonempty, pairwise disjoint cells. -/
-structure CellPartition (cells : List (Set ℝ)) (domain : Set ℝ) : Prop where
-  nonempty : ∀ I ∈ cells, I.Nonempty
-  disjoint : cells.Pairwise Disjoint
-  cover : (⋃ I ∈ cells, I) = domain
-
 theorem CellPartition.subset {cs : List (Set ℝ)} {domain I : Set ℝ}
     (h : CellPartition cs domain) (hI : I ∈ cs) : I ⊆ domain := by
   rw [← h.cover]
@@ -481,17 +475,6 @@ theorem cells_signTest_invariant (ht : 0 ≤ tau) {I : Set ℝ}
     hYr.nonneg, hB.nonpos, hBr.nonneg, hBy.nonpos, hC.nonneg, hC.nonpos, hU.nonneg, hU.nonpos,
     hD.nonneg]
 
-/-- A partition of the search interval with at most 43 cells on which the test is constant. -/
-def SignCells43 (tau : ℝ) (test : ℝ → Prop) : Prop :=
-  ∃ cs : List (Set ℝ), cs.length ≤ 43 ∧ CellPartition cs (Icc 0 (tau / 2)) ∧
-    ∀ I ∈ cs, ∀ r₁ ∈ I, ∀ r₂ ∈ I, test r₁ ↔ test r₂
-
-/-- At most 43 samples in the closed search interval suffice to decide existence. -/
-def Sampling43 (tau : ℝ) (test : ℝ → Prop) : Prop :=
-  ∃ samples : Finset ℝ, samples.card ≤ 43 ∧
-    (∀ r ∈ samples, r ∈ Icc 0 (tau / 2)) ∧
-    ((∃ r : ℝ, test r) ↔ ∃ r ∈ samples, test r)
-
 theorem sign_cells_43 (ht : 0 ≤ tau) : SignCells43 tau (SignTest rho mu beta q k tau) :=
   ⟨cells _ _ _ _ _ _, cells_length_le _ _ _ _ _ _, cells_partition _ _ _ _ _ _ ht,
     fun _ hI _ hr₁ _ hr₂ => cells_signTest_invariant _ _ _ _ _ _ ht hI hr₁ hr₂⟩
@@ -524,14 +507,6 @@ theorem finite_sampling_43 (ht : 0 ≤ tau) : Sampling43 tau (SignTest rho mu be
       exact (cells_signTest_invariant rho mu beta q k tau ht hI hrI (hsample J)).1 hr
     · rintro ⟨r, _, hr⟩
       exact ⟨r, hr⟩
-
-/-- The sign test for one of the four assignments in `BranchRCondition`. -/
-def AssignmentSignTest (lam : Spec5) (swapPositive swapNegative : Bool) (r : ℝ) : Prop :=
-  let mu := if swapPositive then lam 2 else lam 1
-  let beta := if swapPositive then lam 1 else lam 2
-  let q := -(if swapNegative then lam 4 else lam 3)
-  let k := -(if swapNegative then lam 3 else lam 4)
-  SignTest (lam 0) mu beta q k (trace5 lam) r
 
 end BranchR
 

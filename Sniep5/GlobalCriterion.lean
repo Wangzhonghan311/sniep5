@@ -50,13 +50,6 @@ theorem outer_sufficiency {lam : Spec5} (ho : IsOrdered5 lam) (hp : PerronCondit
     (by dsimp [b]; ring)).realizes
   simp only [factors_cons,factors_nil,mul_one,spectrum_five]; ring
 
-def Sniep5Criterion (lam : Spec5) : Prop :=
-  PerronCondition lam ∧ 0 ≤ trace5 lam ∧ 0 ≤ lam 0 + lam 2 + lam 3 ∧
-    if trace5 lam = 0 then SpectorCondition lam
-    else if lam 2 ≤ trace5 lam then True
-    else SpectorCondition (shiftSpectrum lam (trace5 lam / 5)) ∨
-      BranchRCondition lam ∨ BranchCCondition lam
-
 theorem IsOrdered5.shift {lam : Spec5} (ho : IsOrdered5 lam) (u : ℝ) :
     IsOrdered5 (shiftSpectrum lam u) :=
   ⟨sub_le_sub_right ho.1 _, sub_le_sub_right ho.2.1 _,

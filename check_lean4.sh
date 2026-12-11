@@ -9,10 +9,11 @@ trap 'rm -f "$VERIFY_LOG" "$AUDIT_LOG"' EXIT
 export VERIFY_LOG AUDIT_LOG
 
 echo "=== 1. lake build ==="
-lake --wfail --log-level=warning build Sniep5 Audit
+lake --wfail --log-level=warning build
 echo "PASS: lake build completed with 0 errors and 0 warnings."
 
 python3 - <<'PY'
+import json
 import os
 import re
 from pathlib import Path
@@ -152,7 +153,34 @@ try:
         paths.extend(Path(directory) / name for name in filenames if name.endswith(".lean"))
     if not paths:
         raise SystemExit("FAIL: no project Lean files found")
-    hits = [hit for path in sorted(paths) for hit in scan_source(path)]
+    challenge = Path("Challenge.lean")
+    challenge_lines = challenge.read_text(encoding="utf-8").splitlines()
+    allowed_sorries = {
+        f"{challenge}:{n}: sorry"
+        for n, line in enumerate(challenge_lines, start=1)
+        if line.endswith(":= by sorry") or line == "set_option warn.sorry false"
+    }
+    theorem_count = len(json.loads(Path("comparator.json").read_text())["theorem_names"])
+    if sum(line.endswith(":= by sorry") for line in challenge_lines) != theorem_count:
+        raise SystemExit("FAIL: expected one Challenge proof placeholder per compared theorem")
+    if len(challenge_lines) > 300 or challenge.stat().st_size > 32 * 1024:
+        raise SystemExit("FAIL: Challenge exceeds Palomar's warning-free size limits")
+
+    hits = []
+    for path in sorted(paths):
+        if path.is_symlink() or not path.is_file():
+            raise SystemExit(f"FAIL: {path} is not a regular Lean source file")
+        source = path.read_bytes()
+        if not source.startswith(b"module\n"):
+            raise SystemExit(f"FAIL: {path} must start with a module header")
+        line_count = source.count(b"\n") + bool(source and not source.endswith(b"\n"))
+        if line_count > 10_000:
+            raise SystemExit(f"FAIL: {path} has {line_count} physical lines")
+        hits.extend(
+            (token, location)
+            for token, location in scan_source(path)
+            if path != challenge or location not in allowed_sorries
+        )
 except (OSError, ValueError) as error:
     raise SystemExit(f"FAIL: {error}") from error
 
@@ -160,7 +188,7 @@ blocked = [location for token, location in hits if token in forbidden]
 if blocked:
     print(*blocked, sep="\n")
     raise SystemExit("FAIL: found forbidden Lean tokens")
-print(f"PASS: 0 forbidden tokens across {len(paths)} project Lean files")
+print(f"PASS: {len(paths)} module headers and line limits, {theorem_count} expected Challenge placeholders, 0 forbidden tokens")
 
 print("=== 3. custom axiom declaration scan ===", flush=True)
 axioms = [location for token, location in hits if token == "axiom"]
@@ -238,18 +266,21 @@ if ! lake env lean Audit.lean > "$AUDIT_LOG" 2>&1; then
   exit 1
 fi
 python3 - <<'PY'
+import json
 import os
 import re
 from pathlib import Path
 
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 required = {
+    "Sniep5.Audit.realizableSpec5_eq",
     "Sniep5.sniep5_global_criterion",
     "Sniep5.sniep5_global_criterion_with_finite_bounds",
     "Sniep5.mcdonald_neumann_ineq_proved",
     "Sniep5.spector_zero_trace_iff_proved",
     "Sniep5.loewy_mcdonald_2004_thm4_proved",
 }
+required.update(json.loads(Path("comparator.json").read_text())["theorem_names"])
 audit_src = Path("Audit.lean").read_text(encoding="utf-8")
 expected_checks = len(re.findall(r"^[ \t]*#check\b", audit_src, re.MULTILINE))
 expected_axioms = set(re.findall(r"^[ \t]*#print[ \t]+axioms[ \t]+(\S+)", audit_src, re.MULTILINE))
@@ -284,7 +315,7 @@ if len(check_headers) != expected_checks:
     raise SystemExit(f"FAIL (Audit.lean): expected {expected_checks} #check outputs, saw {len(check_headers)}:\n{rem}")
 if seen != expected_axioms:
     raise SystemExit(f"FAIL (Audit.lean): axiom report mismatch: missing={sorted(expected_axioms - seen)}, extra={sorted(seen - expected_axioms)}")
-print(f"PASS: Audit.lean verified {len(seen)} headline theorems in {{propext, Classical.choice, Quot.sound}}.")
+print(f"PASS: Audit.lean verified {len(seen)} declarations in {{propext, Classical.choice, Quot.sound}}.")
 PY
 
 echo "PASS: check_lean4.sh completed cleanly."

@@ -1,5 +1,6 @@
 module
 
+public import Sniep5.Statement
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.LinearAlgebra.Matrix.Block
@@ -17,42 +18,6 @@ open scoped BigOperators
 section Universal
 
 variable {R : Type*} [CommRing R]
-
-def D0 (j t : R) : R := 6 * j + t
-def G0 (j t : R) : R := 4 * D0 j t
-def v0 (half j t : R) : R := j + t * half
-def Zn (half j t e2 e3 : R) : R := 4 * t * j * v0 half j t - 2 * t^3 + 8*t*e2 - 12*e3
-def pn (half j t e2 e3 : R) : R := t^2 * D0 j t - Zn half j t e2 e3
-def Nn (half j t e2 e3 : R) : R := 4*j^2 * D0 j t - Zn half j t e2 e3
-def Bn (half third j t e2 e3 : R) : R :=
-  (pn half j t e2 e3 - G0 j t * e2 - 2 * G0 j t * j * v0 half j t) * third
-def Xn (half third j t e2 e3 e4 : R) : R :=
-  let B := Bn half third j t e2 e3
-  let G := G0 j t
-  let v := v0 half j t
-  (B + G*j*v)^2 - Zn half j t e2 e3 * G * v^2 - pn half j t e2 e3 * B + B^2 - e4*G^2
-def dn (half third j t e2 e3 e4 : R) : R :=
-  let B := Bn half third j t e2 e3
-  let N := Nn half j t e2 e3
-  (B + N) * (B*N + Xn half third j t e2 e3 e4)
-def Jn (half third j t e2 e3 e4 : R) : R :=
-  dn half third j t e2 e3 e4 + 2 * Bn half third j t e2 e3 *
-    (Xn half third j t e2 e3 e4 - Nn half j t e2 e3 ^ 2)
-
-/-- The constants `half` and `third` can be interpreted in any coefficient ring.
-The trace identities below hold even before imposing their inverse relations. -/
-def Hn (half third j t e2 e3 e4 e5 : R) : R :=
-  let G := G0 j t
-  let Z := Zn half j t e2 e3
-  let N := Nn half j t e2 e3
-  let B := Bn half third j t e2 e3
-  t*N*(e5*G^2 - B*t*(B+N))*G - 4*B*Z*(Xn half third j t e2 e3 e4 - N^2) -
-    dn half third j t e2 e3 e4 * (t*j*G + 2*Z)
-
-def Kn (half third j t e2 e3 e4 : R) : R :=
-  pn half j t e2 e3 * Jn half third j t e2 e3 e4 ^ 2 -
-    2 * Bn half third j t e2 e3 * Xn half third j t e2 e3 e4 * t^2 *
-      dn half third j t e2 e3 e4 * G0 j t
 
 theorem Hn_trace_factor (half third j t e2 e3 e4 e5 : R) :
     let Z := Zn half j t e2 e3

@@ -1,4 +1,6 @@
-import Sniep5.GlobalCriterion
+module
+
+public import Solution
 
 /-!
 Standalone referee verification entry point for SNIEP_5.
@@ -10,7 +12,7 @@ and internal proofs of the three classical pillars.
 open Sniep5 Matrix Polynomial
 
 -- 1. Definitional check (LHS): RealizableSpec5 matches Mathlib's matrix spectrum definition verbatim.
-example (lam : Fin 5 → ℝ) :
+public theorem Sniep5.Audit.realizableSpec5_eq (lam : Fin 5 → ℝ) :
     RealizableSpec5 lam =
       (∃ A : Matrix (Fin 5) (Fin 5) ℝ,
         A.IsSymm ∧ (∀ i j, 0 ≤ A i j) ∧ A.charpoly = ∏ i : Fin 5, (X - C (lam i))) := by
@@ -24,9 +26,15 @@ example (lam : Fin 5 → ℝ) :
 #check Sniep5.spector_zero_trace_iff_proved
 #check Sniep5.loewy_mcdonald_2004_thm4_proved
 
--- 3. Pure-kernel axiom audit (expect only subsets of {propext, Classical.choice, Quot.sound}).
+-- 3. Kernel axiom audit of this file's theorem, the original theorems, and the registry proofs.
+#print axioms Sniep5.Audit.realizableSpec5_eq
 #print axioms Sniep5.sniep5_global_criterion
 #print axioms Sniep5.sniep5_global_criterion_with_finite_bounds
 #print axioms Sniep5.mcdonald_neumann_ineq_proved
 #print axioms Sniep5.spector_zero_trace_iff_proved
 #print axioms Sniep5.loewy_mcdonald_2004_thm4_proved
+#print axioms Sniep5.Palomar.sniep5_global_criterion
+#print axioms Sniep5.Palomar.sniep5_global_criterion_with_finite_bounds
+#print axioms Sniep5.Palomar.mcdonald_neumann_ineq_proved
+#print axioms Sniep5.Palomar.spector_zero_trace_iff_proved
+#print axioms Sniep5.Palomar.loewy_mcdonald_2004_thm4_proved
