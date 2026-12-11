@@ -6,3 +6,7 @@
 *.out
 *.toc
 .DS_Store
+solver/results/
+solver/result.json
+solver/core_result.json
+solver/dyadic_results.json
