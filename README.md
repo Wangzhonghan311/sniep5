@@ -16,6 +16,7 @@ test. The main theorems depend only on `propext`, `Classical.choice`, and
 
 This release corresponds to Zenodo DOI `10.5281/zenodo.25075851` and Git tag
 `v2.0.0` (`abf426a757ac9c5b76e269ff63768b985b204bc5`).
+The commands below use a Bash-compatible shell on macOS or Linux.
 
 ```sh
 git clone --branch v2.0.0 https://github.com/Wangzhonghan311/sniep5.git sniep5-v2.0.0
@@ -41,6 +42,7 @@ bash check_lean4.sh
 ```
 
 The first run fetches Lean `v4.37.0-rc2` and the pinned Mathlib dependencies.
+Allow several gigabytes for the downloaded Mathlib cache and build files.
 The pins are in [`lean-toolchain`](lean-toolchain) and
 [`lake-manifest.json`](lake-manifest.json). The script builds the project, scans
 for trust escapes, and checks the axiom lists of 241
@@ -57,10 +59,10 @@ The expected dependency list is limited to `propext`, `Classical.choice`, and
 
 ### Exact algebra and rational-spectrum regression
 
-Use Python 3 with `venv` and Node.js. The release CI uses Python 3.12 and Node.js
-20. Run this block from the Git checkout root or the Zenodo archive root, where
-`requirements.txt` and `verify_algebra.py` are located. From the Zenodo `lean4/`
-directory, run `cd ..` first.
+For the same environment as the release CI, use Python 3.12 with `venv` and
+Node.js 20. Run this block from the Git checkout root or the Zenodo archive
+root, where `requirements.txt` and `verify_algebra.py` are located. From the
+Zenodo `lean4/` directory, run `cd ..` first.
 
 ```sh
 python3 -m venv .venv
