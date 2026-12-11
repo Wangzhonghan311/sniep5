@@ -9,6 +9,16 @@ node exterior_exact.js
 OMP_NUM_THREADS=1 python3 regression.py
 ```
 
+For negative fractions, place `--` before the five eigenvalues so that the CLI
+reads values such as `-169/310` as positional arguments. Put options such as
+`--out` before `--`.
+
+```sh
+python3 sniep5.py --out result.json -- 1 2/5 2/5 -169/310 -9/10
+```
+
+This example prints `RESULT SAT R`.
+
 ## Entry points and guards
 
 `sniep5.py` takes five rational eigenvalues as integers, fractions or finite decimal strings. It applies the necessary conditions, trace-zero and outer tests, followed in the strict low-trace region by the Z, R and C branches of Theorem 1.1. The R test checks up to 43 sign cells per assignment, including root points. A rational parameter can give a radical matrix. For an algebraic parameter the defining polynomial, isolating interval, allocation and choice of quadratic root specify the witness.
