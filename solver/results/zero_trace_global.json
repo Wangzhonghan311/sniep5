@@ -1,0 +1,13 @@
+{
+  "spectrum": [
+    "4",
+    "-1",
+    "-1",
+    "-1",
+    "-1"
+  ],
+  "scope": "SNIEP5 Theorem 1.1, rational eigenvalues",
+  "status": "SAT",
+  "branch": "zero_trace",
+  "matrix_generator": "not implemented; classical zero-trace theorem"
+}

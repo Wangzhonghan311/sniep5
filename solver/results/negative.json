@@ -1,0 +1,33 @@
+{
+  "status": "UNSAT_TEMPLATE",
+  "scope": "C template only",
+  "charpoly": [
+    "1",
+    "-3",
+    "-16903",
+    "256907",
+    "69163206",
+    "-2282390600"
+  ],
+  "projection": "quotient144_plus_delta",
+  "records": [
+    {
+      "status": "UNSAT_FIBER",
+      "method": "general_gcd_hermite",
+      "raw_gcd_degree": 0,
+      "gcd_degree": 0,
+      "admissible_roots": 0,
+      "gcd": "1",
+      "u_interval": [
+        "0",
+        "0"
+      ],
+      "u_polynomial_desc": [
+        "1",
+        "0"
+      ],
+      "factor_degree": 1
+    }
+  ],
+  "seconds": 7.1683
+}

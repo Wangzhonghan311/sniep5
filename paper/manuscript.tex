@@ -1,0 +1,788 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\spec}{\operatorname{spec}}
+\title{A finite algebraic criterion for the symmetric nonnegative inverse eigenvalue problem in dimension five}
+\hypersetup{pdfauthor={Zhonghan Wang},pdftitle={A finite algebraic criterion for the symmetric nonnegative inverse eigenvalue problem in dimension five}}
+\author{Zhonghan Wang\thanks{Independent Researcher. Email: \texttt{wangzhonghan0311@gmail.com}.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a complete finite algebraic characterization of the spectra of entrywise nonnegative real symmetric matrices of order five. In the nontrivial positive low-trace region, the criterion consists of a trace-zero shift, four univariate reflection-symmetric cycle tests (each partitioned into at most 43 sign-invariant cells), and a finite algebraic test for a non-reflection-symmetric cycle. The proof uses the extreme-support theorem of Loewy and McDonald, a second-order isospectral positivity argument valid at repeated eigenvalues, and explicit elimination of the remaining complementary commuting pairs. The raw resultant has degree 251, and removing resultant multiplicity attributable to inadmissible roots yields an upper bound of 144 distinct admissible parameter pairs; a fiber where the removed multiplicity is positive can still contain an admissible pair. Together with internal first-principles proofs of the McDonald--Neumann inequality, Spector's trace-zero characterization, and the Loewy--McDonald extreme-support theorem, the realizability equivalence and both finite bounds are formally verified in Lean~4 and Mathlib using only standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorry} and zero custom axioms.
+\end{abstract}
+{\small\linespread{0.94}\selectfont\tableofcontents}
+\clearpage
+\section{Statement of the criterion}
+Throughout, ``nonnegative'' and ``positive'' refer to entries, not quadratic forms. Let $\lambda_1\geq\cdots\geq\lambda_5$ be real, $\rho=\lambda_1$, and $\tau=\sum_i\lambda_i$. Let $\mathcal E$ be the set of realizable lists, with all permutations allowed. Write $e_k$ for the elementary symmetric polynomials, so a monic quintic has coefficients $1,-e_1,e_2,-e_3,e_4,-e_5$.
+
+\begin{theorem}[Global algebraic criterion]\label{thm:global}
+The following tests characterize membership in $\mathcal E$. Apply all four rejection tests in Step~1 before considering any acceptance in Steps~2--4.
+\begin{enumerate}
+\item Reject if any of $\rho\geq0$, $\rho\geq-\lambda_5$, $\tau\geq0$, or $\rho+\lambda_3+\lambda_4\geq0$ fails.
+\item If $\rho=0$, the zero matrix realizes the list. For $\tau=0$, Spector's criterion requires
+$\rho\geq0$, $\rho\geq-\lambda_5$, $\lambda_2+\lambda_5\leq0$, and $\sum_i\lambda_i^3\geq0$.
+Here $\lambda_2+\lambda_5\leq0$ is equivalent to $\rho+\lambda_3+\lambda_4\geq0$. Accept exactly when these conditions hold.
+\item If $\tau>0$ and $\lambda_3\leq\tau$, accept.
+\item In the remaining region $\lambda_3>\tau>0$, accept exactly when at least one of the following succeeds:
+\begin{description}
+\item[Z.] The list $\mu_i=\lambda_i-\tau/5$ satisfies $\mu_1\geq0$, $\mu_1\geq-\mu_5$, $\mu_2+\mu_5\leq0$, and $\sum_i\mu_i^3\geq0$.
+\item[R.] One of the four univariate tests in Section~\ref{sec:R} succeeds.
+\item[C.] For some real $u\in[0,\tau/5)$ and $j>0$, the two polynomial equations and seven strict inequalities of Section~\ref{sec:C} hold, using the coefficients of $\prod_i(x-\lambda_i+u)$.
+\end{description}
+Each R test requires at most 43 sign cells. The C test has at most 144 distinct admissible pairs $(u,j)$ after removing resultant multiplicity attributable to inadmissible roots (Section~\ref{sec:projection}). A fiber with $\delta(u)=0$ can still contain admissible solutions with $D_0=6j+t>0$ and must be tested whenever the quotient $S_\lambda(u)$ vanishes there.
+\end{enumerate}
+The mathematical criterion permits arbitrary real inputs. Exact computation requires a representation that supports exact coefficient arithmetic and real-root sign determination (in particular rational or real algebraic inputs).
+\end{theorem}
+
+The finite bound in the final clause concerns pairs, not matrices or the number of arithmetic operations. The sufficiency of the tests does not require any criticality assumption on a reconstructed matrix. The necessity is established by a maximal common downward shift and a classification of its extreme realizations. In the broader literature on order-five inverse eigenvalue problems---establishing the strict separation between the real and symmetric problems~\cite{JLL}, Laffey's extreme-matrix framework~\cite{Laffey}, the Soules and trace-zero reductions~\cite{MN,LM,Spector}, necessary conditions~\cite{LS,LS21,JKS}, symmetric Guo perturbation theory~\cite{Smigoc}, and repeated-pair boundary characterizations~\cite{Petkov}---Theorem~\ref{thm:global} closes the general five-tuple case. Moreover, as detailed in Section~\ref{sec:computations}, both Theorem~\ref{thm:global} (including the 43-cell and 144-pair bounds) and internal first-principles proofs of the classical inputs~\cite{MN,Spector,LM} have been formally verified in Lean~4 using only standard axioms.
+
+\section{Classical inputs and the outer region}\label{sec:classic}
+We use the Perron--Frobenius theorem, eigenvalue interlacing and Weyl's eigenvalue inequalities. In order five the McDonald--Neumann necessary inequality~\cite{MN} is $\lambda_1+\lambda_3+\lambda_4\geq0$, including reducible matrices (see~\cite{LM,LS}). For an ordered list of trace zero, Spector's criterion~\cite[Theorem~3]{Spector} gives realizability exactly when the Perron inequalities $\lambda_1\geq0$, $\lambda_1\geq-\lambda_5$, the inequality $\lambda_2+\lambda_5\leq0$, and $\sum_i\lambda_i^3\geq0$ hold. The trace identity gives $\lambda_2+\lambda_5=-(\lambda_1+\lambda_3+\lambda_4)$.
+
+We recall the extreme-support theorem \cite[Theorem 4]{LM}, also stated in \cite[Section 2, Theorem 2]{LS}. A symmetric extreme spectrum is realizable, but no positive common downward shift is realizable by a symmetric nonnegative matrix. Normalize its largest eigenvalue to one. Put
+\[
+ c=(1,1,1,-1,-1),\quad d=(1,1,0,-1,-1),\quad e=(1,0,0,0,-1),
+\]
+\[
+ i=(1,1/2,1/2,-1,-1),\qquad l=(1,0,0,-1/2,-1/2).
+\]
+Let $U=\operatorname{conv}\{c,d,e,i,l\}$ and remove the two faces omitting $i$ and $c$, respectively, to obtain $U_1$. The theorem restricts an extreme realization of a list in $U_1$, up to permutation, to the patterns
+\[
+ \begin{pmatrix}+&+&+&0&0\\+&0&0&+&+\\+&0&+&0&+\\0&+&0&*&+\\0&+&+&+&0\end{pmatrix},\qquad
+ \begin{pmatrix}+&+&+&0&0\\+&*&0&0&+\\+&0&0&+&0\\0&0&+&*&+\\0&+&0&+&*\end{pmatrix}.
+\]
+Here $+$ requires a strictly positive entry and $*$ permits zero. The first pattern is called H; the second has a complete positive-weight cycle of length five as its off-diagonal graph. This theorem does not assert that arbitrary interior realizations have these patterns, and no simplicity of the spectrum is assumed.
+
+For completeness, the outer sufficient region has a direct construction. If $A,B$ are real symmetric nonnegative matrices with nonnegative unit Perron vectors $v,w$ and Perron roots $a,b$, then the block matrix
+\[
+ \begin{pmatrix} A&c v w^T\\c wv^T&B\end{pmatrix}
+\]
+retains the remaining roots and replaces $a,b$ by the roots of $\begin{psmallmatrix}a&c\\c&b\end{psmallmatrix}$. To obtain $p\geq q$ with $p+q=a+b$ and $q\leq a,b\leq p$, use $c=\sqrt{(p-a)(p-b)}$. Indeed the two-dimensional span of the selected Perron vectors is invariant and its orthogonal complement retains the original action. A list $(p,\nu_1,\ldots,\nu_m)$ with $p\geq0\geq\nu_i$ and nonnegative sum is realized inductively: remove the last root $q\leq0$, realize $(p+q,\nu_1,\ldots,\nu_{m-1})$, and couple with a zero scalar using $c=\sqrt{-pq}$.
+
+For four roots $p\geq q\geq r\geq s$ satisfying $p\geq|s|$ and nonnegative sum, if $s\geq0$ use a diagonal matrix; if $r\geq0>s$, use $(p,s)$ and the scalars $q,r$; if $q\leq0$, apply the preceding induction. Otherwise $q>0>r\geq s$; set $a=\max(q,-s)$ and $b=p+q-a$. Then $a,b\in[q,p]$, $a+s,b+r\geq0$, and coupling the blocks $(a,s),(b,r)$ yields the desired roots.
+For five roots satisfying the first test and $\lambda_3\leq\tau$, if $\lambda_3\geq0$, use the four-root construction on $(\lambda_1,\lambda_2,\lambda_4,\lambda_5)$ and append $\lambda_3$. If $\lambda_2\leq0$, use the one-positive-root induction. Otherwise $\lambda_2>0>\lambda_3$; set $a=\max(\lambda_2,-\lambda_3-\lambda_4)$, $b=\lambda_1+\lambda_2-a$. The McDonald--Neumann inequality gives $a\leq\lambda_1$, and the trace and Perron inequalities give $b\geq-\lambda_5$; also $a,b\in[\lambda_2,\lambda_1]$. Couple the realizations of $(a,\lambda_3,\lambda_4)$ and $(b,\lambda_5)$. This proves the outer sufficiency, including the equality cases. The construction is a classical Fiedler-type coupling \cite{Fiedler}.
+
+\section{Extreme realizations and isospectral positivity}\label{sec:extreme}
+\begin{lemma}[Maximal shift]\label{lem:shift}
+If $\lambda\in\mathcal E$ and $\lambda_3>\tau>0$, there is a maximal $u_*\in[0,\tau/5]$ such that $\mu=\lambda-u_*\mathbf1\in\mathcal E$. If its trace is positive, $\mu$ is extreme and its normalized list belongs to $U_1$.
+\end{lemma}
+\begin{proof}
+The shift set is nonempty and closed: realizing matrices along a convergent sequence have uniformly bounded Frobenius norms, since their squared norms equal the sums of squared roots. A convergent subsequence preserves symmetry, entrywise nonnegativity, and the characteristic polynomial. The maximal element therefore exists. At positive trace, maximality is precisely symmetric extremality. The shifted third root exceeds the shifted trace since their difference is $\lambda_3-\tau+4u_*$. Since $\rho=\lambda_1\geq\lambda_3>\tau>0$, the original Perron root is positive. At every shift $u$ of positive trace the largest shifted root is at least the positive mean $(\tau-5u)/5$. Normalize by this largest root so that $\mu_1=1$ and let $s=\tr\mu$. The barycentric weights for $(c,d,e,i,l)$ are
+\[ s,\quad \mu_2-\mu_3,\quad \mu_4-\mu_5,\quad 2(\mu_3-s),\quad 2(1+\mu_5). \]
+They are nonnegative, sum to one, and direct substitution recovers the normalized list. The weights of $c$ and $i$ are strictly positive, so neither removed face contains it. This checks the precise domain of the extreme-support theorem.
+\end{proof}
+
+\begin{lemma}[Complementary certificate and second-order positivity]\label{lem:positive}
+Let $M$ be nonnegative symmetric. If no strictly positive symmetric matrix is isospectral with $M$, there is a nonzero nonnegative symmetric $Y$ with $MY=YM$ and $M\circ Y=0$. Let $\mathcal Z$ be the symmetric matrices supported on the zero entries of $M$ and $\Pi$ the orthogonal projection onto $\mathcal Z$ for the trace inner product $\langle A,B\rangle=\tr(A^T B)$. This equals $\tr(AB)$ for symmetric $A,B$ and $-\tr(AB)$ for skew-symmetric $A,B$. Put $\mathcal C(K)=\Pi[M,K]$ for skew-symmetric $K$. For skew-symmetric $K,L$ define $\mathcal B(K,L)=\tr([M,K][Y,L])$. If $\ker\mathcal C^*=\RR Y$ and there is a skew-symmetric $K$ with $\mathcal C(K)=0$ and
+\[ \mathcal B(K,K)=\tr([M,K][Y,K])<0, \]
+then $M$ is orthogonally similar to a strictly positive matrix.
+\end{lemma}
+\begin{proof}
+If $\operatorname{im}\mathcal C$ contains a vector strictly positive at each independent zero position, the exponential conjugation $e^{-\epsilon K}Me^{\epsilon K}$ is positive for sufficiently small positive $\epsilon$. Otherwise separation of this subspace and the open positive orthant gives a nonzero nonnegative $Y\in\mathcal Z$ orthogonal to the image. Cyclicity of trace gives $[M,Y]=0$. This is also the complementary certificate of Laffey as stated in \cite[Theorem 1]{LS}.
+For the second assertion put $N=[[M,K],K]/2$, so $\langle Y,N\rangle=-\mathcal B(K,K)/2>0$. Choose $V\in\mathcal Z$ strictly positive on all zero positions, scaled so that $\langle Y,V\rangle=\langle Y,N\rangle$. Because $\operatorname{im}\mathcal C=Y^\perp$ in $\mathcal Z$, choose skew-symmetric $L$ with $\mathcal C(L)=V-\Pi N$. Then
+\[
+ e^{-\epsilon K-\epsilon^2 L}Me^{\epsilon K+\epsilon^2 L}
+ =M+\epsilon[M,K]+\epsilon^2([M,L]+N)+O(\epsilon^3).
+\]
+Each originally zero entry has positive second-order coefficient, and positive entries remain positive. The conjugation is orthogonal. No eigenvalue differences have been divided by. Moreover a strictly positive realization gives an interior point of $\mathcal E$ by fixing its orthogonal eigenbasis and perturbing all five roots, including when some roots are repeated.
+\end{proof}
+
+\section{Exclusion of the H pattern}\label{sec:H}
+\begin{proposition}\label{prop:H}
+A standard H realization with a nonzero nonnegative complementary commuting certificate satisfies $\lambda_3(M)\leq\tr M$.
+\end{proposition}
+\begin{proof}
+Index vertices from $0$. If $0',\ldots,4'$ label the rows of the H pattern in Section~\ref{sec:classic}, reorder its rows and columns as $(1',2',3',0',4')$ and label them $(0,1,2,3,4)$ in that order. The complement path then gives
+\[
+ M=\begin{pmatrix}0&0&a&b&c\\0&p&0&d&e\\a&0&h&0&f\\b&d&0&r&0\\c&e&f&0&0\end{pmatrix},\quad
+ Y=\begin{pmatrix}q_0&v_0&0&0&0\\v_0&0&v_1&0&0\\0&v_1&k&v_2&0\\0&0&v_2&0&v_3\\0&0&0&v_3&q_4\end{pmatrix}.
+\]
+All displayed Latin entries of $M$ other than $h\geq0$ are positive; the entries of $Y$ are nonnegative and $hk=0$. The ten upper-triangular entries of $[M,Y]$ are
+\begin{align*}
+ &av_1-pv_0,\quad a(k-q_0)+bv_2,\quad av_2+cv_3-bq_0-dv_0,\\
+ &bv_3-ev_0+c(q_4-q_0),\quad -av_0+dv_2+(p-h)v_1,\quad ev_3-bv_0,\\
+ &dv_3+eq_4-cv_0-fv_1,\quad -dv_1+fv_3+(h-r)v_2,\\
+ &f(q_4-k)-ev_1,\quad rv_3-fv_2.
+\end{align*}
+They vanish. If any path edge $v_i$ vanishes, the first and last equations propagate to its partner, and the fifth or eighth forces the other pair to vanish. Then $Y$ is diagonal and commutation with connected $M$ makes it scalar; $Y_{11}=0$ contradicts nonzero $Y$. Normalize $d=v_0=1$ by independent positive scalings of $M,Y$. Set $x=v_1$, $T=v_3$, $y=v_2/T$, all positive. The equations imply
+\[ p=ax,\quad r=fy,\quad e=b/T,\quad q_0=k+bTy/a,\quad q_4=k+bx/(Tf). \]
+Suppose $\tau=\tr M<\lambda_3(M)$. Interlacing on vertices $\{0,1,2\}$ gives $a^2>\tau(\tau-h)$: the isolated root $p\leq\tau$ cannot be the largest root exceeding $\tau$, so the block $\begin{psmallmatrix}0&a\\a&h\end{psmallmatrix}$ has its positive root above $\tau$. Likewise $f^2>\tau(\tau-h)$. Hence $a,f>p+r$ and $x+y=p/a+r/f<1$. The fifth and eighth equations now give
+\[ a=\frac{Ty-hx}{1-x^2},\qquad f=\frac{x-hTy}{T(1-y^2)}. \]
+Put $B=b^2,J=bk,U=ax-fT^2y$. The remaining equations reduce to
+\begin{align*}
+ aTc-TyB-aJ&=a-a^2Ty,\\ fT^2c-xB-fTJ&=fT^3-f^2T^2x,\\ Uc&=af(1-T^2).
+\end{align*}
+The coefficient determinant in $(c,B,J)$ is $-U^2$. If $U\ne0$, solving gives
+\begin{align*}
+ c&=af(1-T^2)/U,\\
+ B&=afT(-aTy+fTx-T^2+1)/U,\\
+ J&=(a^2Txy-afT^3+afT-ax-f^2T^3xy+fT^4y)/U.
+\end{align*}
+If $U=0$, positivity forces $T=1$. Then
+\[ ax-fy=\frac{(x^2-y^2)(xy-h)}{(1-x^2)(1-y^2)}=0. \]
+When $x=y$ the matrix is reflection-symmetric. Otherwise $h=xy>0$, $J=0$, $a=y,f=x$, and the two linear equations force both $c-B=1-y^2$ and $c-B=1-x^2$, a contradiction.
+
+If $U\ne0,h=0$, substitution gives
+\[ J=-\frac{(1-x^2-y^2)[T^2(1-y^2)+1-x^2]}{(1-x^2)(1-y^2)}<0, \]
+contradicting $J\geq0$. In the remaining case $h>0$, $J=0$. Write $D=(1-x^2)(1-y^2)$ and
+\begin{align*}
+ F_1&=hT(1-x^2y^2)-xy[T^2(1-y^2)+1-x^2],\\
+ F_3&=hxy[T^2(1-x^2)-(1-y^2)]-T(x^2-y^2)(1-x^2-y^2).
+\end{align*}
+Multiplication of the displayed rational expression for $J$ gives $JD^2U=-F_1F_3$. Thus one factor vanishes. The identity
+\[ U-a(x^2-y^2)/x=yF_3/(xD) \]
+shows that $F_3=0$, $x=y$ forces $U=0$; if $x\ne y$ reverse the path if necessary to take $x>y$ (this exchanges $x,y$, $T,1/T$, $a,f$, $b,e$ and changes $U$ to $-U/T^2$). Then $F_3=0$ implies $T^2>(1-y^2)/(1-x^2)>1$ and $U>0$, whence $c<0$.
+For $F_1=0$, the identity $F_1=-TD(ax+fy-h)$ gives $h=p+r=\tau/2$. Let $R=1-x^2y^2>0$. Substitution yields
+\[ a=\frac{y(T^2-x^2)}{TR},\quad f=\frac{x(1-T^2y^2)}{TR},\quad U=\frac{xy(T^4y^2-x^2)}{TR}. \]
+If $x=y$, $U$ has the sign of $T^2-1$, making $c<0$ or $U=0$. Otherwise reverse to take $x>y$. The equality for $c>0$ forces $1<T^2<x/y$. Therefore
+\begin{align*}
+ fx-ay&=\frac{x^2(1+y^2)-T^2y^2(1+x^2)}{TR}>\frac{x(x-y)(1-xy)}{TR}>0,\\
+ be-c&=afT(fx-ay)/U<0.
+\end{align*}
+For the matrix $M_0$ obtained by setting all diagonals to zero, the submatrix on $\{0,1,3,4\}$ has bipartite block $\begin{psmallmatrix}b&c\\1&e\end{psmallmatrix}$ invertible, so has two positive and two negative roots. The determinant $\det M_0=2af(be-c)<0$ and interlacing force $\lambda_3(M_0)<0$. Weyl gives $\lambda_3(M)<h<\tau$. This treats both factors and their intersection.
+
+Only the reflection case $a=f,b=e,p=r$ remains. Restore $d>0$. Average $Y$ with its reflection; it remains nonzero, nonnegative and complementary. Normalize the two endpoint path edges to one, with the two inner edges $x>0$; denote the endpoint and central certificate diagonals by $q,k$. The equations give $ax=p$, $a=x(d+p-h)$, $a(q-k)=bx$, $bq=p+c-d$, and hence $b^2\leq(p+c-d)(p+d-h)$. The odd/even reflection blocks are
+\[ M_- =\begin{pmatrix}-c&-b\\-b&p-d\end{pmatrix},\qquad
+ M_+=\begin{pmatrix}c&b&\sqrt2 a\\b&p+d&0\\\sqrt2a&0&h\end{pmatrix}. \]
+For $\tau=2p+h$, the determinant of $\tau I-M_-$ is at least
+\[(\tau+c)(\tau+d-p)-(p+c-d)(p+d-h)=(p+d)^2+4ph+h^2+2hc>0.\]
+Its first principal minor is positive; both odd roots are below $\tau$. The smallest even root is at most $h<\tau$. This contradicts $\lambda_3>\tau$, completing the proof.
+\end{proof}
+
+\section{Complementary cycles with at most two positive certificate diagonals}\label{sec:q012}
+Index vertices modulo five. A complete cycle in $M$ has a complementary cycle supporting the off-diagonal part of $Y$. We use either numbering, explicitly distinguished below. In the certificate-cycle numbering put
+\[ M_{i-1,i+1}=x_i>0,\quad M_{ii}=d_i\geq0,\qquad
+Y_{i,i+1}=w_i\geq0,\quad Y_{ii}=q_i\geq0. \]
+The ten independent commutator equations, obtained by multiplying at distance one and two, are
+\begin{align}
+(d_i-d_{i+1})w_i+x_{i+1}w_{i+1}-x_iw_{i-1}&=0,\label{eq:cy1}\\
+x_i(q_{i+1}-q_{i-1})+x_{i-2}w_{i+1}-x_{i+2}w_{i-2}&=0.\label{eq:cy2}
+\end{align}
+In addition, $d_iq_i=0$. In the matrix-cycle numbering, with $M_{i,i+1}=a_i>0$ and $f_i=a_i a_{i+1}Y_{i,i+2}$, the distance-one equation is
+\begin{equation} f_{i-1}-f_i=a_i^2(q_i-q_{i+1}).\label{eq:flux}\end{equation}
+The same formulas hold even if some certificate edges vanish. We always require $Y\ne0$.
+
+\subsection{Zero certificate diagonal: positivity at every positive trace}\label{sec:q0}
+\begin{lemma}\label{lem:q0}
+Let $M$ be a nonnegative symmetric matrix of positive trace whose off-diagonal support graph is a five-cycle with positive edge weights. If $M$ has a complementary commuting nonnegative certificate $Y$ with zero diagonal, then $M$ has a strictly positive isospectral realization.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:flux} all $f_i$ are equal and strictly positive (zero would give $Y=0$). In certificate-cycle numbering put $x_i=k_iw_{i-1}w_i$. Equation \eqref{eq:cy2} forces $k_{i-2}=k_{i+2}$, hence all $k_i=k>0$. Then $M-kY^2$ is diagonal and commutes with connected $Y$, so $M=kY^2+cI$. Scale $k$ to one. Put $z_i=w_i^2$, $W=\prod_iw_i$, $s=\sum_i z_i$, $p=\sum_i z_i z_{i+2}$. The characteristic polynomial of $Y$ is $X^5-sX^3+pX-2W$ by expanding permutations of a cycle. Cayley--Hamilton, multiplied by $Y$, gives
+\[ Y=((Y^2)^3-s(Y^2)^2+pY^2)/(2W). \]
+Thus any symmetric matrix commuting with $M$ commutes with $Y$, even at repeated roots. A symmetric matrix supported on the zeros of $M$ has only the five certificate-cycle edges and some diagonal entries. If it commutes with $Y$, the distance-two equations make its edge entries proportional to $w_i$, and the distance-one equations make its diagonals constant. At least one diagonal position of $M$ is positive, so that constant is zero. Hence $\ker\mathcal C^*=\RR Y$ in Lemma~\ref{lem:positive}.
+
+We now exhibit a negative second-order direction. Choose five real numbers $P_0,\ldots,P_4$ and a sixth $R$. Define
+\begin{align*}
+ t_i&=\frac12\sum_{v=0}^4(-1)^v\frac{P_{i+v}}{z_{i+v}z_{i+v+1}},\\
+ (r_0,r_1,r_2,r_3,r_4)&=(R,R+P_0-P_1+P_3-P_4,R-P_2+P_3,\\
+ &\hspace{28mm}R+P_0-P_1,R+P_0-P_2+P_3-P_4).
+\end{align*}
+Let the skew matrix $K$ have oriented entries $K_{i,i+1}=w_it_i$, $K_{i-1,i+1}=w_{i-1}w_ir_i/W$. The reverse entries have opposite signs. Multiplication gives
+\begin{equation}
+ [K,M]_{i,i+1}=0,\quad [K,M]_{ii}=2D_i/W,\quad
+ D_i=z_i z_{i+1}r_{i+1}-z_{i-2}z_{i-1}r_{i-1}.\label{eq:q0diag}
+\end{equation}
+If $L=[K,Y]$, then $[K,M]=YL+LY$ and
+\begin{equation} \frac W2\tr(YL^2)=P^T SP,\label{eq:q0quad}\end{equation}
+where $S$ is the symmetric five-by-five matrix given cyclically by
+\begin{align*}
+ S_{ii}&=z_i+z_{i+1}+z_{i+2}-z_{i+3}+z_{i+4}+\frac{z_{i+2}z_{i+3}z_{i+4}}{z_i z_{i+1}},\\
+ S_{i,i+1}&=-z_i-z_{i+1}-z_{i+2}-\frac{z_{i+3}z_{i+4}}{z_{i+1}},\\
+ S_{i,i+2}&=z_{i+1}+z_{i+2}.
+\end{align*}
+Symmetry of $L$ gives $(W/2)\tr(YL^2)=W\sum_{i,k}w_iL_{ik}L_{i+1,k}$. Let $L_a=[K(e_a),Y]$, where $e_a$ runs through the six coordinate directions of $(P_0,\ldots,P_4,R)$. Multiplication gives the polarized Laurent coefficients
+\[
+ \frac W4\tr\!\left(Y(L_aL_b+L_bL_a)\right)
+ =\begin{cases} S_{ab},&0\leq a,b<5,\\0,&a=5\text{ or }b=5.\end{cases}
+\]
+For instance, writing $(a,b,c,d,e)=(z_0,z_1,z_2,z_3,z_4)$, the coefficients of $P_0^2,P_0P_1,P_0P_2$ are
+\[
+ a+b+c-d+e+cde/(ab),\qquad -2(a+b+c+de/b),\qquad 2(b+c).
+\]
+The supplement checks all 15 coefficients in $P$ and the six zero coefficients involving $R$.
+Direct expansion gives
+\[ \det S_{\{0,1,2,3\}}=4(a+e)^2(ac+ad+bd+be+ce)>0. \]
+At unit weights the restricted matrix is
+$\begin{psmallmatrix}4&-4&2&2\\-4&4&-4&2\\2&-4&4&-4\\2&2&-4&4\end{psmallmatrix}$.
+Its values at $(1,0,0,0)$ and $(1,2,1,0)$ are respectively $4$ and $-4$; together with positive determinant this gives inertia $(2,2)$. The positive parameter domain is connected and the determinant never vanishes. Thus this inertia persists everywhere.
+
+The only remaining constraints on $P,R$ are $D_i=0$ for zero diagonals $i\in I_0$ of $M$. For no zero or one zero, or two zeros with at least one nonzero coefficient of $R$, eliminating $R$ imposes at most one linear restriction on $P$. Set $P_4=0$. The resulting subspace of dimension at least three intersects a two-dimensional negative subspace of the four-by-four restricted form, so a negative value exists.
+For the other cases, $I_0$ consists of the positions at which $z_{i-1}+z_i$ is minimal. Up to the dihedral symmetries of the cycle, the possibilities and restrictions are as follows. Two adjacent zeros $0,1$ imply $e=b,c>a,d>a$, so the $R$ coefficients $b(a-d)$ and $b(c-a)$ are nonzero. Two nonadjacent zeros $0,2$ imply $a=c+\xi,b=e+\xi$, $\xi>0$, $d>\max(a,b)$. If both $R$ coefficients $ab-de,cd-ab$ vanish, then $a=b,c=e,d=a^2/e$ with $a>e$. Three consecutive zeros $0,1,2$ imply $e=b,c=a,d>\max(a,b)$; three nonconsecutive zeros $0,1,3$ imply $e=b,d=a+b-c,a<c<b$; four zeros $0,1,2,3$ imply $e=b,c=a,d=b,b>a$. These follow by equating the indicated adjacent sums and requiring each other sum to be strictly larger. Five zeros violate positive trace.
+
+Here are explicit pairs of directions in the remaining cases. Each vector lists the five $P_i$ followed by $R$; $\det S|_{v_1,v_2}$ means the determinant of the two-dimensional form on their first five coordinates. Substitution into \eqref{eq:q0diag} gives $D_i=0$ at the listed zeros, and the determinants follow from the displayed entries of $S$.
+\begin{align*}
+I_0=\{0,2\}:&\quad v_1=(0,1,1,0,0,0),\quad v_2=(0,1,1,-1,-1,0),\\
+ &\det S|_{v_1,v_2}=-4a^2(2a-e)/e<0;\\
+I_0=\{0,1,2\}:&\quad v_1=((a+b-d)/(b-d),(a-d)/(b-d),0,0,1,0),\\
+ &v_2=(-1,0,0,0,0,1),\\
+ &\det S|_{v_1,v_2}=-4(d-a)(d-b)(d+a)(d+b)/(b-d)^2<0;\\
+I_0=\{0,1,3\}:&\quad v_1=(0,1,1,1,0,0),\quad v_2=(1,0,0,0,1,0),\\
+ &\det S|_{v_1,v_2}=-(a-b)^2<0;\\
+I_0=\{0,1,2,3\}:&\quad v_1=(1,1,1,1,1,0),\quad v_2=(a/b-1,a/b-1,0,0,0,1),\\
+ &\det S|_{v_1,v_2}=-4(a-b)^4/b^2<0.
+\end{align*}
+All denominators are nonzero in the respective cases. Every negative determinant gives a direction of negative $\tr(YL^2)$ satisfying all constraints. By cyclic trace, $\mathcal B(K,K)=2\tr(YL^2)<0$. Lemma~\ref{lem:positive} concludes the proof. Scaling back by $k$ preserves positivity. This proof has not required simple eigenvalues.
+\end{proof}
+
+\subsection{Exactly one positive certificate diagonal}\label{sec:q1}
+In matrix-cycle numbering suppose $q_0=q>0$, others zero. By \eqref{eq:flux} the adjacent weights are equal, $a_0=a_4=a>0$, and $f_0=f_1=f_2=f_3=f$, $f_4=f+a^2q$. If $f=0$, the commutator at $(2,4)$ forces $a_1Y_{4,1}=0$, contradicting $f_4>0$. For $(a_1,a_2,a_3)=(b,c,d)$, the chord equations give
+\begin{align*}
+ d_2&=b(a^2-c^2)/(cd),& d_3&=d(a^2-c^2)/(bc),\\
+ d_4-d_1&=a^2(b^2-d^2)/(bcd),&0&=a^2q(b^2-d^2)/(bcd).
+\end{align*}
+Here $d_i=M_{ii}$, so $d_0=0$. These equalities follow by inserting $f_4=f+a^2q$, $Y_{i,i+2}=f_i/(a_i a_{i+1})$ in the five distance-two commutator entries and eliminating the diagonal differences. Since the factor multiplying $b^2-d^2$ in the last equation is positive, $b=d$, $d_1=d_4$, and $d_2=d_3$. Thus $M$ is reflection-symmetric.
+
+\subsection{Two nonadjacent positive certificate diagonals}\label{sec:q2nonadj}
+In certificate-cycle numbering let $q_0,q_2>0$ and all other $q_i=0$, so $d_0=d_2=0$. Equations \eqref{eq:cy1}--\eqref{eq:cy2} give
+\[ x_3w_1=x_2w_3,\quad x_0w_3=x_4w_0,\quad
+ x_1w_4=x_3q_2+x_0w_1,\quad x_1w_2=x_4q_0+x_2w_0. \]
+Hence $w_2,w_4>0$ and $w_0,w_1,w_3$ are simultaneously positive or zero. If all three are zero, \eqref{eq:cy1} at $i=0$ contradicts $x_0w_4>0$. Therefore all five are positive.
+Write $z_i=w_i^2$, $x_i=k_iw_{i-1}w_i$, $W=\prod w_i$. Normalize $k_1=1$ by scaling $M$. The zero-diagonal chord equations force $k_0=k_4=m$, $k_2=k_3=n$. Set $X=mz_4$, $Z_c=nz_2$, $p=d_1$, $A=z_0$, $B=z_1$, $D=z_3$. The two equations incident to $d_1$ give $A=p+Z_c$, $B=p+X$, and the chord equations containing the positive $q_i$ give
+\[ q_0=(1-n)W/(DX),\qquad q_2=(1-m)W/(DZ_c),\qquad 0<m,n<1. \]
+The remaining distance-one equations give
+\begin{align*}
+ d_3&=n(D-B),&d_4&=m(D-A),\\
+ (1-m)(X-Z_c)&=(m-n)(D-B),\\
+ AB[(1-m)X-(1-n)Z_c]&=(n-m)XZ_cD.
+\end{align*}
+If $m=n$, the third identity forces $X=Z_c$, yielding reflection. Otherwise subtract $AB$ times the third residual from the fourth residual, with the latter written as a left-minus-right expression. The result is $(m-n)[D(AB+XZ_c)-AB(B+Z_c)]=0$. Thus
+\[ D=AB(B+Z_c)/(AB+XZ_c). \]
+If $X=Z_c$, the third identity gives $D=B=A$, and the preceding formula gives $p=0$ and $d_3=d_4=0$, contrary to positive trace. Interchanging vertices 0 and 2 if necessary, take $X>Z_c$. The third identity forces $m>n,D>B$. Since $D-B=BZ_c(p+Z_c-X)/(AB+XZ_c)$, one has $p>X-Z_c>0$. In particular $d_3,d_4>0$; the non-reflection case necessarily has all three remaining diagonals positive.
+
+Scale $Z_c=1$ and put $x=X-1>0$, $u=p-x>0$ (the symbol $u$ in this local paragraph is unrelated to the global shift). Define
+\begin{align*}
+ p&=x+u,\quad X=x+1,\quad A=p+1,\quad B=p+X,\quad v=B-1,\\
+ \Delta&=AB+X,\quad d_b=Bu/\Delta,\quad d_a=x+d_b=AXv/\Delta,\\
+ D&=B+d_b=A+d_a,\quad m=(x+nd_b)/d_a,\\
+ q&=nd_b,\quad r=md_a=x+q.
+\end{align*}
+In the certificate-cycle vertex order the matrices have the forms
+\[
+ M=\begin{pmatrix}0&0&a&b&0\\0&p&0&c&d\\a&0&0&0&e\\b&c&0&q&0\\0&d&e&0&r\end{pmatrix},\qquad
+ Y=\begin{pmatrix}Q_0&f&0&0&j_0\\f&0&g&0&0\\0&g&Q_2&h_0&0\\0&0&h_0&0&i_0\\j_0&0&0&i_0&0\end{pmatrix},
+\]
+where
+\begin{align*}
+ (a,b,c,d,e)&=(\sqrt{AB},\sqrt{mXD},\sqrt{nB},\sqrt{mXA},\sqrt{nD}),\\
+ (f,g,h_0,i_0,j_0)&=(\sqrt A,\sqrt B,1/\sqrt n,\sqrt D,\sqrt{X/m}),\\
+ Q_0&=W(1-n)/(DX),\qquad Q_2=W(1-m)/D.
+\end{align*}
+All indicated edge weights and $p,q,r$ are positive. Let $\kappa=e/a$, $\ell=-d\kappa/r$, $\nu=b\kappa/r-c/d=2c/(dv)>0$. Take a skew matrix with only four upper-triangular nonzero entries $K_{01}=\kappa$, $K_{04}=\ell$, $K_{13}=\nu$, $K_{14}=1$. Let $H=[M,K]$, $G=[Y,K]$. All seven independent zero positions of $M$ have $H=0$: the possibly nontrivial equalities are
+\[ H_{12}=a\kappa-e=0,\quad H_{40}=-d\kappa-r\ell=0,\quad
+ H_{34}=b\ell+c+d\nu=0,\quad H_{01}=-p\kappa-b\nu-d\ell=0. \]
+The last uses $b^2-d^2=Xr$ and $bc/d=\kappa B$; the other three are $H_{00}=H_{22}=H_{23}=0$.
+On the positive positions, direct multiplication gives
+\[
+\begin{array}{c|cc}
+ &H&G\\\hline
+11&-2(c\nu+d)&2f\kappa\\
+33&2c\nu&0\\
+44&2d&2j_0\ell\\
+02&-e\ell&-g\kappa\\
+03&-c\kappa&f\nu-i_0\ell\\
+13&(p-q)\nu+b\kappa&-i_0\\
+14&p-r&f\ell+j_0\kappa-i_0\nu\\
+24&a\ell&g
+\end{array}
+\]
+Since $q=nBu/\Delta<u$, $p>q$ and $p>r$. Also $di_0=bf$, $bi_0=df+rj_0$, so $G_{14}/f=bc/d^2-2d\kappa/r$. The inequality $\nu>0$ gives $c<bd\kappa/r$, while
+\[ b^2/d^2=D/A=B(B+1)/\Delta<2 \]
+because $2\Delta-B(B+1)=Bu+2X>0$. Consequently $G_{14}<0$. All products in the table are nonpositive, several strictly negative, and hence $\tr(HG)<0$.
+Finally, for any symmetric $T$ supported on the seven zeros of $M$, let its five cycle entries be $f',g',h',i',j'$ and its two diagonals be $s_0,s_2$. Commutation implies
+\[
+ di'=bf',\quad ci'=eg',\quad ei'=cg'+qh',\quad bi'=df'+rj',\quad
+ ah'=bs_0+cf',\quad aj'=dg'+es_2 .
+\]
+Since $b,d,e,q,r$ are nonzero, all entries are determined by $i'$, so the space is exactly one-dimensional (it contains $Y$). Lemma~\ref{lem:positive} excludes this non-reflection family from the boundary.
+
+\subsection{Two adjacent positive certificate diagonals}\label{sec:q2adj}
+Let $q_0,q_1>0$, $q_2=q_3=q_4=0$. Here $d_0=d_1=0$. The chord equations imply $w_2,w_3>0$ and $x_1w_4=x_0w_1$, so $w_1,w_4$ are simultaneously zero or positive. We treat the complete-support case and the two possible missing-edge cases separately.
+
+\paragraph{Complete certificate cycle.}
+Set $x_i=k_iw_{i-1}w_i$, $z_i=w_i^2$; the chord equation at $i=3$ gives $k_0=k_1$, normalized to one. Write $k_2=m,k_3=\ell,k_4=n$. The two positive certificate diagonals, using the chord equations at $i=0,1,2,4$, give $0<\ell<\min(m,n)$ and $\max(m,n)<1$. The distance-one equation at $i=0$ and $k_0=k_1=1$ give $z_1=z_4=v$, and put $z_0=T$. Equating the two expressions for each positive $q_i$ gives
+\[ z_2=\frac{(1-n)T}{m(m-\ell)},\qquad z_3=\frac{(1-m)T}{n(n-\ell)}. \]
+The remaining distance-one equations reduce to
+\[ (n-m)\left[v-\frac{(m+n-1)T}{mn}\right]=0. \]
+For $m=n$ the equal edge and diagonal parameters give reflection. Otherwise put $B_0=m+n-1>0$, $v=B_0T/(mn)$. Equations \eqref{eq:cy1} give
+\[ d_2=\frac{T(\ell-B_0)}{m-\ell},\quad d_4=\frac{T(\ell-B_0)}{n-\ell},\quad d_3=d_2+d_4. \]
+Nonnegativity and positive trace force $E=\ell-B_0>0$. Scale $T=1$ and reorder the vertices $(0,1,2,4,3)$. Then $M$ is
+\[
+ M=\begin{pmatrix}0_2&xI_2&b\\ xI_2&C&0\\b^T&0&h\end{pmatrix},\qquad
+ C=\begin{pmatrix}d&w\\w&e\end{pmatrix},\quad b=\binom{u}{v_1},\quad h=d+e,
+\]
+with positive parameters
+\begin{align*}
+ x^2&=B_0/(mn),&d&=E/(m-\ell),&e&=E/(n-\ell),\\
+ w^2&=\ell^2(1-m)(1-n)/(mn(m-\ell)(n-\ell)),\\
+ u^2&=B_0(1-m)/(m(n-\ell)),&v_1^2&=B_0(1-n)/(n(m-\ell)).
+\end{align*}
+The determinant of $C$ is
+\[ \Delta_C=\frac{B_0[\ell^2-2mn\ell+mnB_0]}{mn(m-\ell)(n-\ell)}<0. \]
+Indeed the quadratic in brackets is convex in $\ell$ and negative at $B_0$ and $\min(m,n)$: at $B_0$ it equals $B_0(B_0-mn)<0$, and at $m$ (if $m\le n$) it equals $m(1-n)(m-n)$, which is nonpositive. Since the actual interval is open and the first endpoint is strictly negative, the interior is strictly negative. (The other endpoint is symmetric.)
+Define $\kappa=(u^2+\Delta_C)/d=(v_1^2+\Delta_C)/e=B_0(mn-\ell)/(mnE)$, and $\gamma=mnB_0-\ell^2$. Direct substitution gives $uv_1=(B_0/\ell)w$ and
+\[ \kappa w-uv_1= B_0w\gamma/(\ell mnE). \]
+To verify the second-order reduction, put $J=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$ and $S=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$. In this order the given certificate, with a positive scaling, is
+\[
+Y=\begin{pmatrix}Y_0&xS&0\\xS&0_2&y_0\\0&y_0^T&0\end{pmatrix},\quad
+Y_0=\begin{pmatrix}(n-\ell)w/\ell&1\\1&(m-\ell)w/\ell\end{pmatrix},\quad
+y_0=\binom{\sqrt{(1-n)/(m(m-\ell))}}{\sqrt{(1-m)/(n(n-\ell))}}.
+\]
+For a symmetric matrix supported on the zeros of $M$, write its blocks as $\begin{psmallmatrix}D'&R'&0\\R'^T&0_2&c'\\0&c'^T&0\end{psmallmatrix}$, with the diagonal of $R'$ zero. The top-left commutator block forces $R'=R'^T=r'S$; the middle-right block gives $(C-hI)c'=r'Sb$. Since $(C-hI)C=-\Delta_C I$, one has $c'=-r'CSb/\Delta_C$. The top-middle block gives $D'=(bc'^T-r'SC)/x$. Thus the space of such commuting matrices is one-dimensional, because it contains the certificate $Y$.
+Set $K_0=\diag(J,J,0)$, $q=-CJb/\Delta_C$, $T_1=JC+bq^T$, $\alpha=-(T_1)_{01}/x$, and
+\[ K_1=\begin{pmatrix}\alpha J&J&0\\J&0_2&q\\0&-q^T&0\end{pmatrix}. \]
+Both matrices are skew; multiplication uses $(C-hI)q=Jb$ and $u^2+\Delta_C=\kappa d$, $v_1^2+\Delta_C=\kappa e$ to give $T_{1,01}+T_{1,10}=0$ and $\Pi[M,K_i]=0$. Number the three block rows and columns from zero, and index entries inside each block from zero. The top-left block of $[M,K_1]$ is zero and direct multiplication gives $[M,K_1]_{01}=-x\alpha J-JC-bq^T$, with $[M,K_1]_{12}=(C-hI)q-Jb=0$. The commutator trace form satisfies
+\[ \mathcal B(K_0,K_0)=0,\qquad
+ \mathcal B(K_0,K_1)=\mathcal B(K_1,K_0)=\frac{4xh(\kappa w-uv_1)}{\Delta_C}. \]
+The equality of the cross terms also follows by diagonalizing commuting $M,Y$ simultaneously. To evaluate the cross term, substitute $y_0=-xCSb/\Delta_C$ and $Y_0=(by_0^T-xSC)/x$ into the trace and collect terms using $u^2=\kappa d-\Delta_C$ and $v_1^2=\kappa e-\Delta_C$. If $\gamma\ne0$, the cross term $c_1$ is nonzero. For $b_1=\mathcal B(K_1,K_1)$, the direction $K_1-(b_1+1)K_0/(2c_1)$ has quadratic value $-1$. Lemma~\ref{lem:positive} gives strict positivity.
+
+If $\gamma=0$, the above identities instead give $\kappa=x$, $uv_1=xw$, and $\Delta_C=x(h-x)$. In fact $mnB_0=\ell^2$ implies $x=B_0/\ell$, and the formulas for $d,e,u,v_1$ yield $u^2=xd-\Delta_C$, $v_1^2=xe-\Delta_C$. The identity $uv_1=xw$ then gives
+\[ Cb=xb,\qquad \|b\|^2=x(2x-h). \]
+For example, the first component of $Cb$ is $du+wv_1=(d+v_1^2/x)u=xu$; the second is analogous. As $\Delta_C<0$, $0<h<x$. Write $w_0=\|b\|$, $c=u/w_0$, $s=v_1/w_0$. The rotation with columns $(c,s)^T$ and $(-s,c)^T$ diagonalizes $C$, with eigenvalues $x,h-x$. In the displayed vertex order $(0,1,2,4,3)$, applying this rotation to both pairs and ordering the odd coordinates first gives
+\[
+ Q_{\rm orth}=\begin{pmatrix}
+ -s&0&0&c&0\\ c&0&0&s&0\\
+ 0&-s&c&0&0\\ 0&c&s&0&0\\ 0&0&0&0&1
+ \end{pmatrix},\qquad Q_{\rm orth}^TQ_{\rm orth}=I_5 .
+\]
+Using $Cb=xb$ and $c^2+s^2=1$, direct multiplication gives
+\[
+ Q_{\rm orth}^T M Q_{\rm orth}=
+ \begin{pmatrix}0&x\\x&h-x\end{pmatrix}
+ \oplus\begin{pmatrix}x&x&0\\x&0&w_0\\0&w_0&h\end{pmatrix}.
+\]
+Their total characteristic polynomial is $(z-2x)[z^2+(x-h)z-x^2]^2$. The reflection-symmetric cycle with diagonals $(h/2,0,h,0,h/2)$ and edges $(x,\beta,\beta,x,x-h/2)$, where $\sqrt2\beta=w_0$, has positive edges. In its cycle order, put $e_{ij}^{\pm}=(e_i\pm e_j)/\sqrt2$. Its odd basis $(e_{13}^-,e_{04}^-)$ and even basis $(e_{04}^+,e_{13}^+,e_2)$ give exactly the two blocks displayed above.
+
+\paragraph{Missing certificate edges.}
+First let $w_0=0,w_1,w_4>0$. Equation \eqref{eq:cy1} at $i=0$ together with \eqref{eq:cy2} at $i=3$ gives $x_0=x_1$, $w_1=w_4=w$. Normalize $x_0=x_1=1$; set $r=x_2,s=x_4,T=x_3$. The chord equations imply
+\[ q_1=Tw/(r^2-1),\quad q_0=Tw/(s^2-1),\quad w_3=rq_1,\quad w_2=sq_0, \]
+so $r,s>1$. Computing $d_3$ by the two routes around \eqref{eq:cy1} and equating gives
+\[ (r^2-s^2)\left[\frac1{(r^2-1)(s^2-1)}+\frac1{T^2}\right]=0 \]
+after multiplying by $rs/T$. Hence $r=s$, and the equations force reflection.
+If $w_1=w_4=0$, again let $r=x_2,s=x_4,T=x_3$. Equation \eqref{eq:cy1} at $1,4$ forces $w_0>0$ and gives $w_2=x_1w_0/r$, $w_3=x_0w_0/s$. Equation \eqref{eq:cy2} gives $q_1=rw_0/s$, $q_0=sw_0/r$, and $x_0^2=x_1^2=r^2+s^2$. Denote $x=x_0=x_1$, $D=d_3>0$. The other diagonals are $d_2=D-Tr/s$, $d_4=D-Ts/r$. Expansion of the original characteristic determinant gives
+\[ (z-D)(z^2-Dz-2x^2)(z^2-(D-Tx^2/(rs))z-x^2). \]
+Each quadratic has a positive and a negative root. Thus $\lambda_3\le D\le\tr M$, excluding the strict low-trace region. The two cases and the complete cycle exhaust all certificate supports. This completes the adjacent-certificate reduction.
+
+\section{Cycles with one or two positive matrix diagonals}\label{sec:few}
+Return to the matrix-cycle numbering $M_{i,i+1}=a_i>0$. Write $A,B,C,D,E$ for the five successive squared edge weights, $W=\prod_i a_i$, and $f_i=a_i a_{i+1}Y_{i,i+2}$. All are positive except that $f_i\geq0$. We retain the trace condition $\tr M>0$. The letter $a$ in this section denotes a diagonal entry, not an edge weight $a_i$.
+\subsection{One positive matrix diagonal}\label{sec:one}
+Suppose $\diag M=(a,0,0,0,0)$, $a>0$. Complementarity gives $q_0=0$. The five distance-two commutator equations, after multiplying by positive factors, are
+\begin{align*}
+ a f_0 W&=AB(C f_3-E f_2),& A f_3&=D f_4,\\
+ B f_4&=E f_0,&-a f_3 W&=DE(A f_1-C f_0),& B f_2&=D f_1.
+\end{align*}
+If $f_3=0$, the second and third equations force $f_4=f_0=0$; the first and fifth give $f_2=f_1=0$. The ring equations \eqref{eq:flux} then make all $q_i=q_0=0$, impossible. Scale $Y$ to $f_3=DE/B$. The second, third and fifth equations give $f_0=A$, $f_4=AE/B$, $f_2=D f_1/B$. The first and fourth now read
+\[ C-f_1=aW/(DE),\qquad aW/B=A(C-f_1). \]
+As $aW>0$, these imply $DE=AB$. Consequently $l=W/(DE)=\sqrt C>0$, $E=AB/D$, $f_3=A$, and $f_1=C-al$. This includes the possibility $f_1=0$; no division by it is made.
+The distance-one equations at indices $0,4,1,2$ give, successively,
+\begin{align*}
+ q_1&=(f_0-f_4)/A,&q_4&=(f_3-f_4)/E,\\
+ q_2&=q_1+(f_1-f_0)/B,&q_3&=q_2+(f_2-f_1)/C.
+\end{align*}
+The final distance-one residual at index 3 becomes
+\[ f_2-f_3-D(q_3-q_4)=-\frac{Da(B-D)}{Bl}=0. \]
+This is obtained by substituting $C=l^2$, $f_1=l^2-al$, $f_2=Df_1/B$, and $E=AB/D$ in the four displayed expressions. As $D,a,B,l$ are positive, $D=B$, and $E=A$. Reflection about vertex 0 therefore fixes $M$. This proves the one-diagonal assertion including missing certificate edges and repeated spectral roots.
+
+\subsection{Two adjacent positive matrix diagonals}\label{sec:twoadj}
+Suppose the positive diagonals $a,b$ occur at vertices 0 and 1. Then $q_0=q_1=0$, and \eqref{eq:flux} gives $f_4=f_0$. The chord at $(2,4)$ has residual $(f_0/a_0)(a_1/a_4-a_4/a_1)$. If $f_0=0$, the chord $(3,0)$ reduces to
+\[ -a f_3/(a_3a_4)-a_0 f_1/(a_1a_2)=0, \]
+forcing $f_3=f_1=0$, and chord $(0,2)$ forces $f_2=0$. The ring equations would give $Y=0$. Hence $f_0>0$, and the first residual implies $B=E$.
+We now work on the full seven-dimensional open parameter domain $a,b,A,B,C,D,E>0$, not on the restricted submanifold $B=E$. Put
+\[ t=a+b,\quad h=a-b,\quad m=(B+E)/2,\quad \xi=(B-E)/2,\quad S=C+D,\quad y=D-C. \]
+Let $V=-e_3$, $W_0=V/t$. The inverse change of coordinates for fixed $(t,e_2,V)$ is explicitly
+\begin{align*}
+ a=(t+h)/2,\quad b=(t-h)/2,\qquad m=W_0-S-h\xi/t,\\
+ B=m+\xi,\quad E=m-\xi,\quad C=(S-y)/2,\quad D=(S+y)/2,\\
+ A=(t^2-h^2)/4-e_2-2m-S .
+\end{align*}
+Thus $(t,e_2,V,S,\xi,h,y)$ is a smooth coordinate chart wherever the original entries are strictly positive; the inverse is obtained from the definitions and the following coefficient formulas. Expanding the characteristic determinant of a five-cycle with adjacent diagonals gives
+\begin{align*}
+ V&=t(m+S)+h\xi,\\
+ e_4&=-e_2 S-mS-S^2+m^2-\xi^2+\xi y,\\
+ e_5&=aBD+bCE+2\sqrt{ABCDE}.
+\end{align*}
+For example, the four-vertex matching contributions to $e_4$ are $AC+AD+BD+BE+CE-ab(C+D)$, and substituting $A=ab-e_2-2m-S$ gives the formula above. The single-edge contribution to $e_3$ is the sum of each squared edge times the diagonal on vertices not incident to it, with negative sign. The diagonal and two disjoint edges or the complete cycle give $e_5$. This derives the formulas for unrestricted $\xi$.
+At the original $\xi=0$, one has $B=E=W_0-S>0$, and
+\begin{align*}
+ C_0&=t^2/4-e_2-2B-S=A+h^2/4>0,\\
+ e_5/B&=tS/2+\ell,\qquad \ell=hy/2+\sqrt{C_0-h^2/4}\sqrt{S^2-y^2}.
+\end{align*}
+Cauchy--Schwarz gives $-S\sqrt{C_0}<\ell\leq S\sqrt{C_0}$; the negative equality is impossible because both second components are positive. At the upper equality, replace $(h,y)$ by $(0,0)$, retaining $(t,e_2,V,S,\xi)$, with $\xi=0$. The new matrix is nonnegative and has identical coefficients, and is invariant under reflection interchanging 0 and 1.
+Otherwise $\ell<S\sqrt{C_0}$. Differentiating the unrestricted expression for $e_4$ after substituting $m=W_0-S-h\xi/t$ gives, at $\xi=0$,
+\[ \partial_S e_4=2S-e_2-3W_0,\quad
+ \partial_\xi e_4=y-h(2B-S)/t,\quad\partial_h e_4=\partial_y e_4=0. \]
+Here $\partial_Sm=-1$, $\partial_\xi m=-h/t$, explaining precisely the transverse derivative. At $\xi=0$,
+\[ \partial_y e_5=B\left[h/2-\sqrt A\,y/\sqrt{S^2-y^2}\right]. \]
+Its only zero is $y=hS/(2\sqrt{C_0})$, which attains the upper equality already excluded. Hence if either displayed derivative of $e_4$ is nonzero, the two-by-two minor in that variable and $y$ has nonzero determinant. In the seven coordinates of the full chart, the coefficient map $(t,e_2,V,e_4,e_5)$ then has rank five by its identity block in the first three coordinates. The submersion theorem gives an open coefficient neighborhood of realizations. Continuous dependence of the coefficients on a real list implies that the original list is an interior point of $\mathcal E$. A repeated real root places the monic quintic on the boundary of the real-rooted quintics. Replacing a factor $(x-\alpha)^2$ by $(x-\alpha)^2+\varepsilon$ produces nonreal roots for every $\varepsilon>0$. Hence a repeated spectrum admits no such open coefficient neighborhood. This also excludes full rank at any other point of its isospectral curve.
+If both derivatives of $e_4$ vanish, fix $S$ and $\xi=0$ along the local curve of constant $\ell$, which exists as $\partial_y e_5\ne0$. All five coefficients are constant along this curve. If $\partial_\xi e_4$ vanished throughout an open interval of the curve, it would impose $y=k_0h$, $k_0=(2B-S)/t$. Squaring the equation for $\ell$ would give the polynomial identity
+\[ (C_0-h^2/4)(S^2-k_0^2h^2)=(\ell-k_0h^2/2)^2. \]
+Its constant coefficient forces $\ell^2=C_0S^2$, contradicting the strict two-sided bound. Therefore arbitrarily close along the same-spectrum curve there is a point with $\partial_\xi e_4\ne0$; it has all original positive entries by openness. The preceding full-rank argument applies at that point. Thus in the adjacent two-diagonal case the upper equality gives a reflection-symmetric realization, and every other case gives a rank-five realization of the same spectrum. In particular a repeated spectrum in this case must have a reflection-symmetric realization.
+
+\subsection{Two nonadjacent positive matrix diagonals: the forward reduction}\label{sec:twononadj}
+Suppose $\diag M=(a,0,0,b,0)$ with $a,b>0$. Then $q_0=q_3=0$. The original chord equations are
+\begin{align*}
+ a f_0W&=AB(C f_3-E f_2),& b f_1W&=BC(A f_3-D f_4),\\
+ Bf_4&=Ef_0,&(b-a)f_3W&=DE(A f_1-C f_0),&Bf_2&=Df_1.
+\end{align*}
+They follow from the distance-two entry
+$(d_i-d_{i+2})Y_{i,i+2}+a_{i-1}Y_{i-1,i+2}-a_{i+2}Y_{i,i+3}$ of the commutator, multiplying by the appropriate products of positive edge weights. For $f_3=0$, the first equation gives $f_0=f_2=0$, the third and fifth give $f_4=f_1=0$, and the ring equations contradict $Y\ne0$. So normalize $f_3=DE/B$ by positive scaling, put $l=W/(DE)>0$, $r=f_0/A$, $\sigma=f_1/C$. Substituting $f_2=DC\sigma/B,f_4=EAr/B$ into the first, second and fourth chord equations gives
+\begin{equation}\label{eq:five}
+ alr=C(1-\sigma),\quad bl\sigma=A(1-r),\quad l(r-\sigma)=a-b.
+\end{equation}
+The five ring equations give
+\begin{align*}
+ q_1&=r(B-E)/B,& q_2&=\sigma (B-D)/B,& q_4&=(E-C\sigma)/B,\\
+ r(A+E-B)&=\sigma (C+D-B),& Ar-C\sigma &=D-E.
+\end{align*}
+To see both residuals explicitly: at $0$ one gets $q_1=(f_0-f_4)/A$, at $2$ one gets $q_2=(f_1-f_2)/C$, at $3$ one gets $q_4=(f_3-f_2)/D$. The equation at $1$ reads $q_1-q_2=(Ar-C\sigma)/B$, yielding the first residual; at $4$ it reads $q_4=(f_3-f_4)/E$, yielding the second. Finally $W^2=ABCDE$ implies $l^2DE=ABC$.
+If $a=b$, \eqref{eq:five} gives $r=\sigma$, with $0<r<1$, because either endpoint violates one of the first two equations. It follows that $A=C$ and $D=E$, so $M$ is reflection-symmetric. Otherwise interchange the two positive vertices if needed, put $h=a-b>0$. The three equations give $0\leq \sigma<r\leq1$. If $\sigma=0$, then $r=1$, $l=h$, $C=ah$, $B=D=A+E$, $E=Aa/h$. Substituting these values into the characteristic determinant gives
+\[ (x-a)(x^2+hx-B)(x^2-ax-2B). \]
+Both quadratic factors have one positive and one negative root. Hence $\lambda_3\leq a<a+b$, which is outside the strict low-trace region. All missing chord cases are thus covered.
+
+For $\sigma>0$, define $L=lr>h$, $k=l-L>0$, and $N=L(L-h)>0$. Then $\sigma=(L-h)/(k+L)$, $r=L/(k+L)$. Solving \eqref{eq:five} gives
+\begin{equation}\label{eq:edges}
+ A=\frac{b(k+L)(L-h)}k,\qquad C=\frac{a(k+L)L}{k+h}.
+\end{equation}
+Write $\Delta_D=B-D,\Delta_E=B-E$. The last two ring relations form a linear system
+\[ \Delta_D-\Delta_E=E-D=-(Ar-C\sigma),\qquad r\Delta_E-\sigma \Delta_D=Ar-C\sigma . \]
+Thus $\Delta_D=(1-r)(Ar-C\sigma)/(r-\sigma)$ and $\Delta_E=(1-\sigma)(Ar-C\sigma)/(r-\sigma)$; substituting the first two edge formulas yields
+\begin{equation}\label{eq:DE}
+ D=B-\frac{N(b-k)}{k+h},\qquad E=B-\frac{N(b-k)}k.
+\end{equation}
+The positive $r,\sigma$ and $q_1,q_2\geq0$ require $k\leq b$. The last certificate diagonal requires $E\geq aN/(k+h)$. The product equation simplifies, using \eqref{eq:edges}, to
+\begin{equation} DE=\frac{BabN}{k(k+h)}.\label{eq:prod}\end{equation}
+This establishes the forward five-flow parameterization from all ten original equations, with all divisions justified.
+
+\section{The non-reflection core: exact spectrum tests}\label{sec:C}
+Let $t=a+b>0$, $p=ab$, $j=L-h/2$, $z=h^2$, $\nu=j+t/2=L+b$, $R_0=k(k+h)$, $c_0=k+h/2$. In this section $e_i$ denote the spectrum coefficients of the shifted matrix. Define $X=(B-D)(B-E)\geq0$ and $g=(B+N)(BN+X)>0$, $J_c=g+2B(X-N^2)$. From \eqref{eq:edges}--\eqref{eq:DE} one obtains, by subtracting the terms with denominator $k$ or $k+h$,
+\[ A+E=B+(L-h)(L+b),\qquad C+D=B+L(L+b). \]
+The coefficients of the five-cycle are
+\begin{align*}
+ e_2&=p-A-B-C-D-E,\\
+ e_3&=-b(A+E)-tB-a(C+D),\\
+ e_4&=(A+E)(C+D)-X-pB+B^2,\\
+ e_5&=B(aD+bE)+2W.
+\end{align*}
+Consequently
+\begin{align*}
+ N&=j^2-z/4,& p&=(t^2-z)/4,\\
+ B&=(p-e_2-2j\nu)/3,&
+ z&=\frac{4tj\nu-2t^3+8te_2-12e_3}{6j+t},\\
+ X&=(B+j\nu)^2-z\nu^2/4-pB+B^2-e_4.
+\end{align*}
+For the formula for $z$, substitute $A+E,C+D$ into $-e_3$ to get $-e_3=2tB+(tL-bh)\nu$. Since $tL-bh=tj+z/2$, combining with $B=(p-e_2-2j\nu)/3$ yields the displayed expression.
+
+The product identity and $XR_0=N^2(b-k)^2$ imply
+\begin{align*}
+ (B^2+X+2BN)R_0&=BN[tk+b(b+2h)],\\
+ tk&=b^2-(X-N^2)R_0/N^2 .
+\end{align*}
+For the first, multiply \eqref{eq:prod} by $R_0$, use $DE=(B-\Delta_D)(B-\Delta_E)$, $\Delta_D\Delta_E=X$ and $R_0(\Delta_D+\Delta_E)=N(b-k)(2k+h)$, and move the $2BN R_0$ term to the left. For the second, expand $XR_0/N^2=(b-k)^2=R_0-tk+b^2$. Substitution of the second relation into the first gives
+\[ R_0=2BN^2p/g,\qquad c_0=t/2-pJ_c/(tg). \]
+The nonnegative last certificate diagonal is equivalent to $(B+N)R_0-N(tc_0-z/2)\geq0$. With the two preceding formulas its left side is exactly $Np(B-N)/(B+N)$, so $B\geq N$. If $B=N$, using $E\geq aN/(k+h)$ and the identity
+\[ E-aN/(k+h)\big|_{B=N}=N(k-b)(2k+h)/(k(k+h)) \]
+forces $k=b$ (the left side is zero by the previous equivalence). Conversely $k=b$ gives $D=E=B$, and \eqref{eq:prod} forces $B=N$. These equalities are equivalent to $X=0$ by the positive factors in $XR_0=N^2(b-k)^2$. In this case all certificate diagonals are zero, including $q_4$. Lemma~\ref{lem:q0} excludes the spectrum from the boundary. Thus for an extreme positive-trace non-reflection realization all seven conditions
+\begin{equation}\label{eq:guards-rational}
+ j>0,\quad z>0,\quad p>0,\quad N>0,\quad B-N>0,\quad X>0,\quad c_0>0
+\end{equation}
+hold. In particular the weak endpoint cannot be dropped for a classification of \emph{all} complementary pairs; the strict inequalities here are justified by extremality only.
+
+For the equations, $c_0^2-z/4=R_0$ and $XR_0=N^2(b-k)^2$ yield
+\[ K_c=pJ_c^2-2BXt^2g=0. \]
+Indeed expanding $c_0^2-z/4-2BN^2p/g$ gives $pK_c/(t^2g^2)$. Next $W=(k+L)DE=(k+L)BpN/R_0$ by \eqref{eq:prod}; substituting in $e_5=B(aD+bE)+2W$ gives
+\[ (e_5-Bt(B+N))R_0=BN(2pL-b^2h-h^2k). \]
+Insert $R_0=2BN^2p/g$ and $tk=b^2-2Bp(X-N^2)/g$ to obtain
+\[ H_c=tN[e_5-Bt(B+N)]-Bz(X-N^2)-g(tj+z/2)=0. \]
+These deductions, including each strict guard, are the forward direction from the commuting certificate to the algebraic core.
+
+Put $D_0=6j+t$, $G_0=4D_0$, $\nu=j+t/2$ and clear denominators by defining
+\begin{align*}
+ Z_n&=4tj\nu-2t^3+8te_2-12e_3,& p_n&=t^2D_0-Z_n,\\
+ N_n&=4j^2D_0-Z_n,& B_n&=(p_n-G_0e_2-2G_0j\nu)/3,\\
+ X_n&=(B_n+G_0j\nu)^2-Z_nG_0\nu^2-p_n B_n+B_n^2-e_4G_0^2,\\
+ d_n&=(B_n+N_n)(B_nN_n+X_n),& J_n&=d_n+2B_n(X_n-N_n^2),\\
+ H_n&=tN_n[e_5G_0^2-B_nt(B_n+N_n)]G_0\\
+ &\hspace{7mm}-4B_nZ_n(X_n-N_n^2)-d_n(tjG_0+2Z_n),\\
+ K_n&=p_nJ_n^2-2B_nX_nt^2d_nG_0.
+\end{align*}
+The C test uses $0\leq u<\tau/5$, $t=\tau-5u$, and the two equalities $H_n=K_n=0$ together with the seven polynomial inequalities
+\begin{equation}\label{eq:guards}
+ j,Z_n,p_n,N_n,B_n-N_n,X_n,t^2d_nG_0-2p_nJ_n>0.
+\end{equation}
+They are equivalent to \eqref{eq:guards-rational} on this domain: $D_0,G_0>0$, $z=Z_n/D_0$, $p=p_n/G_0$, $N=N_n/G_0$, $B=B_n/G_0$, $X=X_n/G_0^2$, $g=d_n/G_0^3$, $J_c=J_n/G_0^3$; furthermore $H_n=G_0^4 H_c$ and $K_n=G_0^7K_c$. The last inequality is exactly the numerator of $c_0$ after multiplying by its positive denominator.
+
+\subsection{Independent sufficiency and matrix reconstruction}
+Assume the equalities and strict guards. Define $c_0=t/2-pJ_c/(tg)$, $h=\sqrt z$, $a=(t+h)/2$, $b=(t-h)/2$, $L=j+h/2$, $k=c_0-h/2$. The displayed guards imply $0<h<t$, $N>0$, $B>N>0$, $X>0$, $g>0$. Since $J_c=BN(B-N)+(3B+N)X>0$, $c_0<t/2$. By $K_c=0$ and the identity above, $c_0^2-z/4=2BN^2p/g>0$, and $c_0>0$ yields $0<k<b$. Since $j>0,N>0$, also $L>h$. Write $R_0=k(k+h)$ and $s=b-k=t/2-c_0$. From $s=pJ_c/(tg)$ and $K_c=0$ one obtains $N^2s^2/R_0=X$. Form the five edge squares $A,B,C,D,E$ by \eqref{eq:edges} and \eqref{eq:DE}. The first three are positive. For the last two,
+\[ R_0(E-aN/(k+h))=(B+N)R_0-N(tc_0-z/2)=Np(B-N)/(B+N)>0. \]
+So $D\geq E>0$. The product identity follows directly, without constructing a certificate:
+\begin{align*}
+ R_0DE-BpN&=(B^2+X)R_0-2BNc_0s-BpN\\
+ &=\frac{BNp}{g}\{2N(B^2+2BN+X)+J_c-3g\}=0,
+\end{align*}
+where the bracket is zero by the definitions of $g,J_c$. Also $AC=p(k+L)^2N/R_0$, hence $\sqrt{ABCDE}=Bp(k+L)N/R_0$ with the positive sign. Direct matching expansion of the characteristic polynomial now gives exactly
+\begin{align*}
+ e_2&=p-3B-2j\nu,\\
+ e_3&=(4tj\nu-2t^3+8te_2-(6j+t)z)/12,\\
+ e_4&=(B+j\nu)^2-z\nu^2/4-pB+B^2-X,\\
+ e_5&=Bt(B+N)+[Bz(X-N^2)+g(tj+z/2)]/(tN).
+\end{align*}
+The first three follow from the previous coefficient formulas, and the last follows from the positive cycle product and the two edge expressions. They agree with the prescribed coefficients by the definitions and $H_c=0$. Therefore the matrix with diagonal $(a,0,0,b,0)$ and edge weights $(\sqrt A,\sqrt B,\sqrt C,\sqrt D,\sqrt E)$ has the shifted spectrum; adding $uI$ realizes the original list. No assertion that the constructed matrix is extreme is needed for this sufficiency argument.
+
+\section{The reflection test}\label{sec:R}
+A strict low-trace list passing the basic conditions has the form
+\[ (\rho,a,b,-q_s,-q_l),\qquad \rho>a\geq b>\tau>0,\quad 0<q_s\leq q_l\leq\rho. \]
+Indeed if $\lambda_4\geq0$, then $\tau\geq\lambda_2+\lambda_3$ by the Perron inequality, a contradiction; and if $\rho=a$ then $\tau\geq b$ by both negative roots being bounded below by $-\rho$.
+A reflection-symmetric full cycle can be written with diagonals $(g,e,h,e,g)$, edges $(x,y,y,x,z_0)$, $x,y,z_0>0$, $g,e,h\geq0$. Its odd and even blocks are
+\[ \begin{pmatrix}g-z_0&x\\x&e\end{pmatrix},\qquad
+ \begin{pmatrix}g+z_0&x&0\\x&e&\sqrt2y\\0&\sqrt2y&h\end{pmatrix}. \]
+The Perron root is in the even block, since the cycle is connected and its positive Perron vector is reflection-invariant. The odd block has its smaller root at most $e\leq\tau$ and larger root at least $e\geq0$, by interlacing. In this strict region its two roots must therefore consist of one positive and one negative root, with the positive root different from the simple Perron root. Choose $(\mu,\beta)=(a,b)$ or $(b,a)$ and $(q,k)=(q_s,q_l)$ or $(q_l,q_s)$, assigning $(\mu,-q)$ to the odd block and $(\rho,\beta,-k)$ to the even block. This gives all four assignments, including duplicates when roots repeat.
+Put $d=q-\mu=(\rho-k)+(\beta-\tau)>0$, and $r=g+e$. Matching trace and determinant of the odd block gives
+\[ 0\leq r\leq\tau/2,\quad 0\leq e\leq r,\quad
+ g=r-e,\quad h=\tau-2r,\quad z_0=r+d,\quad x^2=(\mu-e)(q+e)>0. \]
+Let $w=g+z_0=2r-e+d$. Matching the second coefficient of the even block gives
+\[2y^2=Y+A_r e,\quad A_r=2(r+d)>0,\quad
+ Y=k(\rho+\beta)-\rho\beta-\mu q+\tau d+2(\tau-d)r-4r^2 .\]
+The determinant condition $weh-w(2y^2)-x^2h=-\rho\beta k$ is equivalent to $F(e)=A_re^2+B_re+C_r=0$, where
+\begin{align*}
+ B_r&=Y+A_r(\tau-4r-d),\qquad
+ C_r=-(2r+d)Y-(\tau-2r)\mu q+\rho\beta k,\\
+ U&=A_rr^2+B_rr+C_r,\qquad \Delta=B_r^2-4A_rC_r.
+\end{align*}
+The problem at fixed $r$ is exactly existence of a zero of the convex quadratic $F$ in the interval $[\max(0,-Y/A_r),r]$. When $Y<0$, at the left endpoint $2y^2=0$, and $F$ there equals $(h-\rho)(h-\beta)(h+k)>0$: the odd two-by-two matching conditions make this the remaining even characteristic polynomial evaluated at $h$, with the determinant condition written as $F$. A direct verification substitutes $e=-Y/A_r$ into $F$ or uses $weh-x^2h=h[we-x^2]$. Thus the following is a purely sign-polynomial test:
+\begin{enumerate}
+\item Require $Y+A_rr\geq0$.
+\item If $Y\geq0$, require both $C_r\geq0$ or $U\geq0$, and
+\[ C_r\leq0\ \text{or}\ U\leq0\ \text{or}\ (B_r\leq0,\ B_r+2A_rr\geq0,\ \Delta\geq0). \]
+\item If $Y<0$, require
+\[ U\leq0\ \text{or}\ (B_r-2Y\leq0,\ B_r+2A_rr\geq0,\ \Delta\geq0). \]
+\end{enumerate}
+The first requirement means the interval is nonempty. For a convex quadratic the maximum on a compact interval occurs at an endpoint, and the minimum is at an endpoint or the stationary point. The second and third requirements are precisely that the maximum be nonnegative and the minimum nonpositive. The location of the stationary point follows by multiplying its defining inequalities by $2A_r>0$. The left endpoint in the third case is strictly positive in value, explaining why no second endpoint sign is needed for the maximum there. The reconstructed $y$ cannot be zero at a root: otherwise $h$ is an even-block eigenvalue, impossible since $0\leq h\leq\tau<\beta$ and $k>0$.
+The eight polynomials needed for these decisions are
+\[ Y,\quad Y+A_rr,\quad B_r,\quad B_r+2A_rr,\quad B_r-2Y,\quad C_r,\quad U,\quad\Delta. \]
+Their degree bounds in $r$ are $(2,2,2,2,2,3,3,4)$, of total 20. Isolate their distinct real zeros on $[0,\tau/2]$, ignoring nonzero constants and identically zero polynomials; include the endpoints. There are at most 22 points and 21 open intervals. Their signs are constant on each interval, and all zeros and endpoints must be checked exactly. Hence at most 43 sign cells per assignment suffice. Every accepted cell gives the nonnegative matrix by choosing $r$, then the specified quadratic root $e$ and the positive square roots for $x,y$. The closed inequalities in the test retain all tangencies. Also reflection realizability is preserved by adding $uI$; no outer shift variable is needed in this test.
+
+\section{Projection and the bound of 144 pairs}\label{sec:projection}
+For this section $t,e_2,e_3,e_4,e_5$ are initially independent coefficient variables. We retain the polynomial notation of Section~\ref{sec:C}.
+\subsection{A nonzero projection valid for every input}
+The polynomials $H_n,K_n$ are weighted homogeneous of weights 12 and 21, respectively. Assign weights $1,1,2,3,4,5$ to $j,t,e_2,e_3,e_4,e_5$, respectively. Their leading terms as polynomials in $j$ follow from
+\begin{align*}
+ N_n&=24j^3+O(j^2), & B_n&=-16j^3-12tj^2+O(j),\\
+ X_n&=320j^6+O(j^5), & d_n&=-512j^9+O(j^8),\\
+ J_n&=7680j^9+O(j^8).
+\end{align*}
+The first term of $H_n$ has $j$-degree at most 10; the other terms contribute $-65536t$ and $16384t$ at degree 11. For $K_n$ its first term contributes $-4t\cdot7680^2$ at degree 20, and the second has degree at most 19. Therefore $\deg_jH_n=11$, $\deg_jK_n=20$ for $t\ne0$, with leading coefficients $-49152t$ and $-235929600t$ respectively.
+Fix the original list and let
+\[ R_\lambda(u)=\Res_j(H_n(j,u),K_n(j,u)), \]
+where the coefficients are those of the shifted list. Substituting $j=uy$ in the determinant or using the homogeneous scaling law for resultants gives the weight bound
+\[ \deg_u R_\lambda\leq12\cdot20+21\cdot11-11\cdot20=251. \]
+More explicitly, for $u\ne0$ the scaled resultant $u^{-251}R_\lambda(u)$ equals the corresponding resultant evaluated at $\lambda/u-\mathbf1$. Its limit as $u$ tends to infinity is the resultant at $(t,e_2,e_3,e_4,e_5)=(-5,10,-10,5,-1)$, independent of the original list. Reducing this latter constant modulo 7, the ascending coefficient arrays of $H_n,K_n$ are
+\begin{align*}
+ H_n &: (0,5,0,2,6,2,3,2,2,1,2,4),\\
+ K_n &: (3,3,4,5,0,6,2,6,5,3,2,3,2,2,2,0,3,0,0,4,6).
+\end{align*}
+The 31-by-31 Sylvester determinant in descending order (20 shifted rows of $H_n$, followed by 11 of $K_n$) is $3\pmod7$, by Gaussian elimination over $\mathbb F_7$. Thus the leading constant is nonzero; the projection has degree exactly 251 for every input. This alone proves finiteness: in the positive-trace interval the degrees in $j$ never drop; at any projected $u_0$ the common $j$ values are roots of a nonzero gcd. Moreover each distinct common value consumes at least one unit of resultant vanishing order, because the specialized Sylvester matrix has nullity equal to the gcd degree, so constant invertible row operations give at least that many rows divisible by $u-u_0$. This yields a universal bound of 251 pairs even without the following sharpening.
+
+For the first subresultant $S_1(j,u)=D(u)j+C(u)$, the subresultant determinant formula identifies $[j^i]S_1$, up to the fixed row-order sign, with the $29\times29$ minor on columns $29,28,\ldots,2,i$ for $i=0,1$. Its rows are $j^sK_n$ for $0\leq s\leq9$ and $j^sH_n$ for $0\leq s\leq18$. These minors commute with specialization. When the subresultant remainder sequence has successive degrees $20,11,10,\ldots,1,0$, its degree-one member represents index one in the determinantal normalization.
+A coefficient in column $c$ of a shifted row of weight $w+s$ has $u$-degree at most $w+s-c$. Each determinant term uses every row and every selected column once, giving
+\[
+ \deg_u [j^i]S_1\leq 10(21)+19(12)+\sum_{s=0}^{9}s+\sum_{s=0}^{18}s-\sum_{c=2}^{29}c-i=220-i .
+\]
+Thus $\deg_u C\leq220$ and $\deg_u D\leq219$.
+
+\subsection{Universal factors}
+Define $\delta=-20t^3/9+8te_2-12e_3$. We prove divisibility by $t^{20}\delta^{29}$ before spectral specialization. In forming the quotient we are removing resultant multiplicity attributable to inadmissible roots. For $t>0$ and $\delta=0$ the multiplicity removed comes from the cluster at $D_0=0$.
+
+\paragraph{The trace factor.} From the explicit expressions,
+\begin{align*}
+ H_n+2Z_nJ_n&=tG_0[N_n(e_5G_0^2-B_nt(B_n+N_n))-jd_n],\\
+ K_n+Z_nJ_n^2&=t^2[D_0J_n^2-2B_nX_nd_nG_0].
+\end{align*}
+Let $F=\QQ(e_2,e_3,e_4,e_5)$. In $F[[t]]$ reverse the fixed degrees by setting $H^*(y)=y^{11}H_n(1/y)$, $K^*=y^{20}K_n(1/y)$, $J^*=y^9J_n(1/y)$, $Z_n^*=y^2Z_n(1/y)$. At $t=0$, $Z_n=-12e_3$, $J_n$ has leading coefficient 7680, and evaluation at $j=t=0$ gives
+\[
+ (N_n,B_n,X_n,d_n,J_n,H_n)
+ =(12e_3,4e_3,-16e_3^2,512e_3^3,-768e_3^3,-18432e_3^4).
+\] The leading coefficient of $H^*$ is a unit. Modulo $t$, $H^*=24e_3 y^2J^*$ and $J^*(0)=7680$; the factors $y^2$ and $J^*$ are coprime. After making $H^*$ monic, Hensel lifting factors it into monic degrees 2 and 9 with those reductions. In the rank-two quotient algebra, $K^*\equiv12e_3y^2(J^*)^2=0\pmod t$, so the determinant of multiplication by $K^*$ has a factor $t^2$. In the rank-nine quotient algebra, $y$ and $Z_n^*$ are units and $H^*=0$ gives $J^*\in tA_9$. The second identity then gives $K^*\in t^2A_9$ and its multiplication determinant contains $t^{18}$. Multiplicativity of the resultant and reversing both fixed degrees (which changes only a sign) give $t^{20}$. The vanishing of the coefficients of $t^0,\ldots,t^{19}$ in the fraction field implies their vanishing in the polynomial ring, so no specialization with $e_3=0$ is excluded.
+
+\paragraph{The second factor.} Treat $Q=\delta$ as an independent variable and replace $j$ by $(D_0-t)/6$ and $e_3$ by $-(Q+20t^3/9-8te_2)/12$. Expansion yields
+\begin{align*}
+ Z_n&=Q+tD_0(D_0+t)/9,&p_n&=-Q+8t^2D_0/9-tD_0^2/9,\\
+ N_n&=-Q+D_0^2(D_0-3t)/9,&
+ B_n&=-Q/3+(4t^2/9-4e_2/3)D_0-tD_0^2/9-2D_0^3/27.
+\end{align*}
+By inspection of the remaining product formulas, $H_n\in(D_0,Q)^4$ and $K_n\in(D_0,Q)^7$. The pure $D_0^4$ and $D_0^7$ terms vanish modulo $Q$: set $b_1=4t^2/9-4e_2/3$, $x_2=2b_1^2-4t^2b_1/3-16e_4$; at $Q=0$ one has $B_n=b_1D_0+O(D_0^2)$, $X_n=x_2D_0^2+O(D_0^3)$, $d_n=b_1x_2D_0^3+O(D_0^4)$, $J_n=3b_1x_2D_0^3+O(D_0^4)$. The coefficients in question are respectively $-4t^2b_1x_2/9+4t^2b_1x_2/9$ and $8t^2b_1^2x_2^2-8t^2b_1^2x_2^2$, both zero. This does not require $b_1$ or $x_2$ to be nonzero.
+
+\begin{lemma}[Sylvester valuation]\label{lem:valuation}
+Let $R$ be a commutative integral domain, $\eta\in R$ a nonzero non-unit, and $a,b$ positive integers. Suppose $P,Q_1\in R[D]$ have degrees $m,n$, respectively, with $m\geq a$, $n\geq b$. Suppose their $D^i$ coefficients are divisible by $\eta^{\max(a-i,0)}$ and $\eta^{\max(b-i,0)}$, respectively, and the $D^a,D^b$ coefficients are additionally divisible by $\eta$. Then the resultant is divisible by $\eta^{ab+1}$.
+\end{lemma}
+\begin{proof}
+Use the ascending-power Sylvester matrix, with columns numbered $c=0,\ldots,m+n-1$. Write $L=a+b$. Assign the row weights $\min(a+k,L)$ to the $n$ shifts of $P$ and $\min(b+k,L)$ to the $m$ shifts of $Q_1$; assign column weights $\min(c,L)$. Divide each row by its indicated power of $\eta$ and multiply each column by its indicated power. Every entry remains in the ring by the coefficient divisibility conditions. The extracted exponent is
+\[\sum\text{row weights}-\sum\text{column weights}
+ =L(L+1)/2-a(a+1)/2-b(b+1)/2=ab.\]
+There are exactly $L$ rows with weight below $L$. After scaling, those rows vanish modulo $\eta$ in columns $c\geq L$, and also at $c=L-1$: rows of weight at most $L-2$ contain an extra factor, and rows of weight $L-1$ use precisely the two additionally divisible coefficients. These $L$ rows can thus be supported on only $L-1$ columns modulo $\eta$. Every determinant term contains another $\eta$, proving the claim.
+\end{proof}
+Apply the lemma in $R=\QQ[t,e_2,e_4,e_5][\delta]$ with $\eta=\delta$ and $(a,b,m,n)=(4,7,11,20)$. The affine change in the eliminated variable affects the resultant by a nonzero rational factor. Hence $\delta^{29}$ divides the universal resultant. As $t$ and $\delta$ are coprime in the universal polynomial ring, their product $t^{20}\delta^{29}$ divides it.
+
+\subsection{Multiplicity at admissible pairs}
+Fix a real spectrum and a positive-trace $u_0$ with $\delta(u_0)=0$. Write $w=u-u_0$ and $s=\ord_w\delta\geq1$. In $\CC[[w]]$ the leading coefficients in $D_0$ are units (since $t(u_0)>0$), so the specialized reductions factor as $D_0^{m_0}P_r(D_0)$ and $D_0^{n_0}Q_r(D_0)$, with $P_r(0),Q_r(0)\ne0$. The vanishing pure coefficients established above give $m_0\geq5$ and $n_0\geq8$. Since $\gcd(D_0^{m_0},P_r)=\gcd(D_0^{n_0},Q_r)=1$ in $\CC[D_0]$, Hensel lifting factors $H_n$ and $K_n$ in $\CC[[w]][D_0]$ as
+\[
+ H_n = P_0(D_0,w)\,\widetilde{P}(D_0,w),\qquad K_n = Q_0(D_0,w)\,\widetilde{Q}(D_0,w),
+\]
+where $P_0,Q_0$ are monic in $D_0$ reducing to $D_0^{m_0},D_0^{n_0}\pmod w$, while $\widetilde{P},\widetilde{Q}$ reduce to $P_r,Q_r\pmod w$ and hence are units in $\CC[[w,D_0]]$ with nonzero constant terms at $(w,D_0)=(0,0)$. Let $\widetilde{P}(D_0,w)^{-1}=\sum_{k\geq0} b_k(w)D_0^k\in\CC[[w]][[D_0]]$. If $H_n=\sum_{r=0}^{11} a_r(w)D_0^r$, then the $D_0^i$ coefficient of $P_0=H_n\widetilde{P}^{-1}$ is
+\[
+ [D_0^i]P_0 = \sum_{r=0}^{i} a_r(w)\,b_{i-r}(w)\qquad(0\leq i\leq m_0).
+\]
+Because every $a_r(w)$ ($0\leq r\leq 4$) is divisible by $\delta^{\max(4-r,0)}$ and also $\delta\mid a_4(w)$, every summand for $i\leq 4$ inherits at least $\delta^{\max(4-i,0)}$ and $[D_0^4]P_0\in(\delta)$ in $\CC[[w]]$. By the same convolution with $\widetilde{Q}^{-1}$, $[D_0^i]Q_0$ inherits $\delta^{\max(7-i,0)}$ for $0\leq i\leq 7$ with $[D_0^7]Q_0\in(\delta)$. Applying Lemma~\ref{lem:valuation} over the domain $R=\CC[[w]]$ with $\eta=\delta$ and $(a,b,m,n)=(4,7,m_0,n_0)$ gives $\delta^{29}\mid\Res_{D_0}(P_0,Q_0)$, hence $\ord_w\Res_{D_0}(P_0,Q_0)\geq 29s$ even when $s>1$ (since the nullity step in Lemma~\ref{lem:valuation} operates modulo $(\delta)$ rather than merely modulo $w$). By multiplicativity of the resultant, $\Res_{D_0}(H_n,K_n)$ is a unit multiple of $\Res_{D_0}(P_0,Q_0)\,\Res_{D_0}(\widetilde{P},\widetilde{Q})$ because the crossed resultants $\Res_{D_0}(P_0,\widetilde{Q})$ and $\Res_{D_0}(\widetilde{P},Q_0)$ reduce modulo $w$ to powers of $Q_r(0)\ne0$ and $P_r(0)\ne0$ and are therefore units in $\CC[[w]]$. Every common root with $D_0\ne0$ at $w=0$ lies in the reductions $P_r,Q_r$ of $\widetilde{P},\widetilde{Q}$ and contributes at least one unit of $w$-valuation to $\Res_{D_0}(\widetilde{P},\widetilde{Q})$ by the Sylvester nullity argument above. The factor $t^{20}$ is a unit here.
+For $\delta(u_0)\ne0$ and $t>0$, both removed factors are units. All admissible pairs have $D_0=6j+t>0$, so none belongs to the removed zero cluster. Thus for
+\[ S_\lambda(u)=R_\lambda(u)/(t(u)^{20}\delta(u)^{29}), \]
+the vanishing order at any admissible $u_0$ is at least the number of distinct admissible $j$ values there.
+The shifts give $e_2(u)=e_2(0)-4\tau u+10u^2$ and $e_3(u)=e_3(0)-3e_2(0)u+6\tau u^2-10u^3$, hence
+\[ \delta(u)=\delta(0)+4(\tau^2/3-e_2(0))u+(4\tau/3)u^2-20u^3/9. \]
+As $t$ is linear, the quotient is nonzero of degree $251-20-3\cdot29=144$. After removing resultant multiplicity attributable to inadmissible roots, summing the remaining vanishing orders bounds the number of distinct admissible pairs by 144. In particular a fiber with $\delta=0$ must not be discarded: if the quotient vanishes there, the original equalities and all guards still have to be tested. One may independently test all such fibers for computational convenience. This completes the sharper bound without making it a prerequisite for the raw finite projection.
+
+\subsection{Finite exact decision}
+For an arbitrary real list, Theorem~\ref{thm:global} quantifies the parameters $r,e,u,j$ over $\RR$. Its bound on the number of admissible pairs is independent of how the input is represented. A finite exact decision procedure requires effective arithmetic, comparison and root isolation. Given rational numbers or real algebraic numbers specified by defining polynomials and isolating intervals, these operations are effective. For Branch C, isolate the real roots $u$ of $S_\lambda$ in $[0,\tau/5)$, including the rational endpoint zero if it is a root. At each such root, specialize in its ordered algebraic field, compute the gcd of the original $H_n,K_n$ as polynomials in $j$, take its square-free part, isolate its real roots, and test \eqref{eq:guards}. This algorithm terminates since the degrees in $j$ do not drop for $t>0$. A nonzero linear subresultant supplies a shortcut, not a replacement for the gcd when that shortcut degenerates. One may alternatively count real roots satisfying the simultaneous sign conditions using Hermite--Tarski trace forms. A separate exact $\delta=0$ test and the raw resultant are valid fallback routes. No timeout, numeric failure, or zero subresultant constitutes a nonrealizability proof.
+
+\section{Completion of the necessity and sufficiency arguments}
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+The basic conditions and the outer construction follow from Section~\ref{sec:classic}. At trace zero the Perron inequalities, $\lambda_2+\lambda_5\leq0$, and $\sum_i\lambda_i^3\geq0$ give the necessary and sufficient conditions of Spector. Since $\lambda_2+\lambda_5=-(\lambda_1+\lambda_3+\lambda_4)$ in this case, the second test agrees with the first. In the remaining region suppose a realizing matrix exists. Lemma~\ref{lem:shift} gives its maximal downward shift. If the shifted trace is zero, Z succeeds. Otherwise the normalized extreme support theorem gives H or a complete five-cycle with at least one positive and one zero matrix diagonal. No strictly positive realization is possible because subtracting the smallest positive diagonal entry would permit a further shift. Lemma~\ref{lem:positive} supplies the complementary certificate. Proposition~\ref{prop:H} excludes H.
+For a complete five-cycle with at least three positive matrix diagonals, the certificate has at most two positive diagonals. Sections~\ref{sec:q0}--\ref{sec:q2adj} either give a positive realization (impossible), a reflection realization, or exclude strict low trace. For exactly one or two positive matrix diagonals, Section~\ref{sec:few} gives either a reflection realization, an interior point (also impossible by maximality), an excluded low-trace endpoint, or the non-reflection core of Section~\ref{sec:C}. The weak endpoint of the latter is impossible at an extreme positive trace by Lemma~\ref{lem:q0}; the strict core therefore satisfies C. In the reflection case, addition of $u_*I$ preserves reflection support, so the original list passes R by the complete four-assignment argument. All possible support patterns of the shifted extreme spectrum are exhausted. This proves necessity.
+Conversely, Z follows by the trace-zero theorem followed by the nonnegative shift; R and C each reconstruct a specific nonnegative symmetric matrix with the required coefficients and hence spectrum. Thus every successful test suffices. The finite bounds have been proved in the corresponding sections. The argument permits repeated roots everywhere, including in the complementary positivity and coefficient-map arguments.
+\end{proof}
+
+\section{Computational verification, formalization, and scope}\label{sec:computations}
+\paragraph{Verified identities.}
+\begingroup\sloppy
+The supplement \texttt{verify\_\allowbreak algebra.py} performs 381 exact algebraic checks with rational coefficients. For Proposition~\ref{prop:H} it recovers the linear system, the $F_1,F_3$ factorization, and the determinants used in both the asymmetric and reflection cases. For Lemma~\ref{lem:q0} it computes \eqref{eq:q0diag} and the trace form \eqref{eq:q0quad}, its principal minor and its restrictions in the four exceptional cases. For Sections~\ref{sec:q2nonadj} and~\ref{sec:q2adj} it checks the displayed certificates, projected commutators, trace calculations, reflection blocks and the adjacent missing-edge factorization.
+\par\endgroup
+
+The script also checks the cycle commutator and characteristic-coefficient formulas, the one-diagonal residual, the adjacent-diagonal chart and its derivatives, the nonadjacent missing-chord factorization, and the elimination and reconstruction identities of Section~\ref{sec:C}. For Section~\ref{sec:R} it checks the reflection-block coefficient identities. For Section~\ref{sec:projection} it computes the modular Sylvester determinant, the trace-factor identities, the local expansions at $Q=\delta$ and the shift polynomial $\delta(u)$.
+
+\paragraph{Verified decisions.}
+The rational-list dispatcher \texttt{sniep5.py} and the rational-coefficient C solver \texttt{core\_solver.py} are in \texttt{solver/}. The regression suite checks the outer, trace-zero, Z, R and C decisions and admissible $\delta=0$ fibers. At $u=0$, $j=19/2$, the strict C test rejects the weak witness returned by the auxiliary fixed-shift solver (\texttt{weak\_fixed\_shift.py}) because $B_n-N_n=X_n=0$. For $(1000,363,350,-680,-747)$ and for the eigenvalues of the integer five-cycle with characteristic polynomial
+\[
+ x^5-8x^4-863x^3+4439x^2+152046x-1120815,
+\]
+the suite excludes Z and each of the four R assignments and verifies a strict C witness; Appendix~\ref{app:certificates} gives the exact certificates. As independent stress tests from recent literature, the solver also rejects the non-realizable spectrum $(200,100,99,-154,-155)$ from the impossibility region of~\cite{JKS} (excluding R in $7,9,7,9$ cells and rejecting strict C), accepts the exact $1+4ab=0$ boundary point $(140,49,49,-100,-100)$ of~\cite{Petkov} on Branch~R, brackets both sides of $1+4ab=0$ by accepting $(1000,350,350,-714,-714)$ on Branch~R and rejecting $(1000,350,350,-715,-715)$ across all branches, and confirms scale invariance by rejecting $10^{21}(1000,350,350,-715,-715)$ without overflow.
+
+\paragraph{Formalization in Lean 4.}
+\begingroup\sloppy
+The complete mathematical criterion and both finite bounds are formally verified in Lean~4 (\texttt{v4.37.0-rc2}) over Mathlib (pinned in \texttt{lake-manifest.json} at commit \texttt{4ff82958b7858075a295783dd7afde928a214438}) across 28 Lean source files totaling 12,131 lines (27 library files of 12,099 lines plus the 32-line referee audit entry point \texttt{Audit.lean}). In particular, \texttt{Audit.lean} verifies equivalence of \texttt{RealizableSpec5} with the characteristic-polynomial formulation using Mathlib's \texttt{Matrix.charpoly} $\exists A\in\RR^{5\times 5},\; A^{\mathsf T}=A \land (\forall i,j,\, 0\le A_{ij}) \land \chi_A=\prod_{i=1}^5(X-\lambda_i)$ (up to conjunction associativity), type-checks \texttt{Sniep5Criterion}, the main theorems, and the classical pillar proofs, and audits their axioms. Specifically, \texttt{Sniep5.\allowbreak sniep5\_\allowbreak global\_\allowbreak criterion} and \texttt{Sniep5.\allowbreak sniep5\_\allowbreak global\_\allowbreak criterion\_\allowbreak with\_\allowbreak finite\_\allowbreak bounds} (together with \texttt{BranchR.\allowbreak cells\_\allowbreak sign\_\allowbreak invariant} and \texttt{S\_\allowbreak lam\_\allowbreak natDegree}) prove:
+\begin{enumerate}
+\item the full realizability equivalence of Theorem~\ref{thm:global} for arbitrary ordered real five-tuples;
+\item the Branch~R partition of $[0,\tau/2]$ into at most 43 nonempty pairwise-disjoint cells per assignment on which each of the eight sign polynomials is sign-invariant (\texttt{BranchR.\allowbreak cells\_\allowbreak sign\_\allowbreak invariant}), the Branch~R predicate is constant, and $\le 43$-point finite sampling suffices; and
+\item the Branch~C degree-144 projection quotient (\texttt{S\_\allowbreak lam\_\allowbreak natDegree}) and upper bound of at most 144 distinct admissible real parameter pairs $(u,j)$.
+\end{enumerate}
+Crucially, the development also contains internal first-principles proofs of all three classical inputs: the McDonald--Neumann inequality (\texttt{mcdonald\_\allowbreak neumann\_\allowbreak ineq\_\allowbreak proved}), Spector's trace-zero characterization (\texttt{spector\_\allowbreak zero\_\allowbreak trace\_\allowbreak iff\_\allowbreak proved}), and the Loewy--McDonald extreme-support classification (\texttt{loewy\_\allowbreak mcdonald\_\allowbreak 2004\_\allowbreak thm4\_\allowbreak proved}). The build passes with zero errors and zero warnings, zero \texttt{sorry}/\texttt{admit}, zero custom axioms, and zero compiler-trust escapes (\texttt{native\_decide}, \texttt{Lean.ofReduceBool}, or \texttt{Lean.trustCompiler}). Checking \texttt{\#print axioms} on all 241 audited declarations (239 theorems and 2 definitions) in \texttt{Verification.lean} and all five headline theorems in \texttt{Audit.lean} confirms dependence solely on Lean's three standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}. Two scope boundaries remain explicit: the Sylvester valuation lemma of Section~\ref{sec:projection} is formalized for the $(a,b,m,n)=(4,7,11,20)$ instance used in the degree-144 bound (alongside the general exponent arithmetic identity), and the Lean statements formulate the criteria over $\RR$ rather than certifying an executable rational root-isolation procedure.
+\par\endgroup
+
+\paragraph{Software extensions.}
+Exporting individual witnesses for arbitrary real algebraic inputs and constructing a realizing matrix on the trace-zero branch (and hence on Z by adding a scalar matrix) remain open implementation tasks in the Python/Node solver.
+
+\clearpage
+\appendix
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\appendixname~\csname the#1\endcsname\quad}
+\makeatother
+\section{Exact certificates for non-reflection examples}\label{app:certificates}
+The first spectrum is $(1000,363,350,-680,-747)$. Its five linear factors give $P_1$. For the second spectrum take the integer cycle with diagonals $(5,0,0,3,0)$ and edges $(12,15,12,14,13)$, with characteristic polynomial $P_2$. Exact expansion gives
+\begin{align*}
+ P_1(x)&=x^5-286x^4-1096441x^3+201565870x^2\\
+       &\hspace{25mm}+245411448000x-64536318000000,\\
+ P_2(x)&=x^5-8x^4-863x^3+4439x^2+152046x-1120815 .
+\end{align*}
+The traces are $286$ and $8$. Newton's identity at trace zero gives
+\[
+ \sum_{k=1}^5(\lambda_k-\tau/5)^3=-3[x^2]P_i(x+\tau/5)
+ =\begin{cases}-725520708/25 &\text{(Example 1)},\\-16101/25 &\text{(Example 2)}.\end{cases}
+\]
+Both lists satisfy Step~1 and $\lambda_3>\tau>0$ (see the root intervals below for $P_2$). The negative cubic sums exclude Z.
+
+\paragraph{Exclusion of R.}
+For each ordered spectrum $(\rho,a,b,-q_s,-q_l)$, the table indexes an assignment by the roots $(\mu,-q)$ of its odd block. The remaining roots form the even block. Every entry counts rejected sets covering $0\leq r\leq\tau/2$, including both endpoints.
+\[
+\begin{array}{lrrrr}
+\toprule
+ (\mu,q)&(a,q_s)&(a,q_l)&(b,q_s)&(b,q_l)\\
+\midrule
+ P_1\quad\text{point and open sign cells}&7&11&7&11\\
+ P_2\quad\text{closed bisection intervals}&23&178&21&74\\
+\bottomrule
+\end{array}
+\]
+In fact the minimum test alone excludes every set in the table. With $F(e)=A_re^2+B_re+C_r$, $U=F(r)$ and $\Delta=B_r^2-4A_rC_r$ as in Section~\ref{sec:R}, put $V=(B_r+2A_rr\geq0)\land(\Delta\geq0)$. On the feasible interval $[\max(0,-Y/A_r),r]$, a nonpositive minimum requires at least one of
+\begin{align*}
+ &U\leq0,\\
+ &Y\geq0\ \land\ \big(C_r\leq0\ \lor\ (B_r\leq0\land V)\big),\\
+ &Y<0\ \land\ B_r-2Y\leq0\ \land\ V .
+\end{align*}
+These conditions test the endpoints and the vertex. When $Y<0$ the left endpoint has strictly positive value. For $P_1$, isolate all zeros of the eight sign polynomials in Section~\ref{sec:R} on $[0,143]$. Exact evaluation at each point and at one rational point per gap gives $Y+A_rr\geq0$ and falsifies all three alternatives on every cell.
+
+For $P_2$, the five simple roots lie in the following disjoint closed rational intervals, in decreasing order.
+\[
+\begin{gathered}
+ [199832/7125,929941/33157],\quad [171901/16885,176014/17289],\\
+ [168503/17169,218890/22303],\quad [-239399/12544,-159224/8343],\\
+ [-104596/4991,-725361/34612].
+\end{gathered}
+\]
+Start with $r\in[0,4]$ and evaluate $Y,A_r,B_r,C_r,U,\Delta$ by rational interval arithmetic in the factored order of Section~\ref{sec:R}. For each weak or strict comparison retain it as possible if its enclosure meets the indicated half-line. Bisect at the midpoint while any of the three alternatives is possible, keeping both closed halves. At every leaf all three alternatives are impossible. Thus $F$ is strictly positive wherever $e$ is feasible, also at shared endpoints. The second row counts the leaves of these four covers.
+
+\paragraph{An isolated strict C witness for each polynomial.}
+Use the coefficients of $P_i(x+u)$ in $H_n,K_n$ of Section~\ref{sec:C}. Define $S=\Res_j(H_n,K_n)/(t^{20}\delta^{29})$ as in Section~\ref{sec:projection}. In both examples its irreducible factors over $\QQ$ have (degree, multiplicity) $(6,2),(12,2),(108,1)$. Thus $\deg S=144$ and its square-free part $S_{\rm sf}$ has degree 126. Let $f$ be the unique primitive degree-108 factor with positive leading coefficient. The first subresultant is $D(u)j+C(u)$. Working modulo $f$, set $n=-C\bmod f$, $d=D\bmod f$. The rectangles below specify the individual witnesses.
+\[
+\begin{array}{cll}
+\toprule
+ & I_u & I_j\\
+\midrule
+ P_1 &[247139/212762,\;7110/6121]&[3067/10,\;3068/10]\\
+ P_2 &[157/8618,\;277/15205]&[85790/10000,\;85791/10000]\\
+\bottomrule
+\end{array}
+\]
+In each $I_u\subset[0,\tau/5)$, rational root isolation counts one root of $S_{\mathrm{sf}}$, belonging to $f$. At that root $d\ne0$, so the only possible common $j$ is $n/d$. Outward rational evaluation of the ratio after refining $I_u$ encloses it in the displayed $I_j$. For each example exact substitution gives
+\[
+ d^{11}H_n(n/d,u)\equiv 0,\qquad d^{20}K_n(n/d,u)\equiv 0\pmod f .
+\]
+One way to check either congruence is to clear rational scalar denominators and call the resulting polynomial $T$. Take $b$ to be the largest degree bound among the terms $[j^i]H_n\,n^id^{11-i}$ (or $[j^i]K_n\,n^id^{20-i}$). Evaluate $T(k)/f(k)$ at $k=0,\ldots,b$. Its forward differences of order $b-\deg f+1$ all vanish in each check. Interpolation then proves $f\mid T$ over $\QQ$. Consequently $H_n=K_n=0$ at both specified pairs.
+
+Finally, substitute the displayed closed rectangles into the seven original guard expressions using rational interval arithmetic. In each case the signs of their \emph{lower endpoints}, in the indicated order, are
+\[
+\begin{array}{c|ccccccc}
+ & j & Z_n & p_n & N_n & B_n-N_n & X_n & t^2 d_nG_0-2p_nJ_n\\ \hline
+ P_1 &+&+&+&+&+&+&+\\
+ P_2 &+&+&+&+&+&+&+
+\end{array}
+\]
+where $+$ means strictly positive. Each rectangle therefore isolates one admissible pair, and Section~\ref{sec:C} reconstructs its realizing matrix.
+\begingroup\small\raggedright
+\begin{thebibliography}{11}
+\setlength{\itemsep}{0pt}
+\bibitem{Fiedler} M. Fiedler, Eigenvalues of nonnegative symmetric matrices, \emph{Linear Algebra and its Applications} 9 (1974), 119--142.
+\bibitem{JKS} J. Jin, Z. T. Ke, and B. Sui, A new impossibility region for the $5\times5$ symmetric nonnegative inverse eigenvalue problem, \href{https://arxiv.org/abs/2608.19435}{arXiv:2608.19435} (2026).
+\bibitem{JLL} C. R. Johnson, T. J. Laffey, and R. Loewy, The real and the symmetric nonnegative inverse eigenvalue problems are different, \emph{Proceedings of the American Mathematical Society} 124 (1996), 3647--3651. \href{https://doi.org/10.1090/S0002-9939-96-03587-3}{doi:10.1090/S0002-9939-96-03587-3}.
+\bibitem{Laffey} T. J. Laffey, Extreme nonnegative matrices, \emph{Linear Algebra and its Applications} 275--276 (1998), 349--357. \href{https://doi.org/10.1016/S0024-3795(97)10059-3}{doi:10.1016/S0024-3795(97)10059-3}.
+\bibitem{LM} R. Loewy and J. J. McDonald, The symmetric nonnegative inverse eigenvalue problem for $5\times5$ matrices, \emph{Linear Algebra and its Applications} 393 (2004), 275--298. \href{https://doi.org/10.1016/j.laa.2003.10.018}{doi:10.1016/j.laa.2003.10.018}.
+\bibitem{LS} R. Loewy and O. Spector, A necessary condition for the spectrum of nonnegative symmetric $5\times5$ matrices, \emph{Linear Algebra and its Applications} 528 (2017), 206--272. \href{https://doi.org/10.1016/j.laa.2016.08.006}{doi:10.1016/j.laa.2016.08.006}. Preprint: \href{https://arxiv.org/abs/1602.05051}{arXiv:1602.05051}.
+\bibitem{LS21} R. Loewy and O. Spector, Some notes on the spectra of nonnegative symmetric $5\times5$ matrices, \emph{Linear and Multilinear Algebra} 69 (2021), 1363--1382. \href{https://doi.org/10.1080/03081087.2019.1646205}{doi:10.1080/03081087.2019.1646205}.
+\bibitem{MN} J. J. McDonald and M. Neumann, The Soules approach to the inverse eigenvalue problem for nonnegative symmetric matrices of order $n\leq5$, \emph{Contemporary Mathematics} 259 (2000), 387--407. \href{https://doi.org/10.1090/conm/259/04110}{doi:10.1090/conm/259/04110}.
+\bibitem{Petkov} S. Petkov, The repeated-pair symmetric nonnegative inverse eigenvalue problem in dimension five, \emph{Hexagon} 2611.00565v1 (2026), \href{https://hexagonmath.org/2611.00565v1}{hexagonmath.org/2611.00565v1}.
+\bibitem{Spector} O. Spector, A characterization of trace zero symmetric nonnegative $5\times5$ matrices, \emph{Linear Algebra and its Applications} 434 (2011), 1000--1017. \href{https://doi.org/10.1016/j.laa.2010.10.006}{doi:10.1016/j.laa.2010.10.006}. \href{https://arxiv.org/abs/0903.5519}{arXiv:0903.5519}, Theorem~3.
+\bibitem{Smigoc} H. \v{S}migoc, A note on Guo's perturbation result for symmetric nonnegative matrices, \href{https://arxiv.org/abs/2610.14759}{arXiv:2610.14759} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

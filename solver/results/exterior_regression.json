@@ -1,0 +1,81 @@
+{
+  "module": "exterior-exact",
+  "domain": "rational inputs; finite Number means its exact binary64 rational",
+  "passed": 12,
+  "results": [
+    {
+      "name": "original_0",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_1",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_2",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_3",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_4",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_5",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_6",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_7",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "rounding_regression",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "underflow_regression",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "smallest_binary64_scale",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "large_scale",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    }
+  ],
+  "oldIncorrectUnderflowMatrixRejected": true,
+  "numericalPreviewIsNotProof": true
+}
