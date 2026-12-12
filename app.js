@@ -268,6 +268,7 @@ fields.forEach(el=>{
 });
 $("link").onclick=async()=>{
   const url=new URL(location.href);
+  url.search="";
   url.hash=$("link").dataset.slug;
   try{
     await navigator.clipboard.writeText(url.href);
