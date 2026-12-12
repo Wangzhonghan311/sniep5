@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Decide whether five rational numbers are the eigenvalues of a real symmetric entrywise nonnegative matrix. An in-browser implementation of Zhonghan Wang’s finite algebraic criterion.">
+  <title>SNIEP₅ · Exact spectrum solver</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="./mark.svg" width="32" height="32" alt="">SNIEP₅</div>
+    <nav>
+      <a href="https://doi.org/10.5281/zenodo.25075851"><span data-t="paper">Preprint</span> ↗</a>
+      <a href="https://github.com/Wangzhonghan311/sniep5/blob/v2.0.0/Audit.lean"><span data-t="lean">Lean proof</span> ↗</a>
+      <a href="https://github.com/Wangzhonghan311/sniep5">GitHub ↗</a>
+      <button id="language" lang="zh-Hans" type="button">中文</button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="label" data-t="title">Symmetric nonnegative inverse eigenvalue problem</p>
+      <h1 data-t="question">Can this <em>spectrum</em> be realized?</h1>
+      <p data-t="intro">Test whether five rational numbers are the eigenvalues of a real symmetric 5 × 5 matrix with nonnegative entries.</p>
+    </div>
+    <noscript>This solver requires JavaScript. You can also run the Python solver from the GitHub repository.</noscript>
+    <form id="solver" novalidate>
+      <div class="row">
+        <h2 data-t="spectrum">Eigenvalues</h2>
+        <select id="example" aria-label="Load example"></select>
+      </div>
+      <div id="inputs">
+        <label>λ₁<input type="text" value="5" aria-label="λ₁"></label>
+        <label>λ₂<input type="text" value="3" aria-label="λ₂"></label>
+        <label>λ₃<input type="text" value="2" aria-label="λ₃"></label>
+        <label>λ₄<input type="text" value="-3" aria-label="λ₄"></label>
+        <label>λ₅<input type="text" value="-4" aria-label="λ₅"></label>
+      </div>
+      <div class="row commands">
+        <div>
+          <p id="hint" data-t="hint">Any order. Use integers, fractions (2/5) or finite decimals (0.4).</p>
+          <p id="issue" role="alert"></p>
+        </div>
+        <button id="solve" class="primary" type="submit"><span data-t="solve">Check spectrum</span> <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+    <section id="pending" hidden>
+      <div class="row">
+        <strong id="stage" role="status"></strong>
+        <button id="stop" data-t="stop">Stop</button>
+      </div>
+      <p id="timing"></p>
+      <p data-t="loadingNote">The first R or C test downloads Python and SymPy. Algebraic elimination can take several minutes. Keep this tab open.</p>
+    </section>
+    <div role="status" class="sr" id="announce"></div>
+    <section id="answer" hidden>
+      <div class="result">
+        <div class="explanation">
+          <p id="branch" class="label"></p>
+          <h2 id="verdict"></h2>
+          <p id="why"></p>
+          <p id="extra"></p>
+          <p id="ordered" class="mono"></p>
+          <div class="actions">
+            <button id="copy" data-t="copy">Copy JSON</button>
+            <button id="save" data-t="save">Download JSON</button>
+            <button id="link" data-t="link" hidden>Copy example link</button>
+          </div>
+        </div>
+        <div id="witness" hidden>
+          <p class="label" id="matrixHeading"></p>
+          <div class="scroll"><table id="matrix"></table></div>
+          <p id="matrixNote"></p>
+          <p id="scrollNote" data-t="scroll" hidden></p>
+        </div>
+      </div>
+      <details id="record">
+        <summary data-t="record">Solver output</summary>
+        <pre id="json" tabindex="0"></pre>
+      </details>
+    </section>
+    <details class="method">
+      <summary data-t="method">How the criterion works</summary>
+      <div data-t="math"></div>
+      <p><a href="https://github.com/Wangzhonghan311/sniep5/blob/v2.0.0/paper/manuscript.tex#L34-L49" data-t="theorem">Theorem 1.1 ↗</a> · <a href="https://github.com/Wangzhonghan311/sniep5/tree/v2.0.0/solver" data-t="source">Release solver ↗</a></p>
+    </details>
+    <p class="fine" data-t="privacy">Runs in your browser. R and C load Pyodide from jsDelivr and SymPy from PyPI. Your inputs stay on this device.</p>
+  </main>
+  <footer>
+    <span>Zhonghan Wang · <a href="https://github.com/Wangzhonghan311/sniep5/tree/v2.0.0">v2.0.0</a></span>
+    <a href="https://doi.org/10.5281/zenodo.25075851">DOI 10.5281/zenodo.25075851 ↗</a>
+  </footer>
+</body>
+</html>
