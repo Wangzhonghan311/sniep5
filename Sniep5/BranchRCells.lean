@@ -349,7 +349,8 @@ def cells : List (Set ℝ) :=
   | [] => []
   | a :: tail => cellsFrom a tail
 
-private theorem cells_spec (ht : 0 ≤ tau) :
+/-- Every cell is a singleton or an open gap free of critical points. -/
+theorem cells_spec (ht : 0 ≤ tau) :
     CellPartition (cells rho mu beta q k tau) (Icc 0 (tau / 2)) ∧
       ∀ I ∈ cells rho mu beta q k tau, (∃ x, I = {x}) ∨
         ∃ l u, I = Ioo l u ∧ ∀ x ∈ I, x ∉ critSet rho mu beta q k tau := by
@@ -405,10 +406,6 @@ theorem cells_zero_trace : cells rho mu beta q k 0 = [{0}] := by
     simp only [zero_div, Icc_self, mem_singleton_iff, Finset.mem_singleton]
     tauto
   simp [cells, hpts, Finset.sort_singleton, cellsFrom]
-
-/-- Equality of all three sign predicates, including the zero case. -/
-def SameSign (x y : ℝ) : Prop :=
-  (0 < x ↔ 0 < y) ∧ (x = 0 ↔ y = 0) ∧ (x < 0 ↔ y < 0)
 
 theorem SameSign.nonneg {x y : ℝ} (h : SameSign x y) : 0 ≤ x ↔ 0 ≤ y := by
   simp only [← not_lt, h.2.2]
@@ -479,7 +476,13 @@ theorem sign_cells_43 (ht : 0 ≤ tau) : SignCells43 tau (SignTest rho mu beta q
   ⟨cells _ _ _ _ _ _, cells_length_le _ _ _ _ _ _, cells_partition _ _ _ _ _ _ ht,
     fun _ hI _ hr₁ _ hr₂ => cells_signTest_invariant _ _ _ _ _ _ ht hI hr₁ hr₂⟩
 
-theorem finite_sampling_43 (ht : 0 ≤ tau) : Sampling43 tau (SignTest rho mu beta q k tau) := by
+/-- The samples meet each cell of the sign partition in exactly one point. -/
+theorem representative_sampling_43 (ht : 0 ≤ tau) :
+    ∃ samples : Finset ℝ, samples.card ≤ 43 ∧
+      (∀ r ∈ samples, r ∈ Icc 0 (tau / 2)) ∧
+      (∀ I ∈ cells rho mu beta q k tau, ∃! r, r ∈ samples ∧ r ∈ I) ∧
+      ((∃ r, SignTest rho mu beta q k tau r) ↔
+        ∃ r ∈ samples, SignTest rho mu beta q k tau r) := by
   classical
   let cs := cells rho mu beta q k tau
   have hpart : CellPartition cs (Icc 0 (tau / 2)) := cells_partition rho mu beta q k tau ht
@@ -488,7 +491,7 @@ theorem finite_sampling_43 (ht : 0 ≤ tau) : Sampling43 tau (SignTest rho mu be
   have hsample (I : ↥cs.toFinset) : sample I ∈ I.val :=
     (hpart.nonempty I.val (List.mem_toFinset.1 I.property)).choose_spec
   let samples := cs.toFinset.attach.image sample
-  refine ⟨samples, ?_, ?_, ?_⟩
+  refine ⟨samples, ?_, ?_, ?_, ?_⟩
   · calc
       samples.card ≤ cs.toFinset.attach.card := Finset.card_image_le
       _ = cs.toFinset.card := Finset.card_attach
@@ -497,6 +500,16 @@ theorem finite_sampling_43 (ht : 0 ≤ tau) : Sampling43 tau (SignTest rho mu be
   · intro r hr
     obtain ⟨I, _, rfl⟩ := Finset.mem_image.1 hr
     exact hpart.subset (List.mem_toFinset.1 I.property) (hsample I)
+  · intro I hI
+    let J : ↥cs.toFinset := ⟨I, List.mem_toFinset.2 hI⟩
+    refine ⟨sample J, ⟨Finset.mem_image_of_mem _ (Finset.mem_attach _ _), hsample J⟩, ?_⟩
+    rintro r ⟨hr, hrI⟩
+    obtain ⟨K, _, rfl⟩ := Finset.mem_image.1 hr
+    have he : K.val = I := by
+      by_contra hne
+      have hd := hpart.disjoint.forall (List.mem_toFinset.1 K.property) hI hne
+      exact Set.disjoint_left.1 hd (hsample K) hrI
+    exact congrArg sample (Subtype.ext he : K = J)
   · constructor
     · rintro ⟨r, hr⟩
       have hrange : r ∈ Icc 0 (tau / 2) := ⟨hr.1, by linarith [hr.2.1]⟩
@@ -507,6 +520,10 @@ theorem finite_sampling_43 (ht : 0 ≤ tau) : Sampling43 tau (SignTest rho mu be
       exact (cells_signTest_invariant rho mu beta q k tau ht hI hrI (hsample J)).1 hr
     · rintro ⟨r, _, hr⟩
       exact ⟨r, hr⟩
+
+theorem finite_sampling_43 (ht : 0 ≤ tau) : Sampling43 tau (SignTest rho mu beta q k tau) := by
+  obtain ⟨samples, hcard, hrange, _, hiff⟩ := representative_sampling_43 rho mu beta q k tau ht
+  exact ⟨samples, hcard, hrange, hiff⟩
 
 end BranchR
 

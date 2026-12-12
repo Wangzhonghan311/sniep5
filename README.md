@@ -14,21 +14,34 @@ test. The main theorems depend only on `propext`, `Classical.choice`, and
 
 ## Palomar submission
 
-[`Challenge.lean`](Challenge.lean) states Theorem 1.1, both finite bounds,
-and the three classical results. Its spectrum, algebraic tests, and matrix
-patterns are defined in the statement file. Its imports come from Mathlib.
-[`Solution.lean`](Solution.lean) proves the five corresponding declarations
-from the existing development, whose statement definitions are in
-[`Sniep5/Statement.lean`](Sniep5/Statement.lean). Those definitions and the
-Challenge definitions use the same imports and declaration order so Lean
-elaborates them identically. [`comparator.json`](comparator.json) names
-the declarations and the three permitted axioms. The source, scope, and
-production account are recorded in [`formalization.yaml`](formalization.yaml).
+[`Challenge.lean`](Challenge.lean) imports only Mathlib. It states the global
+criterion, the combined finite bounds, the reflection partition theorem, and
+the three classical results. [`Solution.lean`](Solution.lean) proves all six
+declarations. [`comparator.json`](comparator.json) lists their names and the
+three permitted axioms. [`formalization.yaml`](formalization.yaml) records
+the sources, scope, and production account.
+
+Both `Sniep5.Palomar.reflection_cells_43` and the combined theorem use
+`ReflectionCells43`. For each of the four assignments at nonnegative trace,
+the interval `[0, τ/2]` is partitioned into at most 43 nonempty, pairwise
+disjoint singletons and open intervals. On each cell, the test is constant
+and each of the eight polynomials listed in `AssignmentPolys` has constant
+sign, including the zero case. The same partition admits a set of at most
+43 samples containing exactly one point per cell. A passing real value
+exists if and only if a sampled point passes.
+
+The basic spectrum and test definitions are in
+[`Sniep5/Statement.lean`](Sniep5/Statement.lean). The reflection proof uses
+`cells_spec`, `cells_sign_invariant`, `cells_signTest_invariant`, and
+`representative_sampling_43` in [`Sniep5/BranchRCells.lean`](Sniep5/BranchRCells.lean).
+Lean checks by definitional equality that the eight displayed polynomials
+are the ones used in that proof. The sampling theorem is existential over
+the reals. It does not verify the executable root-isolation code.
 
 On this branch, `lake build` builds the library, Challenge, Solution, and Audit.
 `bash check_lean4.sh` runs the warning-free build and checks the library's 241
-axiom reports plus all 11 reports in `Audit.lean`, including the five Solution
-proofs. On Linux with Bubblewrap, run `lake comparator` to compare the five
+axiom reports plus all 12 reports in `Audit.lean`, including the six Solution
+proofs. On Linux with Bubblewrap, run `lake comparator` to compare the six
 statements and replay their proofs with the pinned Lean toolchain.
 
 ## Reproduce v2.0.0

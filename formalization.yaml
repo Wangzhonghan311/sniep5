@@ -7,11 +7,13 @@ project:
     Necessary and sufficient algebraic conditions for an ordered list of five
     real numbers to be the spectrum of a real symmetric entrywise nonnegative
     matrix. The positive low-trace case uses a trace-zero shift, four reflection
-    tests with at most 43 cells or samples per assignment, and a non-reflection
-    test with at most 144 distinct admissible real parameter pairs. The
-    development also proves the McDonald–Neumann inequality, Spector's
-    trace-zero characterization, and the Loewy–McDonald extreme-support
-    classification.
+    tests, and a non-reflection test with at most 144 distinct admissible real
+    parameter pairs. Each reflection assignment partitions the search interval
+    into at most 43 singletons and open intervals. All eight polynomials have
+    constant sign on each cell, and exactly one representative per cell suffices
+    to decide that test. The development also proves the McDonald–Neumann
+    inequality, Spector's trace-zero characterization, and the Loewy–McDonald
+    extreme-support classification.
   authors: [Zhonghan Wang]
   responsible_maintainers: [Zhonghan Wang]
   contact: wangzhonghan0311@gmail.com
@@ -28,7 +30,7 @@ sources:
     id: "doi:10.5281/zenodo.25075851"
     location: "https://doi.org/10.5281/zenodo.25075851"
     relationship: formalizes
-    note: "Zenodo preprint, 2026, version 2.0.0. Theorem 1.1 supplies the global criterion and finite bounds."
+    note: "Zenodo preprint, 2026, version 2.0.0. Theorem 1.1 gives the global criterion and finite bounds. Section 8 gives the reflection sign partition."
     license: CC-BY-4.0
     author_endorsement: participated
   - title: The Soules approach to the inverse eigenvalue problem for nonnegative symmetric matrices of order n ≤ 5
@@ -93,11 +95,11 @@ automation:
       tool_setup: AI assistance with proof search, Lean 4 formalization, and manuscript drafting.
     - method: agent
       framework: OpenAI Codex
-      tool_setup: AI assistance with registry packaging, statement comparison, and kernel axiom audits.
+      tool_setup: AI assistance with registry packaging, the proof of one representative per cell, statement comparison, and kernel axiom audits.
   notes: >-
     Zhonghan Wang is the human author and maintainer. The Lean kernel checks
     every theorem in the proof development. The development has zero unfinished
-    proofs and zero custom axioms. Challenge contains the five explicit
+    proofs and zero custom axioms. Challenge contains the six explicit
     statement-only proof placeholders used by Comparator.
 
 fidelity:
@@ -125,6 +127,10 @@ alignment:
       status: proved
     - source: "Wang (2026), Theorem 1.1, realizability and finite bounds"
       lean: Sniep5.Palomar.sniep5_global_criterion_with_finite_bounds
+      module: Solution
+      status: proved
+    - source: "Wang (2026), Theorem 1.1 and Section 8, sign partition and representative sampling"
+      lean: Sniep5.Palomar.reflection_cells_43
       module: Solution
       status: proved
     - source: "McDonald–Neumann (2000), Lemma 4.1, and Loewy–McDonald (2004), Lemma 1 and Remark 1"

@@ -224,6 +224,10 @@ def Sampling43 (tau : ℝ) (test : ℝ → Prop) : Prop :=
   ∃ samples : Finset ℝ, samples.card ≤ 43 ∧
     (∀ r ∈ samples, r ∈ Icc 0 (tau / 2)) ∧
     ((∃ r : ℝ, test r) ↔ ∃ r ∈ samples, test r)
+/-- Equality of all three sign predicates, including the zero case. -/
+def SameSign (x y : ℝ) : Prop :=
+  (0 < x ↔ 0 < y) ∧ (x = 0 ↔ y = 0) ∧ (x < 0 ↔ y < 0)
+
 /-- The sign test for one of the four assignments in `BranchRCondition`. -/
 def AssignmentSignTest (lam : Spec5) (swapPositive swapNegative : Bool) (r : ℝ) : Prop :=
   let mu := if swapPositive then lam 2 else lam 1
@@ -246,4 +250,35 @@ def Sniep5Criterion (lam : Spec5) : Prop :=
     else if lam 2 ≤ trace5 lam then True
     else SpectorCondition (shiftSpectrum lam (trace5 lam / 5)) ∨
       BranchRCondition lam ∨ BranchCCondition lam
+
+namespace Palomar
+
+/-- The eight polynomials of §8 for one reflection assignment, in manuscript order. -/
+noncomputable def AssignmentPolys (lam : Spec5) (sp sn : Bool) : List ℝ[X] :=
+  let rho := lam 0
+  let tau := trace5 lam
+  let mu := if sp then lam 2 else lam 1
+  let beta := if sp then lam 1 else lam 2
+  let q := -(if sn then lam 4 else lam 3)
+  let k := -(if sn then lam 3 else lam 4)
+  let d := q - mu
+  let a := C 2 * (X + C d)
+  let y := C (k * (rho + beta) - rho * beta - mu * q + tau * d) + C (2 * (tau - d)) * X - C 4 * X ^ 2
+  let b := y + a * (C tau - C 4 * X - C d)
+  let c := -(C 2 * X + C d) * y - C (mu * q) * (C tau - C 2 * X) + C (rho * beta * k)
+  [y, y + a * X, b, b + C 2 * (a * X), b - C 2 * y, c,
+    a * X ^ 2 + b * X + c, b ^ 2 - C 4 * (a * c)]
+
+/-- A single sign partition with exactly one representative per cell. -/
+def ReflectionCells43 (lam : Spec5) (sp sn : Bool) : Prop :=
+  let test := BranchR.AssignmentSignTest lam sp sn
+  let domain := Icc 0 (trace5 lam / 2)
+  ∃ cs : List (Set ℝ), cs.length ≤ 43 ∧ BranchR.CellPartition cs domain ∧
+    (∀ I ∈ cs, ((∃ x, I = {x}) ∨ ∃ l u, I = Ioo l u) ∧
+      ∀ r ∈ I, ∀ s ∈ I, (test r ↔ test s) ∧
+        ∀ p ∈ AssignmentPolys lam sp sn, BranchR.SameSign (p.eval r) (p.eval s)) ∧
+    ∃ samples : Finset ℝ, samples.card ≤ 43 ∧ (∀ r ∈ samples, r ∈ domain) ∧
+      (∀ I ∈ cs, ∃! r, r ∈ samples ∧ r ∈ I) ∧ ((∃ r, test r) ↔ ∃ r ∈ samples, test r)
+
+end Palomar
 end Sniep5

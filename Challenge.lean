@@ -11,22 +11,15 @@ public import Mathlib.Analysis.Real.Sqrt
 /-!
 # The symmetric nonnegative inverse eigenvalue problem in dimension five
 
-Theorem 1.1 of Zhonghan Wang's preprint specifies when an ordered real five-tuple is
-the spectrum of a real symmetric, entrywise nonnegative matrix. Ordering allows ties
-and the characteristic polynomial retains multiplicities. Lean indices start at zero.
-
-Apply the Perron, nonnegative trace, and McDonald–Neumann tests first. At trace
-zero, use Spector's criterion, including the zero tuple. At positive trace, the
-initial tests suffice if the third eigenvalue is at most the trace. Otherwise
-test the trace-zero shift Z, the four reflection assignments R, and the
-non-reflection equations and guards C. The bounds count cells or samples per R
-assignment and distinct admissible real pairs in C.
+Theorem 1.1 of Zhonghan Wang's preprint characterizes ordered spectra with
+multiplicities. Indices start at zero. For each reflection assignment, §8
+partitions the search interval into points and open intervals and takes
+one representative from each cell.
 
 <https://doi.org/10.5281/zenodo.25075851>
 -/
 
 namespace Sniep5
-
 open Polynomial Set
 open scoped BigOperators
 
@@ -55,8 +48,7 @@ def PerronCondition (lam : Spec5) : Prop :=
 /-- Step 4's trace range. Ordering and the Step 1 tests are separate conditions. -/
 def StrictLowTrace (lam : Spec5) : Prop :=
   0 < trace5 lam ∧ trace5 lam < lam 2
-/-- The simplex with vertices c, d, e, i, l with the faces opposite i and c
-removed. The inequalities express the barycentric coordinates of Lemma 3.1. -/
+/-- The normalized strict low-trace region of Lemma 3.1. -/
 def InU1 (lam : Spec5) : Prop :=
   lam 0 = 1 ∧ IsOrdered5 lam ∧ -1 ≤ lam 4 ∧ StrictLowTrace lam
 /-- A common shift of all five entries. A positive value shifts downward. -/
@@ -87,8 +79,7 @@ def ZeroPatternH (A : Matrix (Fin 5) (Fin 5) ℝ) : Prop :=
        .positive, .zero, .positive, .zero, .positive;
        .zero, .positive, .zero, .nonnegative, .positive;
        .zero, .positive, .positive, .positive, .zero]
-/-- The cycle pattern of §2, including its specified diagonal entries,
-up to simultaneous permutation. -/
+/-- The cycle pattern of §2, up to simultaneous permutation. -/
 def ZeroPatternC (A : Matrix (Fin 5) (Fin 5) ℝ) : Prop :=
   matchesPattern A
     !![.positive, .positive, .positive, .zero, .zero;
@@ -124,10 +115,8 @@ def SignTest (rho mu beta q k tau r : ℝ) : Prop :=
         (c ≤ 0 ∨ upper ≤ 0 ∨ (b ≤ 0 ∧ 0 ≤ b + 2 * a * r ∧ 0 ≤ disc))) ∨
      (y < 0 ∧
         (upper ≤ 0 ∨ (b - 2 * y ≤ 0 ∧ 0 ≤ b + 2 * a * r ∧ 0 ≤ disc))))
-
 end BranchR
-/-- At least one of the four odd/even assignments passes the univariate test.
-The input is understood to have passed Step 1 and to be in Step 4. -/
+/-- At least one of the four odd/even assignments passes the univariate test. -/
 def BranchRCondition (lam : Spec5) : Prop :=
   ∃ (swapPositive swapNegative : Bool) (r : ℝ),
     let mu := if swapPositive then lam 2 else lam 1
@@ -139,10 +128,7 @@ def BranchRCondition (lam : Spec5) : Prop :=
 /-- The k-th elementary symmetric coefficient of a spectrum, for k ≤ 5. -/
 noncomputable def spectrumCoeff (lam : Spec5) (k : ℕ) : ℝ :=
   (-1) ^ k * (spectrumPolynomial lam).coeff (5 - k)
-
 namespace Projection
-
-section
 variable {R : Type*} [CommRing R]
 
 /-- The linear denominator 6j + t of the non-reflection parametrization. -/
@@ -188,10 +174,7 @@ def Kn (half third j t e2 e3 e4 : R) : R :=
   pn half j t e2 e3 * Jn half third j t e2 e3 e4 ^ 2 -
     2 * Bn half third j t e2 e3 * Xn half third j t e2 e3 e4 * t^2 *
       dn half third j t e2 e3 e4 * G0 j t
-
-end
 end Projection
-
 namespace BranchC
 /-- The two cleared equations and seven strict guards at a fixed (u,j). -/
 def PolynomialTest (t e2 e3 e4 e5 j : ℝ) : Prop :=
@@ -208,7 +191,6 @@ def PolynomialTest (t e2 e3 e4 e5 j : ℝ) : Prop :=
     Projection.Kn half third j t e2 e3 e4 = 0 ∧
     0 < j ∧ 0 < z ∧ 0 < p ∧ 0 < n ∧ 0 < b - n ∧ 0 < x ∧
     0 < t ^ 2 * d * Projection.G0 j t - 2 * p * J
-
 end BranchC
 
 /-- The non-reflection test on a common shift with strictly positive remaining trace. -/
@@ -224,15 +206,9 @@ structure CellPartition (cells : List (Set ℝ)) (domain : Set ℝ) : Prop where
   nonempty : ∀ I ∈ cells, I.Nonempty
   disjoint : cells.Pairwise Disjoint
   cover : (⋃ I ∈ cells, I) = domain
-/-- A partition of the search interval with at most 43 cells on which the test is constant. -/
-def SignCells43 (tau : ℝ) (test : ℝ → Prop) : Prop :=
-  ∃ cs : List (Set ℝ), cs.length ≤ 43 ∧ CellPartition cs (Icc 0 (tau / 2)) ∧
-    ∀ I ∈ cs, ∀ r₁ ∈ I, ∀ r₂ ∈ I, test r₁ ↔ test r₂
-/-- At most 43 samples in the closed search interval suffice to decide existence. -/
-def Sampling43 (tau : ℝ) (test : ℝ → Prop) : Prop :=
-  ∃ samples : Finset ℝ, samples.card ≤ 43 ∧
-    (∀ r ∈ samples, r ∈ Icc 0 (tau / 2)) ∧
-    ((∃ r : ℝ, test r) ↔ ∃ r ∈ samples, test r)
+/-- Equality of all three sign predicates, including the zero case. -/
+def SameSign (x y : ℝ) : Prop :=
+  (0 < x ↔ 0 < y) ∧ (x = 0 ↔ y = 0) ∧ (x < 0 ↔ y < 0)
 /-- The sign test for one of the four assignments in `BranchRCondition`. -/
 def AssignmentSignTest (lam : Spec5) (swapPositive swapNegative : Bool) (r : ℝ) : Prop :=
   let mu := if swapPositive then lam 2 else lam 1
@@ -240,7 +216,6 @@ def AssignmentSignTest (lam : Spec5) (swapPositive swapNegative : Bool) (r : ℝ
   let q := -(if swapNegative then lam 4 else lam 3)
   let k := -(if swapNegative then lam 3 else lam 4)
   SignTest (lam 0) mu beta q k (trace5 lam) r
-
 end BranchR
 /-- A shift and positive cycle parameter satisfying both cleared equations and all guards. -/
 def AdmissiblePair (lam : Spec5) (u j : ℝ) : Prop :=
@@ -257,19 +232,49 @@ def Sniep5Criterion (lam : Spec5) : Prop :=
       BranchRCondition lam ∨ BranchCCondition lam
 
 namespace Palomar
--- The five theorem bodies below are the deliberate Comparator placeholders.
+/-- The eight polynomials of §8 for one reflection assignment, in manuscript order. -/
+noncomputable def AssignmentPolys (lam : Spec5) (sp sn : Bool) : List ℝ[X] :=
+  let rho := lam 0
+  let tau := trace5 lam
+  let mu := if sp then lam 2 else lam 1
+  let beta := if sp then lam 1 else lam 2
+  let q := -(if sn then lam 4 else lam 3)
+  let k := -(if sn then lam 3 else lam 4)
+  let d := q - mu
+  let a := C 2 * (X + C d)
+  let y := C (k * (rho + beta) - rho * beta - mu * q + tau * d) + C (2 * (tau - d)) * X - C 4 * X ^ 2
+  let b := y + a * (C tau - C 4 * X - C d)
+  let c := -(C 2 * X + C d) * y - C (mu * q) * (C tau - C 2 * X) + C (rho * beta * k)
+  [y, y + a * X, b, b + C 2 * (a * X), b - C 2 * y, c,
+    a * X ^ 2 + b * X + c, b ^ 2 - C 4 * (a * c)]
+
+/-- A single sign partition with exactly one representative per cell. -/
+def ReflectionCells43 (lam : Spec5) (sp sn : Bool) : Prop :=
+  let test := BranchR.AssignmentSignTest lam sp sn
+  let domain := Icc 0 (trace5 lam / 2)
+  ∃ cs : List (Set ℝ), cs.length ≤ 43 ∧ BranchR.CellPartition cs domain ∧
+    (∀ I ∈ cs, ((∃ x, I = {x}) ∨ ∃ l u, I = Ioo l u) ∧
+      ∀ r ∈ I, ∀ s ∈ I, (test r ↔ test s) ∧
+        ∀ p ∈ AssignmentPolys lam sp sn, BranchR.SameSign (p.eval r) (p.eval s)) ∧
+    ∃ samples : Finset ℝ, samples.card ≤ 43 ∧ (∀ r ∈ samples, r ∈ domain) ∧
+      (∀ I ∈ cs, ∃! r, r ∈ samples ∧ r ∈ I) ∧ ((∃ r, test r) ↔ ∃ r ∈ samples, test r)
+
+-- The six compared theorem bodies are the only placeholders.
 set_option warn.sorry false
+
+/-- Section 8. The point and open interval partition for each reflection assignment. -/
+theorem reflection_cells_43 (lam : Spec5) (ht : 0 ≤ trace5 lam) (sp sn : Bool) :
+    ReflectionCells43 lam sp sn := by sorry
+
 /-- Theorem 1.1. The global algebraic tests are necessary and sufficient for realization. -/
 theorem sniep5_global_criterion (lam : Spec5) (horder : IsOrdered5 lam) :
     RealizableSpec5 lam ↔ Sniep5Criterion lam := by sorry
 
-/-- The equivalence with both finite bounds: 43 cells and samples per R assignment and
+/-- The equivalence with both finite bounds: at most 43 sign cells per R assignment and
 144 distinct admissible C pairs. -/
 theorem sniep5_global_criterion_with_finite_bounds (lam : Spec5) (horder : IsOrdered5 lam) :
     (RealizableSpec5 lam ↔ Sniep5Criterion lam) ∧
-    (0 ≤ trace5 lam → ∀ swapPositive swapNegative : Bool,
-      BranchR.SignCells43 (trace5 lam) (BranchR.AssignmentSignTest lam swapPositive swapNegative) ∧
-      BranchR.Sampling43 (trace5 lam) (BranchR.AssignmentSignTest lam swapPositive swapNegative)) ∧
+    (0 ≤ trace5 lam → ∀ sp sn : Bool, ReflectionCells43 lam sp sn) ∧
     (0 < trace5 lam → {p : ℝ × ℝ | AdmissiblePair lam p.1 p.2}.Finite ∧
       {p : ℝ × ℝ | AdmissiblePair lam p.1 p.2}.ncard ≤ 144) := by sorry
 
