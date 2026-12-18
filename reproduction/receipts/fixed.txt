@@ -1,0 +1,158 @@
+== audit ==
+4: detected wrong equality, actual - claimed = -2*(p - q)*(y - z)*(y + z)
+4: (5) slack, interlacing lower bound and replacement (6) verified
+5: simultaneous perturbation, including P02, verified
+7: reflection 1 -R + U c degree 2 leading -U
+7: reflection 1 -R + U d degree 2 leading -U
+7: reflection 1 b c degree 2 leading 1 - U
+7: reflection 1 b d degree 2 leading 1 - U
+7: reflection 0 -R + U c degree 2 leading -U
+7: reflection 0 -R + U d degree 2 leading -U
+7: reflection 0 b c degree 2 leading -(2*U - 1)/2
+7: reflection 0 b d degree 2 leading -(2*U - 1)/2
+7: elimination and reconstruction identities verified
+8: F,G clearing denominators verified
+8: no identically zero F on a real z>1/2 fiber
+9: verified unscaled Res leading coefficient -59344078449942451582237572857856*U**5*(U - 1)*(3*U - 1)
+9/10: exact projection and sign of leading term checked (1000, 363, 350, -680, -747)
+9/10: exact projection and sign of leading term checked (100, 36, 36, -72, -72)
+9/10: exact projection and sign of leading term checked (9545, 3808, 2920, -6816, -7250)
+== jets ==
+fourth-order replacement verified, wrong divisor rejected
+all nontrivial 4-column Leibniz terms have order at least four
+corrected lower bound verified, previous equality differs by p
+== translated ==
+translated low and high coefficients, exceptional sixth coefficient OK
+== quotient ==
+B=0: orders 2 and 1, derivative, degrees 3 and 6 verified
+reversed at m=0: 2*(U + 2*z - 1)*(-3*U**2 + 6*U*z + 6*z**2 - 6*z + 1)/(3*U - 1)**3
+reversed at m=0: 4*(U + 2*z - 1)**2*(-3*U**2 + 6*U*z + 6*z**2 - 6*z + 1)**2/(3*U - 1)**6
+reversed at m=0: 8*(U + 2*z - 1)*(-3*U**2 + 6*U*z + 6*z**2 - 6*z + 1)/(3*U - 1)**3
+reversal: first jet and generic transverse derivative verified
+(1000, 363, 350, -680, -747) degree 98 70 45 distinct roots z>1/2 7
+(9545, 3808, 2920, -6816, -7250) degree 98 70 45 distinct roots z>1/2 7
+(100, 36, 36, -72, -72) degree 98 70 45 distinct roots z>1/2 7
+(200, 100, 99, -154, -155) degree 98 70 45 distinct roots z>1/2 7
+(4, 2, 2, -3, -4) degree 98 70 45 distinct roots z>1/2 4
+(7, 3, 2, -5, -6) degree 98 70 45 distinct roots z>1/2 4
+(8, 3, 2, -5, -7) degree 98 70 45 distinct roots z>1/2 4
+== verify ==
+check_trace_zero OK
+check_path OK
+check_second_variation OK
+check_cycle OK
+check_resultant_degree OK
+check_algebraic_signs OK
+[0, 0, 0, 0, 0] True (1)
+[1, 1, 0, 0, -1] True (1)
+[3, 3, -2, -2, -2] False (1)
+[100, 35, 34, -72, -72] True (14)
+[100, 40, 20, -72, -88] True trace zero + Perron increase
+[100, 40, 40, -90, -90] False trace zero
+[100, 36, 36, -72, -72] False (19)
+[9544, 3809, 2920, -6816, -7250] False (19)
+[9545, 3808, 2920, -6816, -7250] True (19)
+Repeated-pair sample Counter({('(19)', False): 20, ('(14)', True): 2, ('trace zero + Perron increase', True): 1})
+check_examples OK
+== regress ==
+0 [3, 3, -2, -2, -2] UNSAT (1)
+1 [1, 0, 0, 0, -1] SAT (1)
+2 [1000, 350, 350, -714, -714] SAT (14)
+3 [140, 49, 49, -100, -100] SAT (14)
+4 [100, 35, 34, -72, -72] SAT (14)
+5 [1000, 363, 350, -680, -747] SAT (19)
+6 [1000, 350, 350, -715, -715] UNSAT (19)
+7 [200, 100, 99, -154, -155] UNSAT (19)
+8 [100, 36, 36, -72, -72] UNSAT (19)
+9 [9544, 3809, 2920, -6816, -7250] UNSAT (19)
+10 [9545, 3808, 2920, -6816, -7250] SAT (19)
+11 ['9544.8665', '7616267/2000', 2920, -6816, -7250] UNSAT (19)
+12 ['9544.8666', '19040667/5000', 2920, -6816, -7250] SAT (19)
+rejected status
+rejected factor
+rejected root
+13/13 and scaled permutations OK
+== boundary ==
+B=0: orders 2 and 1, derivative, degrees 3 and 6 verified
+reversed at m=0: 2*(U + 2*z - 1)*(-3*U**2 + 6*U*z + 6*z**2 - 6*z + 1)/(3*U - 1)**3
+reversed at m=0: 4*(U + 2*z - 1)**2*(-3*U**2 + 6*U*z + 6*z**2 - 6*z + 1)**2/(3*U - 1)**6
+reversed at m=0: 8*(U + 2*z - 1)*(-3*U**2 + 6*U*z + 6*z**2 - 6*z + 1)/(3*U - 1)**3
+reversal: first jet and generic transverse derivative verified
+exact common root modulo degree 45 checked. U = 13353/2207
+z 1.71250463976180530 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, 1, 1, 1]
+z 2.29464234333949037 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, -1, 1, 1]
+z 3.10483436497124496 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, -1, -1, 1, 1, 1, 1, -1]
+z 3.41866901361782850 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, -1, 1, 1, 1]
+z 4.80117420461703908 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, -1, 1, -1, 1, -1, 1, 1, -1]
+z 4.96620527106520221 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+z 5.46512508248157560 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+r 9544 45 degree False 98 degree (False, '(19)')
+r 9544.8665 45 degree False 98 degree (False, '(19)')
+r 9544.8666 45 degree True 98 degree (True, '(19)')
+r 9545 45 degree True 98 degree (True, '(19)')
+unique R threshold at scale 2207 (decimal display only) 9544.8665188271925654837
+exact common root modulo degree 45 checked. U = 1363/286
+z 1.56065024103536811 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, 1, 1, 1]
+z 1.62896708686523720 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, 1, 1, 1]
+z 2.47173192559746097 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, -1, -1, 1, 1, 1, 1, -1]
+z 2.77252502057379581 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, -1, 1, 1, 1]
+z 3.82231220861964646 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, -1, 1, -1, 1, -1, 1, 1, -1]
+z 4.26640346004658979 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+z 4.82121470109988831 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+r 1000 45 degree True 98 degree (True, '(19)')
+B=0: orders 2 and 1, derivative, degrees 3 and 6 verified
+reversed at m=0: 2*(U + 2*z - 1)*(-3*U**2 + 6*U*z + 6*z**2 - 6*z + 1)/(3*U - 1)**3
+reversed at m=0: 4*(U + 2*z - 1)**2*(-3*U**2 + 6*U*z + 6*z**2 - 6*z + 1)**2/(3*U - 1)**6
+reversed at m=0: 8*(U + 2*z - 1)*(-3*U**2 + 6*U*z + 6*z**2 - 6*z + 1)/(3*U - 1)**3
+reversal: first jet and generic transverse derivative verified
+exact common root modulo degree 45 checked. U = 13353/2207
+z 1.71250463976180530 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, 1, 1, 1]
+z 2.29464234333949037 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, -1, 1, 1]
+z 3.10483436497124496 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, -1, -1, 1, 1, 1, 1, -1]
+z 3.41866901361782850 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, -1, 1, 1, 1]
+z 4.80117420461703908 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, -1, 1, -1, 1, -1, 1, 1, -1]
+z 4.96620527106520221 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+z 5.46512508248157560 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+r 9545/2207 45 degree True 98 degree (True, '(19)')
+certificates/10.json SAT replay and raw98, independent n-coordinate lifting
+exact common root modulo degree 45 checked. U = 13353/2207
+z 1.71250463976180530 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, 1, 1, 1]
+z 2.29464234333949037 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, -1, 1, 1]
+z 3.10483436497124496 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, -1, -1, 1, 1, 1, 1, -1]
+z 3.41866901361782850 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, -1, 1, 1, 1]
+z 4.80117420461703908 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, -1, 1, -1, 1, -1, 1, 1, -1]
+z 4.96620527106520221 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+z 5.46512508248157560 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+r 19089733/4414000 45 degree False 98 degree (False, '(19)')
+certificates/11.json UNSAT replay and raw98, independent n-coordinate lifting
+exact common root modulo degree 45 checked. U = 13353/2207
+z 1.71250463976180530 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, 1, 1, 1]
+z 2.29464234333949037 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, -1, 1, 1]
+z 3.10483436497124496 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, -1, -1, 1, 1, 1, 1, -1]
+z 3.41866901361782850 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, -1, 1, 1, 1]
+z 4.80117420461703908 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, -1, 1, -1, 1, -1, 1, 1, -1]
+z 4.96620527106520221 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+z 5.46512508248157560 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+r 47724333/11035000 45 degree True 98 degree (True, '(19)')
+certificates/12.json SAT replay and raw98, independent n-coordinate lifting
+certificates/2.json SAT replay and raw98
+exact common root modulo degree 45 checked. U = 1363/286
+z 1.56065024103536811 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, 1, 1, 1]
+z 1.62896708686523720 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, 1, 1, 1]
+z 2.47173192559746097 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, -1, -1, 1, 1, 1, 1, -1]
+z 2.77252502057379581 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, -1, 1, 1, 1]
+z 3.82231220861964646 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, -1, 1, -1, 1, -1, 1, 1, -1]
+z 4.26640346004658979 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+z 4.82121470109988831 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+r 500/143 45 degree True 98 degree (True, '(19)')
+certificates/5.json SAT replay and raw98, independent n-coordinate lifting
+exact common root modulo degree 45 checked. U = 13353/2207
+z 1.71250463976180530 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, 1, 1, 1]
+z 2.29464234333949037 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, 1, -1, 1, 1]
+z 3.10483436497124496 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, -1, -1, 1, 1, 1, 1, -1]
+z 3.41866901361782850 signs D B Z n Y DZ-Y 1-4n H Hmax-H [1, 1, 1, 1, 1, -1, 1, 1, 1]
+z 4.80117420461703908 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, -1, 1, -1, 1, -1, 1, 1, -1]
+z 4.96620527106520221 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+z 5.46512508248157560 signs D B Z n Y DZ-Y 1-4n H Hmax-H [-1, 1, 1, -1, 1, -1, 1, 1, 1]
+r 9544/2207 45 degree False 98 degree (False, '(19)')
+certificates/9.json UNSAT replay and raw98, independent n-coordinate lifting

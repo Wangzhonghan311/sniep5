@@ -1,0 +1,2745 @@
+=== 2. forbidden Lean token scan ===
+PASS: 74 module headers and line limits, 0 placeholders, 0 forbidden tokens
+=== 3. custom axiom declaration scan ===
+PASS: 0 custom axioms
+9 definitions aligned across specification, solution and implementation
+✔ [5612/5762] Built Challenge (3.1s)
+✔ [5615/5762] Built Persistent.Defs (4.3s)
+✔ [5617/5762] Built Sniep5.Statement (4.9s)
+✔ [5619/5762] Built Sniep5.CoreIdentities (4.8s)
+✔ [5621/5762] Built Persistent.Inverse (4.3s)
+✔ [5623/5762] Built Persistent.Path (8.1s)
+✔ [5625/5762] Built Persistent.Reflection (8.4s)
+✔ [5627/5762] Built Sniep5.HAndQ0Identities (12s)
+✔ [5629/5762] Built Persistent.Eliminate (4.3s)
+✔ [5631/5762] Built Persistent.Fiber (9.3s)
+✔ [5633/5762] Built Persistent.Projection (1.0s)
+✔ [5635/5762] Built Persistent.Weighted (3.2s)
+✔ [5637/5762] Built Persistent.Hensel (3.5s)
+✔ [5639/5762] Built Persistent.Coefficients (5.1s)
+✔ [5641/5762] Built Persistent.Scale (5.7s)
+✔ [5643/5762] Built Sniep5.BranchCSufficiency (21s)
+✔ [5645/5762] Built Persistent.Leading (3.4s)
+✔ [5647/5762] Built Persistent.Reduce (5.7s)
+✔ [5649/5762] Built Sniep5.OuterAndShift (4.2s)
+✔ [5651/5762] Built Persistent.DetFactors (5.9s)
+✔ [5653/5762] Built Persistent.Infinity (8.4s)
+✔ [5655/5762] Built Sniep5.ProjectionMod7 (31s)
+✔ [5657/5762] Built Persistent.Nodes (2.7s)
+✔ [5659/5762] Built Persistent.Degree (2.3s)
+✔ [5661/5762] Built Sniep5.BranchRSufficiency (9.1s)
+✔ [5663/5762] Built Persistent.Chart (31s)
+✔ [5665/5762] Built Persistent.Centered (1.9s)
+✔ [5667/5762] Built Sniep5.Spectrum (3.3s)
+✔ [5669/5762] Built Persistent.Affine (3.2s)
+✔ [5671/5762] Built Sniep5.Fiedler (4.4s)
+✔ [5673/5762] Built Sniep5.SecondOrderPositivity (4.6s)
+✔ [5675/5762] Built Persistent.Seventy (4.5s)
+✔ [5677/5762] Built Persistent.Minimum (2.4s)
+✔ [5679/5762] Built Persistent.Quotient (3.0s)
+✔ [5681/5762] Built Persistent.Collision (2.3s)
+✔ [5683/5762] Built Persistent.Odd (3.2s)
+✔ [5685/5762] Built Persistent.Matrix (3.4s)
+✔ [5687/5762] Built Persistent.ReflectMatrix (3.6s)
+✔ [5689/5762] Built Persistent.Count (1.3s)
+✔ [5691/5762] Built Sniep5.HPatternExclusion (19s)
+✔ [5693/5762] Built Sniep5.McDonaldNeumann (2.0s)
+✔ [5695/5762] Built Persistent.Compression (3.3s)
+✔ [5697/5762] Built Sniep5.LoewyMcDonaldGraphs (4.8s)
+✔ [5699/5762] Built Persistent.PathCases (2.9s)
+✔ [5701/5762] Built Sniep5.SpectorZeroTrace (4.4s)
+✔ [5703/5762] Built Persistent.Perron (3.5s)
+✔ [5705/5762] Built Sniep5.LoewyMcDonaldMatching (5.3s)
+✔ [5707/5762] Built Sniep5.LoewyMcDonaldPath (5.4s)
+✔ [5709/5762] Built Persistent.Outer (2.0s)
+✔ [5711/5762] Built Persistent.Screen (1.7s)
+✔ [5713/5762] Built Persistent.Exclude (9.6s)
+✔ [5715/5762] Built Persistent.Cycle (17s)
+✔ [5717/5762] Built Persistent.Energy (2.3s)
+✔ [5719/5762] Built Persistent.Pentagon (2.4s)
+✔ [5721/5762] Built Persistent.Lift (2.1s)
+✔ [5723/5762] Built Persistent.EdgeBounds (2.7s)
+✔ [5725/5762] Built Persistent.Sufficiency (1.8s)
+✔ [5727/5762] Built Persistent.Jet (4.2s)
+✔ [5729/5762] Built Persistent.JetMatrix (8.1s)
+✔ [5731/5762] Built Persistent.Rotate (6.1s)
+✔ [5733/5762] Built Persistent.Flat (8.0s)
+✔ [5735/5762] Built Persistent.Sparse (1.7s)
+✔ [5737/5762] Built Persistent.Comm (2.7s)
+✔ [5739/5762] Built Persistent.Split (1.5s)
+✔ [5741/5762] Built Persistent.Seed (2.3s)
+✔ [5743/5762] Built Persistent.Forward (4.5s)
+✔ [5745/5762] Built Persistent.ReadCycle (1.9s)
+✔ [5747/5762] Built Persistent.Necessity (5.8s)
+✔ [5749/5762] Built Persistent.Main (996ms)
+✔ [5751/5762] Built Persistent (1.3s)
+✔ [5754/5762] Built CheckChallenge (1.9s)
+✔ [5757/5762] Built Solution (2.1s)
+✔ [5760/5762] Built Audit (2.5s)
+Build completed successfully (5762 jobs).
+Persistent.reflection16 (U b c d : ℝ) (h : 2 < U) (e : U = c + d - b + 1) :
+  (Persistent.candidates U b c d).Finite ∧ (Persistent.candidates U b c d).ncard ≤ 16
+'Persistent.reflection16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.one_assignment (U b c d : ℝ) (h : 2 < U) (e : U = c + d - b + 1) (i : Persistent.Assignment) :
+  {R | Persistent.eq14 U b c d i R = 0}.Finite ∧ {R | Persistent.eq14 U b c d i R = 0}.ncard ≤ 2
+'Persistent.one_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.interlace_gap (p q f v : ℝ) (hp : 0 < p) (hq : 0 < q) (hf : 0 ≤ f) (h : (p + q + f) * (p + q) < q * v) :
+  p < v + f - q
+'Persistent.interlace_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.repaired_path (p q f a b c d e u v L : ℝ) (hp : 0 < p) (hq : p < q) (hf : 0 ≤ f) (ha : a ^ 2 = p * u)
+  (he : e ^ 2 = q * v) (hc : c ^ 2 = (u + f - p) * (v + f - q)) (hi : (p + q + f) * (p + q) < e ^ 2)
+  (hd : p * d ^ 2 < p * v * (p + q - f)) (hl : q * b ^ 2 + p * d ^ 2 + p ^ 2 * u + q ^ 2 * v ≤ L) :
+  have t := c / (v + f - p);
+  (e * b * t + a * d) ^ 2 ≤ L * (q + f + (p + f) * t ^ 2 + 2 * c * t)
+'Persistent.repaired_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.degF (U Q T z : ℝ) : (Persistent.Fiber.F U Q T z).natDegree ≤ 7
+'Persistent.Fiber.degF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.degG (U Q T z : ℝ) : (Persistent.Fiber.G U Q T z).natDegree ≤ 4
+'Persistent.Fiber.degG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.fiber_ne_zero (U Q T z : ℝ) (hu : 2 < U) (hz : 1 / 2 < z) : Persistent.Fiber.F U Q T z ≠ 0
+'Persistent.Fiber.fiber_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.at_pair (r a b c d z H : ℝ) (hp : Persistent.pair r a b c d z H) :
+  Polynomial.eval H (Persistent.Fiber.F (r + a) (c * d - b * (c + d)) (b * c * d) z) = 0 ∧
+    Polynomial.eval H (Persistent.Fiber.G (r + a) (c * d - b * (c + d)) (b * c * d) z) = 0
+'Persistent.Fiber.at_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.projects (r a b c d z H : ℝ) (hp : Persistent.pair r a b c d z H) :
+  (Persistent.Fiber.F (r + a) (c * d - b * (c + d)) (b * c * d) z).resultant
+      (Persistent.Fiber.G (r + a) (c * d - b * (c + d)) (b * c * d) z) 7 4 =
+    0
+'Persistent.Fiber.projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.seven (r a b c d z : ℝ) (hu : 2 < r + a) :
+  {H | Persistent.pair r a b c d z H}.Finite ∧ {H | Persistent.pair r a b c d z H}.ncard ≤ 7
+'Persistent.Fiber.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.reflection_realizes (U b c d R : ℝ) (hu : U = c + d - b + 1) (hb : 1 < b) (hc : c ≤ d) (hd : d ≤ R)
+  (hr : b ≤ U - R) (h : R ∈ Persistent.candidates U b c d) : Persistent.Realizable (Persistent.along U b c d R)
+'Persistent.reflection_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.minimum_certificate (U b c d r : ℝ) (hd : d ≤ r) (hu : U < 2 * d) (hb : b ≤ U - r) (hc : -c ≤ b)
+  (hcd : c ≤ d) (hr : Persistent.Realizable (Persistent.along U b c d r)) :
+  ∃ R ∈ Set.Icc d r,
+    Persistent.Realizable (Persistent.along U b c d R) ∧
+      (∀ T ∈ Set.Icc d r, Persistent.Realizable (Persistent.along U b c d T) → R ≤ T) ∧
+        ∀ (M : Matrix (Fin 5) (Fin 5) ℝ),
+          Sniep5.IsSymmNonneg5 M →
+            Sniep5.HasSpectrum5 M (Persistent.along U b c d R) →
+              ¬Sniep5.HasPositiveConjugate M ∧
+                ∃ Y, Y ≠ 0 ∧ Sniep5.IsSymmNonneg5 Y ∧ M * Y = Y * M ∧ ∀ (i j : Fin 5), M i j * Y i j = 0
+'Persistent.minimum_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.compact_line (U b c d r : ℝ) :
+  IsCompact {R | R ∈ Set.Icc d r ∧ Persistent.Realizable (Persistent.along U b c d R)}
+'Persistent.compact_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.bridge (l : Persistent.Spec) : Persistent.Realizable l ↔ Sniep5.RealizableSpec5 l
+'Persistent.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.screen (l : Persistent.Spec) (ho : Persistent.Ordered l) (hr : Persistent.Realizable l) :
+  0 ≤ l 0 + l 4 ∧ 0 ≤ ∑ i, l i ∧ l 1 + l 4 ≤ ∑ i, l i
+'Persistent.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.regular_region (l : Persistent.Spec) (ho : Persistent.Ordered l) (reg : ∑ i, l i ≤ 0 ∨ l 2 ≤ ∑ i, l i) :
+  Persistent.Realizable l ↔ Persistent.criterion l
+'Persistent.regular_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.compressed_path {a b c d e f h p q s t : ℝ} {l : Sniep5.Spec5} (hp : 0 < p) (hq : 0 < q) (hf : 0 ≤ f)
+  (hh : 0 ≤ h) (ha : 0 < a) (he : 0 < e) (hs : 0 < s) (sp : Sniep5.HasSpectrum5 (Sniep5.stdH a b h c d e p q f) l)
+  (ho : Sniep5.IsOrdered5 l)
+  (bound :
+    (e * b * t + a * d * s) ^ 2 ≤
+      ((p + q + f) * (a ^ 2 + e ^ 2) + 2 * a * e * h) * ((q + f) * s ^ 2 + (p + f) * t ^ 2 + 2 * c * s * t)) :
+  l 2 ≤ p + q + f
+'Persistent.compressed_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.path_cost {a b c d e f h p q x y z w l n k u v : ℝ} (E : Sniep5.HEquations a b h c d e p q f l x y z w k n)
+  (ha : 0 < a) (hb : 0 < b) (hd : 0 < d) (he : 0 < e) (hp : 0 < p) (hq : 0 < q) (hy : 0 < y) (hw : 0 < w) (hz : 0 ≤ z)
+  (hu : a ^ 2 = p * u) (hv : e ^ 2 = q * v) (hP : c * w = (u + f - p) * y) (hQ : c * y = (v + f - q) * w) :
+  q * b ^ 2 ≤ q * u * (p - (v + f - q)) + a * e * h ∧ p * d ^ 2 ≤ p * v * (q - (u + f - p)) + a * e * h
+'Persistent.path_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.first_bound (a b c d e f p q u v L s t : ℝ) (hp : 0 < p) (hq : 0 < q) (ha : a ^ 2 = p * u)
+  (he : e ^ 2 = q * v) (hl : q * b ^ 2 + p * d ^ 2 ≤ L)
+  (h : u * s ^ 2 + v * t ^ 2 ≤ (q + f) * s ^ 2 + (p + f) * t ^ 2 + 2 * c * s * t) :
+  (e * b * t + a * d * s) ^ 2 ≤ L * ((q + f) * s ^ 2 + (p + f) * t ^ 2 + 2 * c * s * t)
+'Persistent.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.last_cost {a b c d e f h p q l x y m z w n u v : ℝ} (E : Sniep5.HEquations a b h c d e p q f l x y m z w n)
+  (hae : 0 < a * e) (ha : a ^ 2 = p * u) (he : e ^ 2 = q * v) (hp : 0 < p) (hq : p < q) (_hf : 0 ≤ f) (hv : 0 < v)
+  (huv : v < u) (hδ : 2 * f < q - p) (hd : 0 < d) (hx : 0 < x) (hy : 0 < y) (hQ0 : 0 < v + f - q)
+  (hP : c * z = (u + f - p) * y) (hQ : c * y = (v + f - q) * z) : h * q < a * e
+'Persistent.last_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.exclude_path {a b c d e f h p q l x y m z w n : ℝ} {lam : Sniep5.Spec5} (ha : 0 < a) (hb : 0 < b)
+  (hc : 0 < c) (hd : 0 < d) (he : 0 < e) (hf : 0 ≤ f) (hh : 0 ≤ h) (hp : 0 < p) (hpq : p ≤ q) (hx : 0 < x) (hy : 0 < y)
+  (hz : 0 < z) (hm : 0 ≤ m)
+  (comm :
+    Sniep5.stdH a b h c d e p q f * Sniep5.hCertificate l x y m z w n =
+      Sniep5.hCertificate l x y m z w n * Sniep5.stdH a b h c d e p q f)
+  (sp : Sniep5.HasSpectrum5 (Sniep5.stdH a b h c d e p q f) lam) (ho : Sniep5.IsOrdered5 lam) : lam 2 ≤ p + q + f
+'Persistent.exclude_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.topY (U Q T z : ℝ) :
+  (Persistent.Fiber.Y U Q T z).coeff 3 = (2 * z + U - 1) * ((3 * U - 1) ^ 2 - 3 * (2 * z + U - 1) ^ 2)
+'Persistent.Fiber.topY' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.topPart (U Q T z : ℝ) :
+  (Persistent.Fiber.part U Q T z).coeff 6 =
+    (6 * z - 2) * (2 * z + U - 1 + (3 * U - 1)) * (2 * z + U - 1) ^ 4 * (2 * (2 * z + U - 1) - (3 * U - 1))
+'Persistent.Fiber.topPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.topF (U Q T z : ℝ) :
+  (Persistent.Fiber.F U Q T z).coeff 7 =
+    -(3 * U - 1) * (2 * z + U - 1) ^ 2 * ((3 * U - 1) ^ 2 - 3 * (2 * z + U - 1) ^ 2) ^ 2
+'Persistent.Fiber.topF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.outer_sufficiency {lam : Sniep5.Spec5} (ho : Sniep5.IsOrdered5 lam) (hp : Sniep5.PerronCondition lam)
+  (hm : 0 ≤ lam 0 + lam 2 + lam 3) (ht : 0 ≤ Sniep5.trace5 lam) (hout : lam 2 ≤ Sniep5.trace5 lam) :
+  Sniep5.RealizableSpec5 lam
+'Sniep5.outer_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.mcdonald_neumann_ineq_proved (A : Matrix (Fin 5) (Fin 5) ℝ) (lam : Sniep5.Spec5) (hA : Sniep5.IsSymmNonneg5 A)
+  (hspec : Sniep5.HasSpectrum5 A lam) (horder : Sniep5.IsOrdered5 lam) : lam 1 + lam 4 ≤ A.trace
+'Sniep5.mcdonald_neumann_ineq_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.spector_zero_trace_iff_proved (lam : Sniep5.Spec5) (horder : Sniep5.IsOrdered5 lam)
+  (hperron : Sniep5.PerronCondition lam) (htrace : Sniep5.trace5 lam = 0) :
+  Sniep5.RealizableSpec5 lam ↔ Sniep5.SpectorCondition lam
+'Sniep5.spector_zero_trace_iff_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.complementary_certificate {M : Matrix (Fin 5) (Fin 5) ℝ} (hm : Sniep5.IsSymmNonneg5 M)
+  (hn : ¬Sniep5.HasPositiveConjugate M) :
+  ∃ Y, Y ≠ 0 ∧ Sniep5.IsSymmNonneg5 Y ∧ M * Y = Y * M ∧ ∀ (i j : Fin 5), M i j * Y i j = 0
+'Sniep5.complementary_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.affine_tangent {M N : Matrix (Fin 5) (Fin 5) ℝ} (hm : Sniep5.IsSymmNonneg5 M) (hn : N.IsSymm)
+  (hp :
+    ∀ (Y : Matrix (Fin 5) (Fin 5) ℝ),
+      Y ≠ 0 → Sniep5.IsSymmNonneg5 Y → M * Y = Y * M → (∀ (i j : Fin 5), M i j * Y i j = 0) → 0 < (Y * N).trace) :
+  ∃ K, Sniep5.IsSkew5 K ∧ ∀ (i j : Fin 5), M i j = 0 → 0 < (M * K - K * M + N) i j
+'Sniep5.affine_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.simultaneous_second {M K : Matrix (Fin 5) (Fin 5) ℝ} (hm : Sniep5.IsSymmNonneg5 M) (hk : Sniep5.IsSkew5 K)
+  (hz : (Sniep5.zeroProj M) (M * K - K * M) = 0)
+  (hp :
+    ∀ (Y : Matrix (Fin 5) (Fin 5) ℝ),
+      Y ≠ 0 →
+        Sniep5.IsSymmNonneg5 Y →
+          M * Y = Y * M → (∀ (i j : Fin 5), M i j * Y i j = 0) → ((M * K - K * M) * (Y * K - K * Y)).trace < 0) :
+  Sniep5.HasPositiveConjugate M
+'Sniep5.simultaneous_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.affine_rise {M N : Matrix (Fin 5) (Fin 5) ℝ} (hm : Sniep5.IsSymmNonneg5 M) (hn : N.IsSymm)
+  (hp :
+    ∀ (Y : Matrix (Fin 5) (Fin 5) ℝ),
+      Y ≠ 0 → Sniep5.IsSymmNonneg5 Y → M * Y = Y * M → (∀ (i j : Fin 5), M i j * Y i j = 0) → 0 < (Y * N).trace) :
+  ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), Sniep5.HasPositiveConjugate (M + t • N)
+'Sniep5.affine_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.certificate_cycle {M Y : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5}
+  (hm : Sniep5.IsSymmNonneg5 M) (sp : Sniep5.HasSpectrum5 M lam) (ho : Sniep5.IsOrdered5 lam)
+  (hl : Sniep5.StrictLowTrace lam) (hne : Y ≠ 0) (hy : Sniep5.IsSymmNonneg5 Y) (co : M * Y = Y * M)
+  (hd : ∀ (i j : Fin 5), M i j * Y i j = 0) : ∃ e, ∀ (i : Fin 5), 0 < Y (e i) (e (i + 1))
+'Sniep5.LoewyMcDonald.certificate_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.full {lam : Sniep5.Spec5} (F : Sniep5.LoewyMcDonald.Frame lam) (ho : Sniep5.IsOrdered5 lam)
+  (ht : F.A.trace < lam 2) (h0 : 0 < F.Y 0 1) (h1 : 0 < F.Y 1 2) (h2 : 0 < F.Y 2 3) (h3 : 0 < F.Y 3 4) : 0 < F.Y 4 0
+'Sniep5.LoewyMcDonald.Frame.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.perron_sign {M Q : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5} (hm : Sniep5.IsSymmNonneg5 M)
+  (sp : Sniep5.HasSpectrum5 M lam) (ho : Sniep5.IsOrdered5 lam) (hl : Sniep5.StrictLowTrace lam)
+  (hQ : Q.transpose * Q = 1) (hM : M = Q.transpose * Matrix.diagonal lam * Q) :
+  ∃ p, (∀ (i : Fin 5), 0 < p i) ∧ (p = Persistent.rowVec Q 0 ∨ p = -Persistent.rowVec Q 0)
+'Persistent.perron_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.energy_strict {Y : Matrix (Fin 5) (Fin 5) ℝ} {p w : Sniep5.Spec5} {α : ℝ} (hy : Sniep5.IsSymmNonneg5 Y)
+  (hp : ∀ (i : Fin 5), 0 < p i) (hw : w ⬝ᵥ w = 1) (ho : w ⬝ᵥ p = 0) (he : Y.mulVec p = α • p)
+  (ec : ∃ σ, ∀ (i : Fin 5), 0 < Y (σ i) (σ (i + 1))) : w ⬝ᵥ Y.mulVec w < α
+'Persistent.energy_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.strict_direction {M Y Q : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5} (hm : Sniep5.IsSymmNonneg5 M)
+  (sp : Sniep5.HasSpectrum5 M lam) (ho : Sniep5.IsOrdered5 lam) (hl : Sniep5.StrictLowTrace lam)
+  (hQ : Q.transpose * Q = 1) (hM : M = Q.transpose * Matrix.diagonal lam * Q) (hne : Y ≠ 0)
+  (hy : Sniep5.IsSymmNonneg5 Y) (co : M * Y = Y * M) (hd : ∀ (i j : Fin 5), M i j * Y i j = 0) :
+  0 < (Y * (Q.transpose * Matrix.diagonal Persistent.dir * Q)).trace
+'Persistent.strict_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.local_rise (lam : Sniep5.Spec5) (ho : Sniep5.IsOrdered5 lam) (hl : Sniep5.StrictLowTrace lam)
+  (hr : Persistent.Realizable lam) :
+  ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), Persistent.Realizable (lam + t • Persistent.dir)
+'Persistent.local_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.lift (U b c d r R : ℝ) (hu : U < 2 * d) (hb : b ≤ U - r) (hc : -c ≤ b) (hcd : c ≤ d) (hT : 0 < U + b - c - d)
+  (hB : U + b - c - d < b) (hR : R ∈ Set.Icc d r) (hr : Persistent.Realizable (Persistent.along U b c d R)) :
+  Persistent.Realizable (Persistent.along U b c d r)
+'Persistent.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.inverse (K J L N z s D₀ n₀ B W Z Y : ℝ) (hs : 0 < s) (es : s = 6 * z - 2)
+  (eD : D₀ = -4 * z ^ 3 + 3 * z ^ 2 + 2 * K * z - J) (en : n₀ = -z ^ 2 + 2 * z + 2 * K - 3 * J)
+  (eB : B = s * (z ^ 2 - z) + n₀) (eW : W = (D₀ + B) / 2)
+  (eZ : Z = 2 * W * (2 * D₀ + s * z ^ 2) - 2 * n₀ * D₀ - L * s ^ 2) (eY : Y = (W + D₀) * Z - 2 * W * D₀ * B)
+  (hF : n₀ * Y ^ 2 = s * W * D₀ * Z * (Z - D₀ * B))
+  (hG : N * s ^ 3 * B = 8 * D₀ * n₀ * W * B + (D₀ * s + 2 * W * z * s - 4 * n₀ * (W + D₀)) * Z) (hD : 0 < D₀)
+  (hB : 0 < B) (hZ : 0 < Z) (hn : 0 < 4 * n₀) (hn' : 4 * n₀ ≤ s) (hY : 0 ≤ Y) (hY' : Y < D₀ * Z) :
+  ∃ n D u k t, Persistent.Chart K J L N z n D u k t
+'Persistent.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.reconstruct {K J L N z n D u k t : ℝ} (hz : 1 / 2 < z) (h : Persistent.Chart K J L N z n D u k t) :
+  ∃ p q A B C E P, Persistent.Edges K J L N p q A B C D E P
+'Persistent.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.edge_matrix {K J L N p q A B C D E P : ℝ} (h : Persistent.Edges K J L N p q A B C D E P) :
+  ∃ M,
+    M.IsSymm ∧
+      (∀ (i j : Fin 5), 0 ≤ M i j) ∧
+        M.charpoly =
+          Polynomial.X ^ 5 - Polynomial.C 1 * Polynomial.X ^ 4 + Polynomial.C (-K) * Polynomial.X ^ 3 -
+                Polynomial.C (-J) * Polynomial.X ^ 2 +
+              Polynomial.C L * Polynomial.X -
+            Polynomial.C N
+'Persistent.edge_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.edges_realize (U b c d R H : ℝ) (hu : U = c + d - b + 1) (hh : H = R * (U - R)) {p q A B C D E P : ℝ}
+  (h :
+    Persistent.Edges (U * (U - 1) - (c * d - b * (c + d)) - H) ((U - 1) * H - U * (c * d - b * (c + d)) - b * c * d)
+      (U * (b * c * d) + (c * d - b * (c + d)) * H) (b * c * d * H) p q A B C D E P) :
+  Persistent.Realizable (Persistent.along U b c d R)
+'Persistent.edges_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.pair_realizes (r a b c d z H : ℝ) (hu : r + a = c + d - b + 1) (hd : d ≤ r)
+  (h : Persistent.pair r a b c d z H) : ∃ R ∈ Set.Icc d r, Persistent.Realizable (Persistent.along (r + a) b c d R)
+'Persistent.pair_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.normalized_sufficient (r a b c d : ℝ) (hu : r + a = c + d - b + 1) (hb : 1 < b) (ha : b ≤ a) (hc : c ≤ d)
+  (hd : d ≤ r) (hbc : -c ≤ b)
+  (h : (∃ R ∈ Persistent.candidates (r + a) b c d, d ≤ R ∧ R ≤ r) ∨ ∃ z H, Persistent.pair r a b c d z H) :
+  Persistent.Realizable (Persistent.along (r + a) b c d r)
+'Persistent.normalized_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.normalized_data (l : Persistent.Spec) (ho : Persistent.Ordered l) (hp : 0 ≤ l 0 + l 4) {S : ℝ}
+  (es : S = ∑ i, l i) (hs : 0 < S) (hb : S < l 2) :
+  have r := l 0 / S;
+  have a := l 1 / S;
+  have b := l 2 / S;
+  have c := -l 3 / S;
+  have d := -l 4 / S;
+  r + a = c + d - b + 1 ∧
+    1 < b ∧
+      b ≤ a ∧
+        c ≤ d ∧ d ≤ r ∧ -c ≤ b ∧ (Persistent.Realizable (Persistent.along (r + a) b c d r) ↔ Persistent.Realizable l)
+'Persistent.normalized_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.sufficient (l : Persistent.Spec) (ho : Persistent.Ordered l) (h : Persistent.criterion l) :
+  Persistent.Realizable l
+'Persistent.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Boundary.pentagon {l : Persistent.Spec} (b : Persistent.Boundary l) : ∃ d w, Persistent.Pentagon l d w
+'Persistent.Boundary.pentagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.chord_pos {l d w : Persistent.Spec} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w)
+  {Y : Matrix (Fin 5) (Fin 5) ℝ} (hn : Y ≠ 0) (hy : Sniep5.IsSymmNonneg5 Y)
+  (hc : Sniep5.stdCycle5 d w * Y = Y * Sniep5.stdCycle5 d w)
+  (hp : ∀ (i j : Fin 5), Sniep5.stdCycle5 d w i j * Y i j = 0) (i : Fin 5) : 0 < Y i (i + 2)
+'Persistent.chord_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.edge_bound {l d w : Persistent.Spec} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w) :
+  (d 1 + d 2 + d 3 + d 4) * (d 0 + d 2 + d 3 + d 4) < w 0 ^ 2
+'Persistent.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.adjacent_bound {l d w : Persistent.Spec} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w) {μ : ℝ}
+  (hμ : 0 ≤ μ) (ha : μ ≤ d 0) (hb : μ ≤ d 1) : (d 0 - μ) * (d 1 - μ) < w 0 ^ 2
+'Persistent.adjacent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.other_bound {l d w : Persistent.Spec} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w) {μ : ℝ}
+  (hμ : 0 ≤ μ) (hc : μ ≤ d 2) (h : d 2 ≤ max (d 0) (d 4)) : d 2 - μ < w 1
+'Persistent.other_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.relations {l d w : Persistent.Spec} {Y : Matrix (Fin 5) (Fin 5) ℝ} (b : Persistent.Boundary l)
+  (s : Persistent.Pentagon l d w) (h0 : 0 < d 0) (h1 : 0 < d 1) (h2 : 0 < d 2) (hn : Y ≠ 0)
+  (hy : Sniep5.IsSymmNonneg5 Y) (hc : Sniep5.stdCycle5 d w * Y = Y * Sniep5.stdCycle5 d w)
+  (hp : ∀ (i j : Fin 5), Sniep5.stdCycle5 d w i j * Y i j = 0) :
+  Persistent.Relations (d 0 - d 3) (d 1 - d 3) (w 0) (w 1) (w 2) (w 3) (w 4) (Y 0 2) (Y 3 0) (Y 1 3) (Y 4 1)
+'Persistent.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.choose_jet {a b x y w v z F A B C : ℝ} (ha : 0 < a) (hx : 0 < x) (hw : 0 < w) (hv : 0 < v) (hz : 0 < z)
+  (h : a * b < x ^ 2) (r : Persistent.Relations a b x y w v z F A B C) : ∃ g t q, Persistent.Jet a b x y w v z g t q
+'Persistent.choose_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.jet_sign {a b c x y w v z F A B C g t q : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hcy : c < y)
+  (hx : 0 < x) (hw : 0 < w) (hv : 0 < v) (hz : 0 < z) (r : Persistent.Relations a b x y w v z F A B C)
+  (j : Persistent.Jet a b x y w v z g t q) :
+  0 < t * (A * (3 * x + (2 * a - b) * g) + 2 * (a + b) * B + (2 * b - a - c) * q * F) + g * y * (3 * B * q + 2 * F)
+'Persistent.jet_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.jet_zero {l d w : Persistent.Spec} {g t q : ℝ} (s : Persistent.Pentagon l d w) (h0 : 0 < d 0) (h1 : 0 < d 1)
+  (h2 : 0 < d 2) (j : Persistent.Jet (d 0 - d 3) (d 1 - d 3) (w 0) (w 1) (w 2) (w 3) (w 4) g t q) :
+  (Sniep5.zeroProj (Sniep5.stdCycle5 d w))
+      (Sniep5.stdCycle5 d w * Persistent.skew t g q - Persistent.skew t g q * Sniep5.stdCycle5 d w) =
+    0
+'Persistent.jet_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.jet_trace {l d w : Persistent.Spec} {g t q : ℝ} {Y : Matrix (Fin 5) (Fin 5) ℝ} (b : Persistent.Boundary l)
+  (s : Persistent.Pentagon l d w) (ha : d 3 < d 0) (hb : d 3 ≤ d 1) (hc : d 3 ≤ d 2) (h1 : 0 < d 1) (h2 : 0 < d 2)
+  (hcy : d 2 - d 3 < w 1) (j : Persistent.Jet (d 0 - d 3) (d 1 - d 3) (w 0) (w 1) (w 2) (w 3) (w 4) g t q) (hn : Y ≠ 0)
+  (hy : Sniep5.IsSymmNonneg5 Y) (co : Sniep5.stdCycle5 d w * Y = Y * Sniep5.stdCycle5 d w)
+  (hp : ∀ (i k : Fin 5), Sniep5.stdCycle5 d w i k * Y i k = 0) :
+  ((Sniep5.stdCycle5 d w * Persistent.skew t g q - Persistent.skew t g q * Sniep5.stdCycle5 d w) *
+        (Y * Persistent.skew t g q - Persistent.skew t g q * Y)).trace <
+    0
+'Persistent.jet_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.forbid_three {l d w : Persistent.Spec} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w)
+  (ha : d 3 < d 0) (hb : d 3 ≤ d 1) (hc : d 3 ≤ d 2) (h1 : 0 < d 1) (h2 : 0 < d 2) (h : d 2 ≤ max (d 0) (d 4)) : False
+'Persistent.forbid_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.flat_impossible {l d w : Persistent.Spec} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w)
+  (h : ∀ (i : Fin 5), 0 < d i) (e : ∀ (i : Fin 5), d i = d 0) : False
+'Persistent.flat_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.angle (a b x v w : ℝ) (ha : 0 < a) (hb : 0 < b) (hx : 0 < x) (hv : 0 < v) (hw : 0 < w) (hs : a * b < x ^ 2) :
+  ∃ t,
+    0 ≤ t ∧
+      0 < x - t * b ∧ 0 ≤ a - 2 * t * x + t ^ 2 * b ∧ 0 ≤ v - t * w ∧ (a - 2 * t * x + t ^ 2 * b = 0 ∨ v - t * w = 0)
+'Persistent.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.rotate_eq (a b d μ x y w v t c : ℝ) (hc : c ^ 2 * (1 + t ^ 2) = 1) :
+  (Sniep5.cycle5 (μ + c ^ 2 * (a - 2 * t * x + t ^ 2 * b)) (μ + c ^ 2 * (b + 2 * t * x + t ^ 2 * a)) μ d μ
+        (c ^ 2 * (x * (1 - t ^ 2) + t * (a - b))) y (c * (w + t * v)) (c * (v - t * w)) y).charpoly =
+    (Sniep5.cycle5 (μ + a) (μ + b) μ d μ x y w v y).charpoly
+'Persistent.rotate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.rotate_pair {l d w : Persistent.Spec} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w) {μ : ℝ}
+  (hμ : 0 ≤ μ) (ha : μ < d 0) (hb : μ < d 1) (h2 : d 2 = μ) (h4 : d 4 = μ) :
+  ∃ u w', μ < u ∧ Persistent.Pentagon l ![μ, u, μ, d 3, μ] w'
+'Persistent.rotate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.sparse {l : Persistent.Spec} (b : Persistent.Boundary l) : Persistent.Sparse l
+'Persistent.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.reflection_needed {U b c d R f j x y z : ℝ} (hf : f = 1 ∨ f = 0) (hj : j = (1 - f) / 2) (hx : 0 < x)
+  (hy : 0 < y) (hz : 0 < z) (hs : Sniep5.HasSpectrum5 (Sniep5.reflect5 0 j f x y z) (Persistent.along U b c d R))
+  (ho : Sniep5.IsOrdered5 (Persistent.along U b c d R)) (hl : Sniep5.StrictLowTrace (Persistent.along U b c d R)) :
+  R ∈ Persistent.candidates U b c d
+'Persistent.reflection_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.raw {l x : Persistent.Spec} {p q : ℝ} (r : Persistent.Boundary l)
+  (s : Persistent.Pentagon l ![p, 0, q, 0, 0] x) (hp : 0 < p) :
+  ∃ F G H I J u t v w, Persistent.Raw p q (x 0) (x 1) (x 2) (x 3) (x 4) F G H I J u t v w
+'Persistent.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.normalize_comm {p q a b c d e F G H I J u t v w : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
+  (he : 0 < e) (r : Persistent.Raw p q a b c d e F G H I J u t v w) :
+  ∃ l m η, Persistent.Comm p q (a ^ 2) (b ^ 2) (c ^ 2) (d ^ 2) (e ^ 2) (a * b * c * d * e) l m η
+'Persistent.normalize_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.split_cycle {p q A B C D E P l m η : ℝ} (h : Persistent.CycleData p q A B C D E P)
+  (r : Persistent.Comm p q A B C D E P l m η) :
+  q = 0 ∧ E = A ∧ D = B ∨ p = q ∧ A = B ∧ C = E ∨ Persistent.Remaining p q A B C D E P l m η
+'Persistent.split_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.get_k {p q A B C D E P l m η : ℝ} (h : Persistent.Remaining p q A B C D E P l m η) :
+  ∃ k t, 0 < k ∧ 0 ≤ t ∧ A = k * (1 - t * p) ∧ B = k * (1 - t * q) ∧ D * (k - η) = A * B ∧ k * (A + B - η) = 2 * A * B
+'Persistent.get_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.get_seed {p q A B C D E P l m η : ℝ} (h : Persistent.Remaining p q A B C D E P l m η) :
+  ∃ z u k t, Persistent.Seed p q A B C D E P z u k t
+'Persistent.get_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.forward_chart {p q A B C D E P z u k t K J L N : ℝ} (h : Persistent.Seed p q A B C D E P z u k t)
+  (eK : K = A + B + C + D + E - p * q) (eJ : J = q * A + p * B + p * C + q * E + D)
+  (eL : L = A * C + B * E + C * E + D * (A + B - p * q)) (eN : N = D * (q * A + p * B) + 2 * P) :
+  Persistent.Chart K J L N z (p * q) D u k t
+'Persistent.forward_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.eliminate {K J L N z n D u k t : ℝ} (h : Persistent.Chart K J L N z n D u k t) (hz : 1 / 2 < z)
+  (s D₀ n₀ B W Z Y : ℝ) (es : s = 6 * z - 2) (eD : D₀ = -4 * z ^ 3 + 3 * z ^ 2 + 2 * K * z - J)
+  (en : n₀ = -z ^ 2 + 2 * z + 2 * K - 3 * J) (eB : B = s * (z ^ 2 - z) + n₀) (eW : W = (D₀ + B) / 2)
+  (eZ : Z = 2 * W * (2 * D₀ + s * z ^ 2) - 2 * n₀ * D₀ - L * s ^ 2) (eY : Y = (W + D₀) * Z - 2 * W * D₀ * B) :
+  n₀ * Y ^ 2 = s * W * D₀ * Z * (Z - D₀ * B) ∧
+    N * s ^ 3 * B = 8 * D₀ * n₀ * W * B + (D₀ * s + 2 * W * z * s - 4 * n₀ * (W + D₀)) * Z ∧
+      0 < D₀ ∧ 0 < B ∧ 0 < Z ∧ 0 < 4 * n₀ ∧ 4 * n₀ ≤ s ∧ 0 ≤ Y ∧ Y < D₀ * Z
+'Persistent.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.to_pair {z n D u k t r a b c d H : ℝ} (hz : 1 / 2 < z) (hlo : r * a ≤ H) (hhi : H ≤ d * (r + a - d))
+  (h :
+    Persistent.Chart ((r + a) * (r + a - 1) - (c * d - b * (c + d)) - H)
+      ((r + a - 1) * H - (r + a) * (c * d - b * (c + d)) - b * c * d)
+      ((r + a) * (b * c * d) + (c * d - b * (c + d)) * H) (b * c * d * H) z n D u k t) :
+  Persistent.pair r a b c d z H
+'Persistent.to_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.read_cycle {U b c d R H p q K J L N : ℝ} {w : Persistent.Spec} (hu : U = c + d - b + 1)
+  (hh : H = R * (U - R)) (pq : p + q = 1) (s : Persistent.Pentagon (Persistent.along U b c d R) ![p, 0, q, 0, 0] w)
+  (ek : K = U * (U - 1) - (c * d - b * (c + d)) - H) (ej : J = (U - 1) * H - U * (c * d - b * (c + d)) - b * c * d)
+  (el : L = U * (b * c * d) + (c * d - b * (c + d)) * H) (en : N = b * c * d * H) :
+  have A := w 0 ^ 2;
+  have B := w 1 ^ 2;
+  have C := w 2 ^ 2;
+  have D := w 3 ^ 2;
+  have E := w 4 ^ 2;
+  have P := w 0 * w 1 * w 2 * w 3 * w 4;
+  K = A + B + C + D + E - p * q ∧
+    J = q * A + p * B + p * C + q * E + D ∧
+      L = A * C + B * E + C * E + D * (A + B - p * q) ∧ N = D * (q * A + p * B) + 2 * P
+'Persistent.read_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.cycle_data {l w : Persistent.Spec} {p q : ℝ} (r : Persistent.Boundary l)
+  (s : Persistent.Pentagon l ![p, 0, q, 0, 0] w) (hp : 0 < p) (hq : 0 ≤ q) (po : q ≤ p) (pq : p + q = 1) :
+  have A := w 0 ^ 2;
+  have B := w 1 ^ 2;
+  have C := w 2 ^ 2;
+  have D := w 3 ^ 2;
+  have E := w 4 ^ 2;
+  have P := w 0 * w 1 * w 2 * w 3 * w 4;
+  q = 0 ∧ E = A ∧ D = B ∨ p = q ∧ A = B ∧ C = E ∨ ∃ l m η, Persistent.Remaining p q A B C D E P l m η
+'Persistent.cycle_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.boundary_test {r a b c d R : ℝ} (hu : r + a = c + d - b + 1) (hb : 1 < b) (hc : c ≤ d) (hR : R ∈ Set.Icc d r)
+  (h : Persistent.Boundary (Persistent.along (r + a) b c d R)) :
+  R ∈ Persistent.candidates (r + a) b c d ∨ ∃ z H, Persistent.pair r a b c d z H
+'Persistent.boundary_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.normalized_necessary (r a b c d : ℝ) (hu : r + a = c + d - b + 1) (hb : 1 < b) (ha : b ≤ a) (hc : c ≤ d)
+  (hd : d ≤ r) (hbc : -c ≤ b) (h : Persistent.Realizable (Persistent.along (r + a) b c d r)) :
+  (∃ R ∈ Persistent.candidates (r + a) b c d, d ≤ R ∧ R ≤ r) ∨ ∃ z H, Persistent.pair r a b c d z H
+'Persistent.normalized_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.necessary (l : Persistent.Spec) (ho : Persistent.Ordered l) (h : Persistent.Realizable l) :
+  Persistent.criterion l
+'Persistent.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.criterion_iff (l : Persistent.Spec) (ho : Persistent.Ordered l) :
+  Persistent.Realizable l ↔ Persistent.criterion l
+'Persistent.criterion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Test5.criterion_iff (l : Test5.Spec) (ho : Test5.Ordered l) : Test5.Realizable l ↔ Test5.criterion l
+'Test5.criterion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Test5.reflection16 (U b c d : ℝ) (hu : 2 < U) (he : U = c + d - b + 1) :
+  (Test5.candidates U b c d).Finite ∧ (Test5.candidates U b c d).ncard ≤ 16
+'Test5.reflection16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.scale_res (U Q T z a : ℝ) (hu : 2 < U) (hz : U < z) (ha : a ≠ 0) :
+  Persistent.Weighted.res U Q T (1 / 2) (a * z) (a * 1) = a ^ 101 * Persistent.Weighted.res U Q T (1 / 2) z 1
+'Persistent.Weighted.scale_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.reciprocal (U Q T z : ℝ) (hu : 2 < U) (hz : U < z) :
+  Polynomial.eval z⁻¹ (Persistent.Weighted.atInf U Q T) = z⁻¹ ^ 101 * Polynomial.eval z (Persistent.Weighted.raw U Q T)
+'Persistent.Weighted.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.lift4 (P : Polynomial (Polynomial ℝ)) (a : Polynomial ℝ) (ha : Polynomial.eval 0 a = 1)
+  (he : Polynomial.X ^ 2 ∣ Polynomial.eval a P)
+  (hd : Polynomial.eval 1 (Polynomial.derivative (Polynomial.map (Polynomial.evalRingHom 0) P)) ≠ 0) :
+  ∃ b,
+    Polynomial.eval 0 b = 1 ∧
+      Polynomial.eval 0 (Polynomial.derivative b) = Polynomial.eval 0 (Polynomial.derivative a) ∧
+        Polynomial.X ^ 4 ∣ Polynomial.eval b P
+'Persistent.Weighted.lift4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.res_lift {P Q : Polynomial (Polynomial ℝ)} (dp : P.natDegree ≤ 7) (dq : Q.natDegree ≤ 4)
+  {a : Polynomial ℝ} (ha : Polynomial.eval 0 a = 1) (hq : Polynomial.X ^ 4 ∣ Polynomial.eval a Q) {f g : Polynomial ℝ}
+  (ep : Polynomial.map (Polynomial.evalRingHom 0) P = f)
+  (eq : Polynomial.map (Polynomial.evalRingHom 0) Q = (Polynomial.X - Polynomial.C 1) * g) (dg : g.natDegree = 3)
+  (nz : f.resultant g 7 3 ≠ 0) {r : Polynomial ℝ} (hr : Polynomial.eval a P = Polynomial.X ^ 3 * r)
+  (nr : Polynomial.eval 0 r ≠ 0) : ∃ u, P.resultant Q 7 4 = Polynomial.X ^ 3 * u ∧ Polynomial.eval 0 u ≠ 0
+'Persistent.Weighted.res_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.leading_coprime (U : ℝ) (hu : 2 < U) :
+  IsCoprime (Persistent.Weighted.f₀ U) (Persistent.Weighted.g₁ U)
+'Persistent.Weighted.leading_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.leading_value (U Q T : ℝ) (x : Polynomial ℝ) (hx : Polynomial.eval 0 x = 1)
+  (dx : Polynomial.eval 0 (Polynomial.derivative x) = -(U + 4) / 2) :
+  ∃ r,
+    Polynomial.eval x
+          (Persistent.Weighted.F (Polynomial.C U) (Polynomial.C Q) (Polynomial.C T) (Polynomial.C (1 / 2)) 1
+            Polynomial.X) =
+        Polynomial.X ^ 3 * r ∧
+      Polynomial.eval 0 r = 34992 * U ^ 2
+'Persistent.Weighted.leading_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.infinity_order (U Q T : ℝ) (hu : 2 < U) :
+  ∃ u, Persistent.Weighted.atInf U Q T = Polynomial.X ^ 3 * u ∧ Polynomial.eval 0 u ≠ 0
+'Persistent.Weighted.infinity_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.degree98 (U Q T : ℝ) (hu : 2 < U) : (Persistent.Weighted.raw U Q T).natDegree = 98
+'Persistent.Weighted.degree98' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.evalF.{u_1} {R : Type u_1} [CommRing R] (a b c d z x : R) :
+  have D := d + a * x;
+  have Z := c + b * x + 2 * a ^ 2 * x ^ 2;
+  have Y := (3 * D + x) * Z - 2 * (D + x) * D * x;
+  Polynomial.eval x (Persistent.Centered.F a b c d z) = (z - z ^ 2 + x) * Y ^ 2 - 2 * (D + x) * D * Z * (Z - D * x)
+'Persistent.Centered.evalF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.evalG.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z x : R) :
+  have D := d + a * x;
+  have Z := c + b * x + 2 * a ^ 2 * x ^ 2;
+  have n := z - z ^ 2 + x;
+  Polynomial.eval x (Persistent.Centered.G a b c d e h z) =
+    (e + h * x) * x - 4 * D * n * (D + x) * x - (D + (D + x) * z - 2 * n * (3 * D + x)) * Z
+'Persistent.Centered.evalG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.red_eq.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) [IsDomain R] [Infinite R] :
+  Persistent.Centered.red a b c d e h z =
+    Polynomial.C (4 * Persistent.Centered.f0 c d z) +
+                Polynomial.C (Persistent.Centered.r1 a b c d h z) * Polynomial.X ^ 1 +
+              Polynomial.C (Persistent.Centered.r2 a b c d e h z) * Polynomial.X ^ 2 +
+            Polynomial.C (Persistent.Centered.r3 a b c d e h z) * Polynomial.X ^ 3 +
+          Polynomial.C (a * Persistent.Centered.high4 a b c d e h z) * Polynomial.X ^ 4 +
+        Polynomial.C (a ^ 2 * Persistent.Centered.high5 a b d z) * Polynomial.X ^ 5 +
+      Polynomial.C (a ^ 3 * Persistent.Centered.high6 a) * Polynomial.X ^ 6
+'Persistent.Centered.red_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.reduced_resultant.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) [IsDomain R] [Infinite R] :
+  4 ^ 4 * (Persistent.Centered.F a b c d z).resultant (Persistent.Centered.G a b c d e h z) 7 4 =
+    4 * a * (3 * a ^ 2 - 1) *
+      (Persistent.Centered.red a b c d e h z).resultant (Persistent.Centered.G a b c d e h z) 6 4
+'Persistent.Centered.reduced_resultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.universal_factors.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {P Q : Polynomial R} {p L a : R}
+  (lo : Persistent.Centered.Low P Q p L) (hi : Persistent.Centered.High P Q a) (hp : p ≠ 0) (ha : a ≠ 0) :
+  p ^ 2 * L * a ^ 3 ∣ P.resultant Q 6 4
+'Persistent.Centered.universal_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.simultaneous_nodes {k : ℕ} (hk : k ≤ 7) (z : Fin k → ℝ) (inj : Function.Injective z)
+  (nz : ∀ (j : Fin k), z j ≠ 0) (w p L : Polynomial ℝ) (np : p ≠ 0) (P Q : Polynomial (Polynomial ℝ))
+  (dh : P.natDegree ≤ 6) (dk : Q.natDegree ≤ 4) (lo : Persistent.Centered.Low P Q p L)
+  (hpw : ∀ (j : Fin k), w ∣ Polynomial.eval (Polynomial.C (z j)) P)
+  (hqw : ∀ (j : Fin k), w ∣ Polynomial.eval (Polynomial.C (z j)) Q) : p ^ 2 * L * w ^ k ∣ P.resultant Q 6 4
+'Persistent.Centered.simultaneous_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.low.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] [Infinite R] (a b c d e h z : R) :
+  Persistent.Centered.Low (Persistent.Centered.red a b c d e h z) (Persistent.Centered.G a b c d e h z) (c * d)
+    (3 * z - 1)
+'Persistent.Centered.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.high.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] [Infinite R] (a b c d e h z : R) :
+  Persistent.Centered.High (Persistent.Centered.red a b c d e h z) (Persistent.Centered.G a b c d e h z) a
+'Persistent.Centered.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.transform (U Q T z i x : ℝ) (hi : (3 * U - 1) * i = 1) :
+  have H' := Persistent.Change.H U Q T z i + Persistent.Change.v z i * x;
+  4 * Polynomial.eval H' (Persistent.Weighted.F U Q T (1 / 2) z 1) =
+      Persistent.Change.s z ^ 7 * Polynomial.eval x (Persistent.Change.F U Q T z i (1 / 3)) ∧
+    Polynomial.eval H' (Persistent.Weighted.G U Q T (1 / 2) z 1) =
+      Persistent.Change.s z ^ 4 * Polynomial.eval x (Persistent.Change.G U Q T z i (1 / 3))
+'Persistent.Change.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.transform_res (U Q T z i : ℝ) (hu : 2 < U) (hz : U < z) (hi : (3 * U - 1) * i = 1) :
+  4 ^ 4 * Persistent.Weighted.res U Q T (1 / 2) z 1 =
+    ((3 * U - 1) * Persistent.Change.s z) ^ 28 *
+      (Persistent.Change.F U Q T z i (1 / 3)).resultant (Persistent.Change.G U Q T z i (1 / 3)) 7 4
+'Persistent.Change.transform_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.identity (U Q T : ℝ) (hu : 2 < U) :
+  Polynomial.C (4 ^ 4) * Persistent.Weighted.raw U Q T =
+    (Polynomial.C (3 * U - 1) * (6 * Polynomial.X - 2)) ^ 28 * Persistent.Change.res70 U Q T
+'Persistent.Change.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.degree70 (U Q T : ℝ) (hu : 2 < U) : (Persistent.Change.res70 U Q T).natDegree = 70
+'Persistent.Change.degree70' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.leading_factor (U Q T : ℝ) :
+  4 ^ 4 * Persistent.Change.res70 U Q T =
+    4 * Persistent.Change.slope U * (3 * Persistent.Change.slope U ^ 2 - 1) * Persistent.Change.R67 U Q T
+'Persistent.Change.leading_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.degree67 (U Q T : ℝ) (hu : 2 < U) : (Persistent.Change.R67 U Q T).natDegree = 67
+'Persistent.Change.degree67' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.exact_quotient (U Q T : ℝ) (hu : 2 < U) :
+  Persistent.Change.R67 U Q T = Persistent.Change.divisor U Q T * Persistent.Change.R45 U Q T
+'Persistent.Change.exact_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.degree45 (U Q T : ℝ) (hu : 2 < U) : (Persistent.Change.R45 U Q T).natDegree = 45
+'Persistent.Change.degree45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.node_injective (U Q T z : ℝ) (hu : 2 < U) (hz : 1 / 2 < z) :
+  Function.Injective (Persistent.Change.node U Q T z)
+'Persistent.Change.node_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.node_property (z : ℝ) {r a' b' c' d' y : ℝ} (hu : 2 < r + a')
+  (hp : Persistent.pair r a' b' c' d' z y) :
+  have u := r + a';
+  have q := c' * d' - b' * (c' + d');
+  have t := b' * c' * d';
+  have x := Persistent.Change.node u q t z y;
+  x ≠ 0 ∧
+    Polynomial.X - Polynomial.C z ∣ Polynomial.eval (Polynomial.C x) (Persistent.Change.f6 u q t) ∧
+      Polynomial.X - Polynomial.C z ∣ Polynomial.eval (Polynomial.C x) (Persistent.Change.g4 u q t)
+'Persistent.Change.node_property' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.retained (U Q T z : ℝ) (hu : 2 < U) (hz : 1 / 2 < z) {k : ℕ}
+  (dv :
+    Persistent.Change.pc U Q T ^ 2 * (3 * Polynomial.X - 1) * (Polynomial.X - Polynomial.C z) ^ k ∣
+      Persistent.Change.R67 U Q T) :
+  k ≤ Polynomial.rootMultiplicity z (Persistent.Change.R45 U Q T)
+'Persistent.Change.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.fiber_multiplicity (r a b c d : ℝ) (hu : 2 < r + a) (z : ℝ) (J : Finset ℝ)
+  (allj : ∀ j ∈ J, Persistent.pair r a b c d z j) :
+  J.card ≤ Polynomial.rootMultiplicity z (Persistent.Change.R45 (r + a) (c * d - b * (c + d)) (b * c * d))
+'Persistent.fiber_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.pair45 (r a b c d : ℝ) (hu : 2 < r + a) :
+  {x | Persistent.pair r a b c d x.1 x.2}.Finite ∧ {x | Persistent.pair r a b c d x.1 x.2}.ncard ≤ 45
+'Persistent.pair45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.sniep5 : Persistent.target
+'Persistent.sniep5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Test5.pair45 (r a b c d : ℝ) (hu : 2 < r + a) :
+  {x | Test5.pair r a b c d x.1 x.2}.Finite ∧ {x | Test5.pair r a b c d x.1 x.2}.ncard ≤ 45
+'Test5.pair45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Test5.sniep5 : Test5.target
+'Test5.sniep5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Assignment : Type
+'Persistent.Assignment' does not depend on any axioms
+Persistent.Boundary (l : Persistent.Spec) : Prop
+'Persistent.Boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Boundary.blocked {l : Persistent.Spec} (self : Persistent.Boundary l) (M : Matrix (Fin 5) (Fin 5) ℝ) :
+  Sniep5.IsSymmNonneg5 M → Sniep5.HasSpectrum5 M l → ¬Sniep5.HasPositiveConjugate M
+'Persistent.Boundary.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Boundary.hl {l : Persistent.Spec} (self : Persistent.Boundary l) : Sniep5.StrictLowTrace l
+'Persistent.Boundary.hl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Boundary.ho {l : Persistent.Spec} (self : Persistent.Boundary l) : Sniep5.IsOrdered5 l
+'Persistent.Boundary.ho' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Boundary.mk {l : Persistent.Spec} (ho : Sniep5.IsOrdered5 l) (hl : Sniep5.StrictLowTrace l)
+  (real : Persistent.Realizable l)
+  (blocked :
+    ∀ (M : Matrix (Fin 5) (Fin 5) ℝ),
+      Sniep5.IsSymmNonneg5 M → Sniep5.HasSpectrum5 M l → ¬Sniep5.HasPositiveConjugate M) :
+  Persistent.Boundary l
+'Persistent.Boundary.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Boundary.off {l : Persistent.Spec} (b : Persistent.Boundary l) {M : Matrix (Fin 5) (Fin 5) ℝ}
+  (hn : Sniep5.IsSymmNonneg5 M) (hs : Sniep5.HasSpectrum5 M l) (i j : Fin 5) : ∃ k, k ≠ i ∧ k ≠ j ∧ 0 < M i k
+'Persistent.Boundary.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Boundary.real {l : Persistent.Spec} (self : Persistent.Boundary l) : Persistent.Realizable l
+'Persistent.Boundary.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.F.{u_1} {R : Type u_1} [CommRing R] (a b c d z : R) : Polynomial R
+'Persistent.Centered.F' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.G.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) : Polynomial R
+'Persistent.Centered.G' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.High.{u_1} {R : Type u_1} [CommRing R] (P Q : Polynomial R) (a : R) : Prop
+'Persistent.Centered.High' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.High.mk.{u_1} {R : Type u_1} [CommRing R] {P Q : Polynomial R} {a : R} (p4 : a ∣ P.coeff 4)
+  (p5 : a ^ 2 ∣ P.coeff 5) (p6 : a ^ 3 ∣ P.coeff 6) (q4 : a ∣ Q.coeff 4) : Persistent.Centered.High P Q a
+'Persistent.Centered.High.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.High.p4.{u_1} {R : Type u_1} [CommRing R] {P Q : Polynomial R} {a : R}
+  (self : Persistent.Centered.High P Q a) : a ∣ P.coeff 4
+'Persistent.Centered.High.p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.High.p5.{u_1} {R : Type u_1} [CommRing R] {P Q : Polynomial R} {a : R}
+  (self : Persistent.Centered.High P Q a) : a ^ 2 ∣ P.coeff 5
+'Persistent.Centered.High.p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.High.p6.{u_1} {R : Type u_1} [CommRing R] {P Q : Polynomial R} {a : R}
+  (self : Persistent.Centered.High P Q a) : a ^ 3 ∣ P.coeff 6
+'Persistent.Centered.High.p6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.High.q4.{u_1} {R : Type u_1} [CommRing R] {P Q : Polynomial R} {a : R}
+  (self : Persistent.Centered.High P Q a) : a ∣ Q.coeff 4
+'Persistent.Centered.High.q4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.Low.{u_1} {R : Type u_1} [CommRing R] (P Q : Polynomial R) (p L : R) : Prop
+'Persistent.Centered.Low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.Low.mk.{u_1} {R : Type u_1} [CommRing R] {P Q : Polynomial R} {p L : R} (p0 : p ^ 2 * L ∣ P.coeff 0)
+  (p1 : p ∣ P.coeff 1) (q0 : p * L ∣ Q.coeff 0) : Persistent.Centered.Low P Q p L
+'Persistent.Centered.Low.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.Low.p0.{u_1} {R : Type u_1} [CommRing R] {P Q : Polynomial R} {p L : R}
+  (self : Persistent.Centered.Low P Q p L) : p ^ 2 * L ∣ P.coeff 0
+'Persistent.Centered.Low.p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.Low.p1.{u_1} {R : Type u_1} [CommRing R] {P Q : Polynomial R} {p L : R}
+  (self : Persistent.Centered.Low P Q p L) : p ∣ P.coeff 1
+'Persistent.Centered.Low.p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.Low.q0.{u_1} {R : Type u_1} [CommRing R] {P Q : Polynomial R} {p L : R}
+  (self : Persistent.Centered.Low P Q p L) : p * L ∣ Q.coeff 0
+'Persistent.Centered.Low.q0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.M.{u_1} {R : Type u_1} [CommRing R] (a b c d h z : R) : Polynomial R
+'Persistent.Centered.M' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.degF.{u_1} {R : Type u_1} [CommRing R] (a b c d z : R) :
+  (Persistent.Centered.F a b c d z).natDegree ≤ 7
+'Persistent.Centered.degF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.degG.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) :
+  (Persistent.Centered.G a b c d e h z).natDegree ≤ 4
+'Persistent.Centered.degG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.e4.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) :
+  4 * Persistent.Centered.f4 a b c d z - Persistent.Centered.m1 a b c d h z * Persistent.Centered.g3 a b d z -
+        Persistent.Centered.m2 a b d z * Persistent.Centered.g2 a b c d h z -
+      Persistent.Centered.m3 a * Persistent.Centered.g1 a b c d e z =
+    a * Persistent.Centered.high4 a b c d e h z
+'Persistent.Centered.e4' depends on axioms: [propext, Quot.sound]
+Persistent.Centered.e5.{u_1} {R : Type u_1} [CommRing R] (a b c d h z : R) :
+  4 * Persistent.Centered.f5 a b c d z - Persistent.Centered.m1 a b c d h z * Persistent.Centered.g4 a -
+        Persistent.Centered.m2 a b d z * Persistent.Centered.g3 a b d z -
+      Persistent.Centered.m3 a * Persistent.Centered.g2 a b c d h z =
+    a ^ 2 * Persistent.Centered.high5 a b d z
+'Persistent.Centered.e5' depends on axioms: [propext, Quot.sound]
+Persistent.Centered.e6.{u_1} {R : Type u_1} [CommRing R] (a b d z : R) :
+  4 * Persistent.Centered.f6 a b d z - Persistent.Centered.m2 a b d z * Persistent.Centered.g4 a -
+      Persistent.Centered.m3 a * Persistent.Centered.g3 a b d z =
+    a ^ 3 * Persistent.Centered.high6 a
+'Persistent.Centered.e6' depends on axioms: [propext, Quot.sound]
+Persistent.Centered.e7.{u_1} {R : Type u_1} [CommRing R] (a : R) :
+  4 * Persistent.Centered.f7 a = Persistent.Centered.m3 a * Persistent.Centered.g4 a
+'Persistent.Centered.e7' depends on axioms: [propext, Quot.sound]
+Persistent.Centered.f0.{u_1} {R : Type u_1} [CommRing R] (c d z : R) : R
+'Persistent.Centered.f0' depends on axioms: [propext]
+Persistent.Centered.f1.{u_1} {R : Type u_1} [CommRing R] (a b c d z : R) : R
+'Persistent.Centered.f1' depends on axioms: [propext]
+Persistent.Centered.f2.{u_1} {R : Type u_1} [CommRing R] (a b c d z : R) : R
+'Persistent.Centered.f2' depends on axioms: [propext]
+Persistent.Centered.f3.{u_1} {R : Type u_1} [CommRing R] (a b c d z : R) : R
+'Persistent.Centered.f3' depends on axioms: [propext]
+Persistent.Centered.f4.{u_1} {R : Type u_1} [CommRing R] (a b c d z : R) : R
+'Persistent.Centered.f4' depends on axioms: [propext]
+Persistent.Centered.f5.{u_1} {R : Type u_1} [CommRing R] (a b c d z : R) : R
+'Persistent.Centered.f5' depends on axioms: [propext]
+Persistent.Centered.f6.{u_1} {R : Type u_1} [CommRing R] (a b d z : R) : R
+'Persistent.Centered.f6' depends on axioms: [propext]
+Persistent.Centered.f7.{u_1} {R : Type u_1} [CommRing R] (a : R) : R
+'Persistent.Centered.f7' depends on axioms: [propext]
+Persistent.Centered.g0.{u_1} {R : Type u_1} [CommRing R] (c d z : R) : R
+'Persistent.Centered.g0' depends on axioms: [propext]
+Persistent.Centered.g1.{u_1} {R : Type u_1} [CommRing R] (a b c d e z : R) : R
+'Persistent.Centered.g1' depends on axioms: [propext]
+Persistent.Centered.g2.{u_1} {R : Type u_1} [CommRing R] (a b c d h z : R) : R
+'Persistent.Centered.g2' depends on axioms: [propext]
+Persistent.Centered.g3.{u_1} {R : Type u_1} [CommRing R] (a b d z : R) : R
+'Persistent.Centered.g3' depends on axioms: [propext]
+Persistent.Centered.g4.{u_1} {R : Type u_1} [CommRing R] (a : R) : R
+'Persistent.Centered.g4' depends on axioms: [propext]
+Persistent.Centered.high4.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) : R
+'Persistent.Centered.high4' depends on axioms: [propext]
+Persistent.Centered.high5.{u_1} {R : Type u_1} [CommRing R] (a b d z : R) : R
+'Persistent.Centered.high5' depends on axioms: [propext]
+Persistent.Centered.high6.{u_1} {R : Type u_1} [CommRing R] (a : R) : R
+'Persistent.Centered.high6' depends on axioms: [propext]
+Persistent.Centered.highCol.{u_1} {R : Type u_1} [CommRing R] (a : R) (j : Fin 10) : R
+'Persistent.Centered.highCol' depends on axioms: [propext]
+Persistent.Centered.highRow.{u_1} {R : Type u_1} [CommRing R] (a : R) (i : Fin 10) : R
+'Persistent.Centered.highRow' depends on axioms: [propext]
+Persistent.Centered.high_entries.{u_1} {R : Type u_1} [CommRing R] {P Q : Polynomial R} {a : R}
+  (h : Persistent.Centered.High P Q a) (i j : Fin 10) :
+  Persistent.Centered.highCol a j ∣ Persistent.Centered.highRow a i * Persistent.Centered.syl P Q i j
+'Persistent.Centered.high_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.lowCol.{u_1} {R : Type u_1} [CommRing R] (p L : R) (j : Fin 10) : R
+'Persistent.Centered.lowCol' depends on axioms: [propext]
+Persistent.Centered.lowRow.{u_1} {R : Type u_1} [CommRing R] (p : R) (i : Fin 10) : R
+'Persistent.Centered.lowRow' depends on axioms: [propext]
+Persistent.Centered.low_entries.{u_1} {R : Type u_1} [CommRing R] {P Q : Polynomial R} {p L : R}
+  (h : Persistent.Centered.Low P Q p L) (i j : Fin 10) :
+  Persistent.Centered.lowCol p L j ∣ Persistent.Centered.lowRow p i * Persistent.Centered.syl P Q i j
+'Persistent.Centered.low_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.m1.{u_1} {R : Type u_1} [CommRing R] (a b c d h z : R) : R
+'Persistent.Centered.m1' depends on axioms: [propext]
+Persistent.Centered.m2.{u_1} {R : Type u_1} [CommRing R] (a b d z : R) : R
+'Persistent.Centered.m2' depends on axioms: [propext]
+Persistent.Centered.m3.{u_1} {R : Type u_1} [CommRing R] (a : R) : R
+'Persistent.Centered.m3' depends on axioms: [propext]
+Persistent.Centered.map_evalF.{u_1, u_2} {R : Type u_1} [CommRing R] (a b c d z : R) {S : Type u_2} [CommRing S]
+  (φ : R →+* S) (x : R) :
+  φ (Polynomial.eval x (Persistent.Centered.F a b c d z)) =
+    Polynomial.eval (φ x) (Persistent.Centered.F (φ a) (φ b) (φ c) (φ d) (φ z))
+'Persistent.Centered.map_evalF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.map_evalG.{u_1, u_2} {R : Type u_1} [CommRing R] (a b c d e h z : R) {S : Type u_2} [CommRing S]
+  (φ : R →+* S) (x : R) :
+  φ (Polynomial.eval x (Persistent.Centered.G a b c d e h z)) =
+    Polynomial.eval (φ x) (Persistent.Centered.G (φ a) (φ b) (φ c) (φ d) (φ e) (φ h) (φ z))
+'Persistent.Centered.map_evalG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.map_res.{u_1, u_2} {R : Type u_1} [CommRing R] (a b c d e h z : R) {S : Type u_2} [CommRing S]
+  [IsDomain S] [Infinite S] (φ : R →+* S) (hs : Function.Surjective ⇑φ) :
+  φ (Persistent.Centered.res a b c d e h z) = Persistent.Centered.res (φ a) (φ b) (φ c) (φ d) (φ e) (φ h) (φ z)
+'Persistent.Centered.map_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.r1.{u_1} {R : Type u_1} [CommRing R] (a b c d h z : R) : R
+'Persistent.Centered.r1' depends on axioms: [propext]
+Persistent.Centered.r2.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) : R
+'Persistent.Centered.r2' depends on axioms: [propext]
+Persistent.Centered.r3.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) : R
+'Persistent.Centered.r3' depends on axioms: [propext]
+Persistent.Centered.red.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) : Polynomial R
+'Persistent.Centered.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.red_deg.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) [IsDomain R] [Infinite R] :
+  (Persistent.Centered.red a b c d e h z).natDegree ≤ 6
+'Persistent.Centered.red_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.res.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) : R
+'Persistent.Centered.res' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.scaled_dvd.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] (M : Matrix (Fin 10) (Fin 10) R)
+  (r c : Fin 10 → R) {q : R} (hn : ∏ i, r i ≠ 0) (he : ∏ i, c i = (∏ i, r i) * q)
+  (hm : ∀ (i j : Fin 10), c j ∣ r i * M i j) : q ∣ M.det
+'Persistent.Centered.scaled_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.syl.{u_1} {R : Type u_1} [CommRing R] (P Q : Polynomial R) : Matrix (Fin 10) (Fin 10) R
+'Persistent.Centered.syl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.topF.{u_1} {R : Type u_1} [CommRing R] (a b c d z : R) :
+  (Persistent.Centered.F a b c d z).coeff 7 = 4 * a ^ 2 * (3 * a ^ 2 - 1) ^ 2
+'Persistent.Centered.topF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Centered.topG.{u_1} {R : Type u_1} [CommRing R] (a b c d e h z : R) :
+  (Persistent.Centered.G a b c d e h z).coeff 4 = 4 * a * (3 * a ^ 2 - 1)
+'Persistent.Centered.topG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.F.{u_1} {R : Type u_1} [CommRing R] (U Q T z i j : R) : Polynomial R
+'Persistent.Change.F' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.G.{u_1} {R : Type u_1} [CommRing R] (U Q T z i j : R) : Polynomial R
+'Persistent.Change.G' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.H.{u_1} {R : Type u_1} [CommRing R] (U Q T z i : R) : R
+'Persistent.Change.H' depends on axioms: [propext]
+Persistent.Change.R45 (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Change.R45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.R67 (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Change.R67' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.a.{u_1} {R : Type u_1} [CommRing R] (U z i : R) : R
+'Persistent.Change.a' depends on axioms: [propext]
+Persistent.Change.b.{u_1} {R : Type u_1} [CommRing R] (U Q T z i j : R) : R
+'Persistent.Change.b' depends on axioms: [propext]
+Persistent.Change.back (U Q T z : ℝ) (hu : 2 < U) (hz : 1 / 2 < z) (y : ℝ) :
+  Persistent.Change.H U Q T z (Persistent.Change.invB U) +
+      Persistent.Change.v z (Persistent.Change.invB U) * Persistent.Change.node U Q T z y =
+    y
+'Persistent.Change.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.basic (U Q T z i x : ℝ) (hi : (3 * U - 1) * i = 1) :
+  have H' := Persistent.Change.H U Q T z i + Persistent.Change.v z i * x;
+  Persistent.Weighted.n U Q T z 1 H' = Persistent.Change.s z * (z - z ^ 2 + x) ∧
+    Persistent.Weighted.D U Q T z 1 H' =
+      Persistent.Change.s z * (Persistent.Change.d U Q T z i (1 / 3) + Persistent.Change.a U z i * x)
+'Persistent.Change.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.c.{u_1} {R : Type u_1} [CommRing R] (U Q T z i j : R) : R
+'Persistent.Change.c' depends on axioms: [propext]
+Persistent.Change.d.{u_1} {R : Type u_1} [CommRing R] (U Q T z i j : R) : R
+'Persistent.Change.d' depends on axioms: [propext]
+Persistent.Change.dbase (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Change.dbase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.deg_pair (U Q T z i : ℝ) (hu : 2 < U) (hz : U < z) (hi : (3 * U - 1) * i = 1) :
+  (Persistent.Change.F U Q T z i (1 / 3)).natDegree = 7 ∧ (Persistent.Change.G U Q T z i (1 / 3)).natDegree = 4
+'Persistent.Change.deg_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.divisor (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Change.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.divisor_degree (U Q T : ℝ) (hu : 2 < U) : (Persistent.Change.divisor U Q T).natDegree = 22
+'Persistent.Change.divisor_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.e.{u_1} {R : Type u_1} [CommRing R] (U Q T z i : R) : R
+'Persistent.Change.e' depends on axioms: [propext]
+Persistent.Change.en (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Change.en' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.eval70 (U Q T z : ℝ) :
+  Polynomial.eval z (Persistent.Change.res70 U Q T) =
+    (Persistent.Change.F U Q T z (Persistent.Change.invB U) (1 / 3)).resultant
+      (Persistent.Change.G U Q T z (Persistent.Change.invB U) (1 / 3)) 7 4
+'Persistent.Change.eval70' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.f6 (U Q T : ℝ) : Polynomial (Polynomial ℝ)
+'Persistent.Change.f6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.g4 (U Q T : ℝ) : Polynomial (Polynomial ℝ)
+'Persistent.Change.g4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.h.{u_1} {R : Type u_1} [CommRing R] (T z i : R) : R
+'Persistent.Change.h' depends on axioms: [propext]
+Persistent.Change.hn (U T : ℝ) : Polynomial ℝ
+'Persistent.Change.hn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.invB (u : ℝ) : ℝ
+'Persistent.Change.invB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.invB_eq (U : ℝ) (hu : 2 < U) : (3 * U - 1) * Persistent.Change.invB U = 1
+'Persistent.Change.invB_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.node (U Q T z y : ℝ) : ℝ
+'Persistent.Change.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.nonzero_pc (U Q T : ℝ) (hu : 2 < U) : Persistent.Change.pc U Q T ≠ 0
+'Persistent.Change.nonzero_pc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.nonzero_slope (U : ℝ) (hu : 2 < U) : Persistent.Change.slope U ≠ 0
+'Persistent.Change.nonzero_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.pc (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Change.pc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.pc_degree (U Q T : ℝ) (hu : 2 < U) : (Persistent.Change.pc U Q T).natDegree = 9
+'Persistent.Change.pc_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.positive_inv (U : ℝ) (hu : 2 < U) : 0 < Persistent.Change.invB U
+'Persistent.Change.positive_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.res70 (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Change.res70' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.s.{u_1} {R : Type u_1} [CommRing R] (z : R) : R
+'Persistent.Change.s' depends on axioms: [propext]
+Persistent.Change.slope (U : ℝ) : Polynomial ℝ
+'Persistent.Change.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.slope_degree (U : ℝ) (hu : 2 < U) : (Persistent.Change.slope U).natDegree = 1
+'Persistent.Change.slope_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.specialized (U Q T z x : ℝ)
+  (ef : Polynomial.eval x (Persistent.Change.F U Q T z (Persistent.Change.invB U) (1 / 3)) = 0)
+  (eg : Polynomial.eval x (Persistent.Change.G U Q T z (Persistent.Change.invB U) (1 / 3)) = 0) :
+  Polynomial.X - Polynomial.C z ∣ Polynomial.eval (Polynomial.C x) (Persistent.Change.f6 U Q T) ∧
+    Polynomial.X - Polynomial.C z ∣ Polynomial.eval (Polynomial.C x) (Persistent.Change.g4 U Q T)
+'Persistent.Change.specialized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.speed (U z : ℝ) (hu : 2 < U) (hz : 1 / 2 < z) : Persistent.Change.v z (Persistent.Change.invB U) ≠ 0
+'Persistent.Change.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.v.{u_1} {R : Type u_1} [CommRing R] (z i : R) : R
+'Persistent.Change.v' depends on axioms: [propext]
+Persistent.Change.zbase (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Change.zbase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Change.zlin (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Change.zlin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart (K J L N z n D u k t : ℝ) : Prop
+'Persistent.Chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.casesOn.{u} {K J L N z n D u k t : ℝ} {motive : Persistent.Chart K J L N z n D u k t → Sort u}
+  (t✝ : Persistent.Chart K J L N z n D u k t)
+  (mk :
+    (hn : 0 < n) →
+      (hn' : 4 * n ≤ 1) →
+        (hd : 0 < D) →
+          (hu : 1 < 2 * u) →
+            (hk : 0 < k) →
+              (ht : 0 ≤ t) →
+                (ht' : t < 1) →
+                  (eu : u = 1 - t + 2 * n * t ^ 2) →
+                    (ed : (2 * u - 1) * D = z ^ 2 - z + n) →
+                      (ek : k * (1 - t + n * t ^ 2) = u * D) →
+                        (eK : K = 2 * z ^ 2 - z + 3 * D - n) →
+                          (eJ : J = z ^ 2 - 2 * n * z + 2 * D) →
+                            (eL : L = 2 * u * D * (2 * D + z ^ 2) - 2 * n * D - (2 * u - 1) * D * k) →
+                              (eN : N = 8 * D ^ 2 * n * u + (D + 2 * u * D * z - 4 * n * (u + 1) * D) * k) → motive ⋯) :
+  motive t✝
+'Persistent.Chart.casesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.eJ {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) :
+  J = z ^ 2 - 2 * n * z + 2 * D
+'Persistent.Chart.eJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.eK {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) :
+  K = 2 * z ^ 2 - z + 3 * D - n
+'Persistent.Chart.eK' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.eL {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) :
+  L = 2 * u * D * (2 * D + z ^ 2) - 2 * n * D - (2 * u - 1) * D * k
+'Persistent.Chart.eL' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.eN {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) :
+  N = 8 * D ^ 2 * n * u + (D + 2 * u * D * z - 4 * n * (u + 1) * D) * k
+'Persistent.Chart.eN' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.ed {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) :
+  (2 * u - 1) * D = z ^ 2 - z + n
+'Persistent.Chart.ed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.ek {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) :
+  k * (1 - t + n * t ^ 2) = u * D
+'Persistent.Chart.ek' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.eu {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) : u = 1 - t + 2 * n * t ^ 2
+'Persistent.Chart.eu' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.hd {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) : 0 < D
+'Persistent.Chart.hd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.hk {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) : 0 < k
+'Persistent.Chart.hk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.hn {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) : 0 < n
+'Persistent.Chart.hn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.hn' {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) : 4 * n ≤ 1
+'Persistent.Chart.hn'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.ht {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) : 0 ≤ t
+'Persistent.Chart.ht' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.ht' {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) : t < 1
+'Persistent.Chart.ht'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.hu {K J L N z n D u k t : ℝ} (self : Persistent.Chart K J L N z n D u k t) : 1 < 2 * u
+'Persistent.Chart.hu' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Chart.mk {K J L N z n D u k t : ℝ} (hn : 0 < n) (hn' : 4 * n ≤ 1) (hd : 0 < D) (hu : 1 < 2 * u) (hk : 0 < k)
+  (ht : 0 ≤ t) (ht' : t < 1) (eu : u = 1 - t + 2 * n * t ^ 2) (ed : (2 * u - 1) * D = z ^ 2 - z + n)
+  (ek : k * (1 - t + n * t ^ 2) = u * D) (eK : K = 2 * z ^ 2 - z + 3 * D - n) (eJ : J = z ^ 2 - 2 * n * z + 2 * D)
+  (eL : L = 2 * u * D * (2 * D + z ^ 2) - 2 * n * D - (2 * u - 1) * D * k)
+  (eN : N = 8 * D ^ 2 * n * u + (D + 2 * u * D * z - 4 * n * (u + 1) * D) * k) : Persistent.Chart K J L N z n D u k t
+'Persistent.Chart.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Comm (p q A B C D E P l m η : ℝ) : Prop
+'Persistent.Comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Comm.e0 {p q A B C D E P l m η : ℝ} (self : Persistent.Comm p q A B C D E P l m η) :
+  (p - q) * A * B = P * (m - l)
+'Persistent.Comm.e0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Comm.e1 {p q A B C D E P l m η : ℝ} (self : Persistent.Comm p q A B C D E P l m η) :
+  p * m * D * E = P * (1 - l)
+'Persistent.Comm.e1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Comm.e2 {p q A B C D E P l m η : ℝ} (self : Persistent.Comm p q A B C D E P l m η) :
+  q * l * C * D = P * (1 - m)
+'Persistent.Comm.e2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Comm.e3 {p q A B C D E P l m η : ℝ} (self : Persistent.Comm p q A B C D E P l m η) :
+  (1 - l) * (D - B) = (1 - m) * (D - A)
+'Persistent.Comm.e3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Comm.e4 {p q A B C D E P l m η : ℝ} (self : Persistent.Comm p q A B C D E P l m η) : B - η = m * E
+'Persistent.Comm.e4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Comm.hl {p q A B C D E P l m η : ℝ} (self : Persistent.Comm p q A B C D E P l m η) : 0 < l
+'Persistent.Comm.hl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Comm.hm {p q A B C D E P l m η : ℝ} (self : Persistent.Comm p q A B C D E P l m η) : 0 < m
+'Persistent.Comm.hm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Comm.mk {p q A B C D E P l m η : ℝ} (hl : 0 < l) (hm : 0 < m) (hη : 0 ≤ η)
+  (e0 : (p - q) * A * B = P * (m - l)) (e1 : p * m * D * E = P * (1 - l)) (e2 : q * l * C * D = P * (1 - m))
+  (e3 : (1 - l) * (D - B) = (1 - m) * (D - A)) (e4 : B - η = m * E) (pos : 0 < q → A - η = l * C ∧ A ≤ D ∧ B ≤ D) :
+  Persistent.Comm p q A B C D E P l m η
+'Persistent.Comm.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Comm.pos {p q A B C D E P l m η : ℝ} (self : Persistent.Comm p q A B C D E P l m η) :
+  0 < q → A - η = l * C ∧ A ≤ D ∧ B ≤ D
+'Persistent.Comm.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData (p q A B C D E P : ℝ) : Prop
+'Persistent.CycleData' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.hP {p q A B C D E P : ℝ} (self : Persistent.CycleData p q A B C D E P) : 0 < P
+'Persistent.CycleData.hP' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.ha {p q A B C D E P : ℝ} (self : Persistent.CycleData p q A B C D E P) : 0 < A
+'Persistent.CycleData.ha' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.hb {p q A B C D E P : ℝ} (self : Persistent.CycleData p q A B C D E P) : 0 < B
+'Persistent.CycleData.hb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.hc {p q A B C D E P : ℝ} (self : Persistent.CycleData p q A B C D E P) : 0 < C
+'Persistent.CycleData.hc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.hd {p q A B C D E P : ℝ} (self : Persistent.CycleData p q A B C D E P) : 0 < D
+'Persistent.CycleData.hd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.he {p q A B C D E P : ℝ} (self : Persistent.CycleData p q A B C D E P) : 0 < E
+'Persistent.CycleData.he' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.hp {p q A B C D E P : ℝ} (self : Persistent.CycleData p q A B C D E P) : 0 < p
+'Persistent.CycleData.hp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.hq {p q A B C D E P : ℝ} (self : Persistent.CycleData p q A B C D E P) : 0 ≤ q
+'Persistent.CycleData.hq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.mk {p q A B C D E P : ℝ} (hp : 0 < p) (hq : 0 ≤ q) (po : q ≤ p) (pq : p + q = 1) (ha : 0 < A)
+  (hb : 0 < B) (hc : 0 < C) (hd : 0 < D) (he : 0 < E) (hP : 0 < P) (pr : P ^ 2 = A * B * C * D * E) :
+  Persistent.CycleData p q A B C D E P
+'Persistent.CycleData.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.po {p q A B C D E P : ℝ} (self : Persistent.CycleData p q A B C D E P) : q ≤ p
+'Persistent.CycleData.po' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.pq {p q A B C D E P : ℝ} (self : Persistent.CycleData p q A B C D E P) : p + q = 1
+'Persistent.CycleData.pq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.CycleData.pr {p q A B C D E P : ℝ} (self : Persistent.CycleData p q A B C D E P) : P ^ 2 = A * B * C * D * E
+'Persistent.CycleData.pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Edges (K J L N p q A B C D E P : ℝ) : Prop
+'Persistent.Edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Edges.casesOn.{u} {K J L N p q A B C D E P : ℝ} {motive : Persistent.Edges K J L N p q A B C D E P → Sort u}
+  (t : Persistent.Edges K J L N p q A B C D E P)
+  (mk :
+    (hp : 0 < p) →
+      (hq : 0 < q) →
+        (pq : p + q = 1) →
+          (ha : 0 < A) →
+            (hb : 0 < B) →
+              (hc : 0 < C) →
+                (hd : 0 < D) →
+                  (he : 0 < E) →
+                    (hP : 0 < P) →
+                      (prod : P ^ 2 = A * B * C * D * E) →
+                        (eK : K = A + B + C + D + E - p * q) →
+                          (eJ : J = q * A + p * B + p * C + q * E + D) →
+                            (eL : L = A * C + B * E + C * E + D * (A + B - p * q)) →
+                              (eN : N = D * (q * A + p * B) + 2 * P) → motive ⋯) :
+  motive t
+'Persistent.Edges.casesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Edges.mk {K J L N p q A B C D E P : ℝ} (hp : 0 < p) (hq : 0 < q) (pq : p + q = 1) (ha : 0 < A) (hb : 0 < B)
+  (hc : 0 < C) (hd : 0 < D) (he : 0 < E) (hP : 0 < P) (prod : P ^ 2 = A * B * C * D * E)
+  (eK : K = A + B + C + D + E - p * q) (eJ : J = q * A + p * B + p * C + q * E + D)
+  (eL : L = A * C + B * E + C * E + D * (A + B - p * q)) (eN : N = D * (q * A + p * B) + 2 * P) :
+  Persistent.Edges K J L N p q A B C D E P
+'Persistent.Edges.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.B (U Q T z : ℝ) : Polynomial ℝ
+'Persistent.Fiber.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.D (U Q T z : ℝ) : Polynomial ℝ
+'Persistent.Fiber.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.F (U Q T z : ℝ) : Polynomial ℝ
+'Persistent.Fiber.F' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.G (U Q T z : ℝ) : Polynomial ℝ
+'Persistent.Fiber.G' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.J (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Fiber.J' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.K (U Q : ℝ) : Polynomial ℝ
+'Persistent.Fiber.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.W (U Q T z : ℝ) : Polynomial ℝ
+'Persistent.Fiber.W' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.Y (U Q T z : ℝ) : Polynomial ℝ
+'Persistent.Fiber.Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.Z (U Q T z : ℝ) : Polynomial ℝ
+'Persistent.Fiber.Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.n (U Q T z : ℝ) : Polynomial ℝ
+'Persistent.Fiber.n' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Fiber.part (U Q T z : ℝ) : Polynomial ℝ
+'Persistent.Fiber.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Jet (a b x y w v z g t q : ℝ) : Prop
+'Persistent.Jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Jet.casesOn.{u} {a b x y w v z g t q : ℝ} {motive : Persistent.Jet a b x y w v z g t q → Sort u}
+  (t✝ : Persistent.Jet a b x y w v z g t q)
+  (mk :
+    (hg : 0 < g) →
+      (ht : 0 < t) →
+        (hq : 0 < q) →
+          (eg : g * x = a) → (et : t * z = g * v) → (eq : q * w = x - g * b) → (ez : w = x * q + t * y) → motive ⋯) :
+  motive t✝
+'Persistent.Jet.casesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Jet.eg {a b x y w v z g t q : ℝ} (self : Persistent.Jet a b x y w v z g t q) : g * x = a
+'Persistent.Jet.eg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Jet.eq {a b x y w v z g t q : ℝ} (self : Persistent.Jet a b x y w v z g t q) : q * w = x - g * b
+'Persistent.Jet.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Jet.et {a b x y w v z g t q : ℝ} (self : Persistent.Jet a b x y w v z g t q) : t * z = g * v
+'Persistent.Jet.et' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Jet.ez {a b x y w v z g t q : ℝ} (self : Persistent.Jet a b x y w v z g t q) : w = x * q + t * y
+'Persistent.Jet.ez' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Jet.mk {a b x y w v z g t q : ℝ} (hg : 0 < g) (ht : 0 < t) (hq : 0 < q) (eg : g * x = a) (et : t * z = g * v)
+  (eq : q * w = x - g * b) (ez : w = x * q + t * y) : Persistent.Jet a b x y w v z g t q
+'Persistent.Jet.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Ordered (l : Persistent.Spec) : Prop
+'Persistent.Ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Pentagon (l d w : Persistent.Spec) : Prop
+'Persistent.Pentagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Pentagon.hd {l d w : Persistent.Spec} (self : Persistent.Pentagon l d w) (i : Fin 5) : 0 ≤ d i
+'Persistent.Pentagon.hd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Pentagon.hs {l d w : Persistent.Spec} (self : Persistent.Pentagon l d w) :
+  Sniep5.HasSpectrum5 (Sniep5.stdCycle5 d w) l
+'Persistent.Pentagon.hs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Pentagon.hw {l d w : Persistent.Spec} (self : Persistent.Pentagon l d w) (i : Fin 5) : 0 < w i
+'Persistent.Pentagon.hw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Pentagon.mk {l d w : Persistent.Spec} (hd : ∀ (i : Fin 5), 0 ≤ d i) (hw : ∀ (i : Fin 5), 0 < w i)
+  (hs : Sniep5.HasSpectrum5 (Sniep5.stdCycle5 d w) l) : Persistent.Pentagon l d w
+'Persistent.Pentagon.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Pentagon.nn {l d w : Persistent.Spec} (h : Persistent.Pentagon l d w) :
+  Sniep5.IsSymmNonneg5 (Sniep5.stdCycle5 d w)
+'Persistent.Pentagon.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Pentagon.rev {l d w : Persistent.Spec} (s : Persistent.Pentagon l d w) (i : Fin 5) :
+  Persistent.Pentagon l ((d ∘ ⇑(Sniep5.rotation5 i)) ∘ ⇑Persistent.reverse5)
+    ((w ∘ ⇑(Sniep5.rotation5 i)) ∘ Persistent.reverseEdge)
+'Persistent.Pentagon.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Pentagon.rev0 {l d w : Persistent.Spec} (s : Persistent.Pentagon l d w) :
+  Persistent.Pentagon l (d ∘ ⇑Persistent.reverse5) (w ∘ Persistent.reverseEdge)
+'Persistent.Pentagon.rev0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Pentagon.rot {l d w : Persistent.Spec} (h : Persistent.Pentagon l d w) (i : Fin 5) :
+  Persistent.Pentagon l (d ∘ ⇑(Sniep5.rotation5 i)) (w ∘ ⇑(Sniep5.rotation5 i))
+'Persistent.Pentagon.rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Raw (p q a b c d e F G H I J u t v w : ℝ) : Prop
+'Persistent.Raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Raw.c1 {p q a b c d e F G H I J u t v w : ℝ} (self : Persistent.Raw p q a b c d e F G H I J u t v w) :
+  I * a = J * d
+'Persistent.Raw.c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Raw.c4 {p q a b c d e F G H I J u t v w : ℝ} (self : Persistent.Raw p q a b c d e F G H I J u t v w) :
+  G * d = H * b
+'Persistent.Raw.c4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Raw.casesOn.{u} {p q a b c d e F G H I J u t v w : ℝ}
+  {motive : Persistent.Raw p q a b c d e F G H I J u t v w → Sort u}
+  (t✝ : Persistent.Raw p q a b c d e F G H I J u t v w)
+  (mk :
+    (hf : 0 < F) →
+      (hg : 0 < G) →
+        (hi : 0 < I) →
+          (hu : 0 ≤ u) →
+            (hv : 0 ≤ v) →
+              (hw : 0 ≤ w) →
+                (ht : q * t = 0) →
+                  (c0 : F * p - F * q + H * e = I * c) →
+                    (c1 : I * a = J * d) →
+                      (c2 : F * e = H * q + J * b) →
+                        (c3 : F * c = G * a + I * p) →
+                          (c4 : G * d = H * b) →
+                            (e0 : F * b = J * e + a * u) →
+                              (e1 : F * a + b * t = G * c + b * u) →
+                                (e2 : G * b + c * v = H * d + c * t) →
+                                  (e3 : H * c + d * w = I * e + d * v) → (e4 : I * d = J * a + e * w) → motive ⋯) :
+  motive t✝
+'Persistent.Raw.casesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Raw.hf {p q a b c d e F G H I J u t v w : ℝ} (self : Persistent.Raw p q a b c d e F G H I J u t v w) : 0 < F
+'Persistent.Raw.hf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Raw.hg {p q a b c d e F G H I J u t v w : ℝ} (self : Persistent.Raw p q a b c d e F G H I J u t v w) : 0 < G
+'Persistent.Raw.hg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Raw.hi {p q a b c d e F G H I J u t v w : ℝ} (self : Persistent.Raw p q a b c d e F G H I J u t v w) : 0 < I
+'Persistent.Raw.hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Raw.mk {p q a b c d e F G H I J u t v w : ℝ} (hf : 0 < F) (hg : 0 < G) (hi : 0 < I) (hu : 0 ≤ u) (hv : 0 ≤ v)
+  (hw : 0 ≤ w) (ht : q * t = 0) (c0 : F * p - F * q + H * e = I * c) (c1 : I * a = J * d) (c2 : F * e = H * q + J * b)
+  (c3 : F * c = G * a + I * p) (c4 : G * d = H * b) (e0 : F * b = J * e + a * u) (e1 : F * a + b * t = G * c + b * u)
+  (e2 : G * b + c * v = H * d + c * t) (e3 : H * c + d * w = I * e + d * v) (e4 : I * d = J * a + e * w) :
+  Persistent.Raw p q a b c d e F G H I J u t v w
+'Persistent.Raw.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Realizable (l : Persistent.Spec) : Prop
+'Persistent.Realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Relations (a b x y w v z F A B C : ℝ) : Prop
+'Persistent.Relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Relations.casesOn.{u} {a b x y w v z F A B C : ℝ}
+  {motive : Persistent.Relations a b x y w v z F A B C → Sort u} (t : Persistent.Relations a b x y w v z F A B C)
+  (mk :
+    (hF : 0 < F) →
+      (hA : 0 < A) →
+        (hB : 0 < B) →
+          (hC : 0 < C) →
+            (e1 : B * w = x * F) →
+              (e2 : C * z = y * F) → (e3 : F * w = a * A + B * x) → (e4 : C * v = A * x + B * b) → motive ⋯) :
+  motive t
+'Persistent.Relations.casesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Relations.e1 {a b x y w v z F A B C : ℝ} (self : Persistent.Relations a b x y w v z F A B C) : B * w = x * F
+'Persistent.Relations.e1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Relations.e2 {a b x y w v z F A B C : ℝ} (self : Persistent.Relations a b x y w v z F A B C) : C * z = y * F
+'Persistent.Relations.e2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Relations.e3 {a b x y w v z F A B C : ℝ} (self : Persistent.Relations a b x y w v z F A B C) :
+  F * w = a * A + B * x
+'Persistent.Relations.e3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Relations.e4 {a b x y w v z F A B C : ℝ} (self : Persistent.Relations a b x y w v z F A B C) :
+  C * v = A * x + B * b
+'Persistent.Relations.e4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Relations.hB {a b x y w v z F A B C : ℝ} (self : Persistent.Relations a b x y w v z F A B C) : 0 < B
+'Persistent.Relations.hB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Relations.hF {a b x y w v z F A B C : ℝ} (self : Persistent.Relations a b x y w v z F A B C) : 0 < F
+'Persistent.Relations.hF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Relations.mk {a b x y w v z F A B C : ℝ} (hF : 0 < F) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C)
+  (e1 : B * w = x * F) (e2 : C * z = y * F) (e3 : F * w = a * A + B * x) (e4 : C * v = A * x + B * b) :
+  Persistent.Relations a b x y w v z F A B C
+'Persistent.Relations.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Remaining (p q A B C D E P l m η : ℝ) : Prop
+'Persistent.Remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Remaining.hpos {p q A B C D E P l m η : ℝ} (self : Persistent.Remaining p q A B C D E P l m η) : 0 < q
+'Persistent.Remaining.hpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Remaining.key {p q A B C D E P l m η : ℝ} (self : Persistent.Remaining p q A B C D E P l m η) :
+  D * (A * B + (A - η) * (B - η)) = A * B * (A + B - η)
+'Persistent.Remaining.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Remaining.mk {p q A B C D E P l m η : ℝ} (toCycleData : Persistent.CycleData p q A B C D E P)
+  (toComm : Persistent.Comm p q A B C D E P l m η) (hpos : 0 < q)
+  (key : D * (A * B + (A - η) * (B - η)) = A * B * (A + B - η)) : Persistent.Remaining p q A B C D E P l m η
+'Persistent.Remaining.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Remaining.toComm {p q A B C D E P l m η : ℝ} (self : Persistent.Remaining p q A B C D E P l m η) :
+  Persistent.Comm p q A B C D E P l m η
+'Persistent.Remaining.toComm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Remaining.toCycleData {p q A B C D E P l m η : ℝ} (self : Persistent.Remaining p q A B C D E P l m η) :
+  Persistent.CycleData p q A B C D E P
+'Persistent.Remaining.toCycleData' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed (p q A B C D E P z u k t : ℝ) : Prop
+'Persistent.Seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.eA {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) : A = k * (1 - t * p)
+'Persistent.Seed.eA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.eB {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) : B = k * (1 - t * q)
+'Persistent.Seed.eB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.eC {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) :
+  C * (u - t * q) = (u * z - t * (p * q)) * (z - q)
+'Persistent.Seed.eC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.eD {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) :
+  (2 * u - 1) * D = z ^ 2 - z + p * q
+'Persistent.Seed.eD' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.eE {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) :
+  E * (u - t * p) = (u * z - t * (p * q)) * (z - p)
+'Persistent.Seed.eE' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.eP {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) :
+  P = k * D * (u * z - t * (p * q))
+'Persistent.Seed.eP' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.ek {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) :
+  k * (1 - t + p * q * t ^ 2) = u * D
+'Persistent.Seed.ek' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.eu {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) :
+  u = 1 - t + 2 * (p * q) * t ^ 2
+'Persistent.Seed.eu' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.hk {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) : 0 < k
+'Persistent.Seed.hk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.hpos {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) : 0 < q
+'Persistent.Seed.hpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.ht {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) : 0 ≤ t
+'Persistent.Seed.ht' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.ht' {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) : t < 1
+'Persistent.Seed.ht'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.hu {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) : 1 < 2 * u
+'Persistent.Seed.hu' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.hz {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) : p < z
+'Persistent.Seed.hz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.mk {p q A B C D E P z u k t : ℝ} (toCycleData : Persistent.CycleData p q A B C D E P) (hpos : 0 < q)
+  (hk : 0 < k) (ht : 0 ≤ t) (ht' : t < 1) (hu : 1 < 2 * u) (hz : p < z) (eu : u = 1 - t + 2 * (p * q) * t ^ 2)
+  (eD : (2 * u - 1) * D = z ^ 2 - z + p * q) (ek : k * (1 - t + p * q * t ^ 2) = u * D) (eA : A = k * (1 - t * p))
+  (eB : B = k * (1 - t * q)) (eC : C * (u - t * q) = (u * z - t * (p * q)) * (z - q))
+  (eE : E * (u - t * p) = (u * z - t * (p * q)) * (z - p)) (eP : P = k * D * (u * z - t * (p * q))) :
+  Persistent.Seed p q A B C D E P z u k t
+'Persistent.Seed.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Seed.toCycleData {p q A B C D E P z u k t : ℝ} (self : Persistent.Seed p q A B C D E P z u k t) :
+  Persistent.CycleData p q A B C D E P
+'Persistent.Seed.toCycleData' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Sparse (l : Persistent.Spec) : Prop
+'Persistent.Sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Spec : Type
+'Persistent.Spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.B.{u_1} {R : Type u_1} [CommRing R] (U Q T z e x : R) : R
+'Persistent.Weighted.B' depends on axioms: [propext]
+Persistent.Weighted.D.{u_1} {R : Type u_1} [CommRing R] (U Q T z e x : R) : R
+'Persistent.Weighted.D' depends on axioms: [propext]
+Persistent.Weighted.F.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e : R) : Polynomial R
+'Persistent.Weighted.F' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.G.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e : R) : Polynomial R
+'Persistent.Weighted.G' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.J.{u_1} {R : Type u_1} [CommRing R] (U Q T e x : R) : R
+'Persistent.Weighted.J' does not depend on any axioms
+Persistent.Weighted.K.{u_1} {R : Type u_1} [CommRing R] (U Q e x : R) : R
+'Persistent.Weighted.K' does not depend on any axioms
+Persistent.Weighted.W.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e x : R) : R
+'Persistent.Weighted.W' depends on axioms: [propext]
+Persistent.Weighted.Y.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e x : R) : R
+'Persistent.Weighted.Y' depends on axioms: [propext]
+Persistent.Weighted.Z.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e x : R) : R
+'Persistent.Weighted.Z' depends on axioms: [propext]
+Persistent.Weighted.atInf (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Weighted.atInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.at_linear {P : Polynomial ℝ} {r : ℝ} (hp : Polynomial.eval r P ≠ 0) :
+  IsCoprime (Polynomial.X - Polynomial.C r) P
+'Persistent.Weighted.at_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.const_coprime {a : ℝ} (ha : a ≠ 0) (P : Polynomial ℝ) : IsCoprime (Polynomial.C a) P
+'Persistent.Weighted.const_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.degF.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e : R) :
+  (Persistent.Weighted.F U Q T h z e).natDegree ≤ 7
+'Persistent.Weighted.degF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.degG.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e : R) :
+  (Persistent.Weighted.G U Q T h z e).natDegree ≤ 4
+'Persistent.Weighted.degG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.evalF.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e x : R) :
+  Polynomial.eval x (Persistent.Weighted.F U Q T h z e) = Persistent.Weighted.f U Q T h z e x
+'Persistent.Weighted.evalF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.evalG.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e x : R) :
+  Polynomial.eval x (Persistent.Weighted.G U Q T h z e) = Persistent.Weighted.g U Q T h z e x
+'Persistent.Weighted.evalG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.eval_raw (U Q T z : ℝ) :
+  Polynomial.eval z (Persistent.Weighted.raw U Q T) =
+    (Persistent.Fiber.F U Q T z).resultant (Persistent.Fiber.G U Q T z) 7 4
+'Persistent.Weighted.eval_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.f.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e x : R) : R
+'Persistent.Weighted.f' depends on axioms: [propext]
+Persistent.Weighted.f_at_zero (U Q T : ℝ) : Persistent.Weighted.F U Q T (1 / 2) 1 0 = Persistent.Weighted.f₀ U
+'Persistent.Weighted.f_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.fiberF (U Q T z : ℝ) : Persistent.Weighted.F U Q T (1 / 2) z 1 = Persistent.Fiber.F U Q T z
+'Persistent.Weighted.fiberF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.fiberG (U Q T z : ℝ) : Persistent.Weighted.G U Q T (1 / 2) z 1 = Persistent.Fiber.G U Q T z
+'Persistent.Weighted.fiberG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.f₀ (U : ℝ) : Polynomial ℝ
+'Persistent.Weighted.f₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.g.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e x : R) : R
+'Persistent.Weighted.g' depends on axioms: [propext]
+Persistent.Weighted.g_at_zero (U Q T : ℝ) :
+  Persistent.Weighted.G U Q T (1 / 2) 1 0 = (Polynomial.X - Polynomial.C 1) * Persistent.Weighted.g₁ U
+'Persistent.Weighted.g_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.g₁ (U : ℝ) : Polynomial ℝ
+'Persistent.Weighted.g₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.jets (U Q T : ℝ) (x : Polynomial ℝ) (hx : Polynomial.eval 0 x = 1)
+  (dx : Polynomial.eval 0 (Polynomial.derivative x) = -(U + 4) / 2) :
+  have w :=
+    Persistent.Weighted.W (Polynomial.C U) (Polynomial.C Q) (Polynomial.C T) (Polynomial.C (1 / 2)) 1 Polynomial.X x;
+  have r :=
+    Persistent.Weighted.Z (Polynomial.C U) (Polynomial.C Q) (Polynomial.C T) (Polynomial.C (1 / 2)) 1 Polynomial.X x;
+  have y :=
+    Persistent.Weighted.Y (Polynomial.C U) (Polynomial.C Q) (Polynomial.C T) (Polynomial.C (1 / 2)) 1 Polynomial.X x;
+  have d := Persistent.Weighted.D (Polynomial.C U) (Polynomial.C Q) (Polynomial.C T) 1 Polynomial.X x;
+  have b := Persistent.Weighted.B (Polynomial.C U) (Polynomial.C Q) (Polynomial.C T) 1 Polynomial.X x;
+  have p :=
+    Persistent.Weighted.g (Polynomial.C U) (Polynomial.C Q) (Polynomial.C T) (Polynomial.C (1 / 2)) 1 Polynomial.X x;
+  Polynomial.eval 0 d = -6 ∧
+    Polynomial.eval 0 b = 6 ∧
+      Polynomial.eval 0 w = 0 ∧
+        Polynomial.eval 0 (Polynomial.derivative w) = -3 * U / 2 ∧
+          Polynomial.eval 0 r = 0 ∧
+            Polynomial.eval 0 (Polynomial.derivative r) = -18 * U ∧ Polynomial.X ^ 2 ∣ y ∧ Polynomial.X ^ 2 ∣ p
+'Persistent.Weighted.jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.leading_degrees (U : ℝ) (hu : 2 < U) :
+  (Persistent.Weighted.f₀ U).natDegree = 7 ∧ (Persistent.Weighted.g₁ U).natDegree = 3
+'Persistent.Weighted.leading_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.leading_nonzero (U : ℝ) (hu : 2 < U) :
+  (Persistent.Weighted.f₀ U).resultant (Persistent.Weighted.g₁ U) 7 3 ≠ 0
+'Persistent.Weighted.leading_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.lin (U : ℝ) : Polynomial ℝ
+'Persistent.Weighted.lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.mapF.{u_1, u_2} {R : Type u_1} [CommRing R] (U Q T h z e : R) {S : Type u_2} [CommRing S]
+  (φ : R →+* S) :
+  Polynomial.map φ (Persistent.Weighted.F U Q T h z e) = Persistent.Weighted.F (φ U) (φ Q) (φ T) (φ h) (φ z) (φ e)
+'Persistent.Weighted.mapF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.mapG.{u_1, u_2} {R : Type u_1} [CommRing R] (U Q T h z e : R) {S : Type u_2} [CommRing S]
+  (φ : R →+* S) :
+  Polynomial.map φ (Persistent.Weighted.G U Q T h z e) = Persistent.Weighted.G (φ U) (φ Q) (φ T) (φ h) (φ z) (φ e)
+'Persistent.Weighted.mapG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.map_res.{u_1, u_2} {R : Type u_1} [CommRing R] (U Q T h z e : R) {S : Type u_2} [CommRing S]
+  (φ : R →+* S) : φ (Persistent.Weighted.res U Q T h z e) = Persistent.Weighted.res (φ U) (φ Q) (φ T) (φ h) (φ z) (φ e)
+'Persistent.Weighted.map_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.n.{u_1} {R : Type u_1} [CommRing R] (U Q T z e x : R) : R
+'Persistent.Weighted.n' depends on axioms: [propext]
+Persistent.Weighted.q2 : Polynomial ℝ
+'Persistent.Weighted.q2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.quad_test (P : Polynomial ℝ) (h : Polynomial.eval 1 P ≠ 0) (h' : Polynomial.eval (-1 / 2) P ≠ 0) :
+  IsCoprime P ((Polynomial.X - Polynomial.C 1) * (2 * Polynomial.X + 1))
+'Persistent.Weighted.quad_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.raw (U Q T : ℝ) : Polynomial ℝ
+'Persistent.Weighted.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.res.{u_1} {R : Type u_1} [CommRing R] (U Q T h z e : R) : R
+'Persistent.Weighted.res' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.res_congruence (P Q Q' : Polynomial (Polynomial ℝ)) {v : Polynomial ℝ}
+  (he : Polynomial.C v ∣ Q - Q') : v ∣ P.resultant Q 7 4 - P.resultant Q' 7 4
+'Persistent.Weighted.res_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.s.{u_1} {R : Type u_1} [CommRing R] (z e : R) : R
+'Persistent.Weighted.s' depends on axioms: [propext]
+Persistent.Weighted.scale_B (U Q T z e x a : ℝ) :
+  Persistent.Weighted.B U Q T (a * z) (a * e) (a ^ 2 * x) = a ^ 3 * Persistent.Weighted.B U Q T z e x
+'Persistent.Weighted.scale_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.scale_D (U Q T z e x a : ℝ) :
+  Persistent.Weighted.D U Q T (a * z) (a * e) (a ^ 2 * x) = a ^ 3 * Persistent.Weighted.D U Q T z e x
+'Persistent.Weighted.scale_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.scale_J (U Q T e x a : ℝ) :
+  Persistent.Weighted.J U Q T (a * e) (a ^ 2 * x) = a ^ 2 * Persistent.Weighted.J U Q T e x
+'Persistent.Weighted.scale_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.scale_K (U Q e x a : ℝ) :
+  Persistent.Weighted.K U Q (a * e) (a ^ 2 * x) = a ^ 2 * Persistent.Weighted.K U Q e x
+'Persistent.Weighted.scale_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.scale_W (U Q T z h e x a : ℝ) :
+  Persistent.Weighted.W U Q T h (a * z) (a * e) (a ^ 2 * x) = a ^ 3 * Persistent.Weighted.W U Q T h z e x
+'Persistent.Weighted.scale_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.scale_Y (U Q T z h e x a : ℝ) :
+  Persistent.Weighted.Y U Q T h (a * z) (a * e) (a ^ 2 * x) = a ^ 9 * Persistent.Weighted.Y U Q T h z e x
+'Persistent.Weighted.scale_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.scale_Z (U Q T z h e x a : ℝ) :
+  Persistent.Weighted.Z U Q T h (a * z) (a * e) (a ^ 2 * x) = a ^ 6 * Persistent.Weighted.Z U Q T h z e x
+'Persistent.Weighted.scale_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.scale_f (U Q T z h e x a : ℝ) :
+  Persistent.Weighted.f U Q T h (a * z) (a * e) (a ^ 2 * x) = a ^ 20 * Persistent.Weighted.f U Q T h z e x
+'Persistent.Weighted.scale_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.scale_g (U Q T z h e x a : ℝ) :
+  Persistent.Weighted.g U Q T h (a * z) (a * e) (a ^ 2 * x) = a ^ 11 * Persistent.Weighted.g U Q T h z e x
+'Persistent.Weighted.scale_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.scale_n (U Q T z e x a : ℝ) :
+  Persistent.Weighted.n U Q T (a * z) (a * e) (a ^ 2 * x) = a ^ 2 * Persistent.Weighted.n U Q T z e x
+'Persistent.Weighted.scale_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.scale_s (z e a : ℝ) : Persistent.Weighted.s (a * z) (a * e) = a ^ 1 * Persistent.Weighted.s z e
+'Persistent.Weighted.scale_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.topG (U Q T z : ℝ) :
+  (Persistent.Fiber.G U Q T z).coeff 4 =
+    -4 * (2 * z + U - 1) * ((3 * U - 1) ^ 2 - 3 * (2 * z + U - 1) ^ 2) * (3 * U - 1)
+'Persistent.Weighted.topG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.true_degrees (U Q T z : ℝ) (hu : 2 < U) (hz : U < z) :
+  (Persistent.Weighted.F U Q T (1 / 2) z 1).natDegree = 7 ∧ (Persistent.Weighted.G U Q T (1 / 2) z 1).natDegree = 4
+'Persistent.Weighted.true_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.Weighted.zero2 {P : Polynomial ℝ} (h0 : Polynomial.eval 0 P = 0)
+  (h1 : Polynomial.eval 0 (Polynomial.derivative P) = 0) : Polynomial.X ^ 2 ∣ P
+'Persistent.Weighted.zero2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.along (U b c d R : ℝ) : Persistent.Spec
+'Persistent.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.candidates (U b c d : ℝ) : Set ℝ
+'Persistent.candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.criterion (l : Persistent.Spec) : Prop
+'Persistent.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.dir : Sniep5.Spec5
+'Persistent.dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.eigen_top_commute {M Y Q : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5} (hQ : Q.transpose * Q = 1)
+  (hM : M = Q.transpose * Matrix.diagonal lam * Q) (ho : Sniep5.IsOrdered5 lam) (hg : lam 1 < lam 0)
+  (co : M * Y = Y * M) : ∃ α, Y.mulVec (Persistent.rowVec Q 0) = α • Persistent.rowVec Q 0
+'Persistent.eigen_top_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.eq14 (U b c d : ℝ) (i : Persistent.Assignment) (R : ℝ) : ℝ
+'Persistent.eq14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.equal_w {l d w : Persistent.Spec} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w)
+  (h : ∀ (i : Fin 5), 0 < d i) (e : d 0 = d 3) : w 0 = w 2
+'Persistent.equal_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.equal_y {l d w : Persistent.Spec} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w) (ha : 0 < d 0)
+  (hb : 0 < d 1) (he : d 2 = d 4) : w 1 = w 4
+'Persistent.equal_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.flatSkew : Matrix (Fin 5) (Fin 5) ℝ
+'Persistent.flatSkew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.pair (r a b c d z H : ℝ) : Prop
+'Persistent.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.reverse5 : Equiv.Perm (Fin 5)
+'Persistent.reverse5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.reverseEdge : Fin 5 → Fin 5
+'Persistent.reverseEdge' depends on axioms: [propext]
+Persistent.rowDot {Q : Matrix (Fin 5) (Fin 5) ℝ} (hQ : Q.transpose * Q = 1) (i j : Fin 5) :
+  Persistent.rowVec Q i ⬝ᵥ Persistent.rowVec Q j = if i = j then 1 else 0
+'Persistent.rowDot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.rowVec (Q : Matrix (Fin 5) (Fin 5) ℝ) (i : Fin 5) : Sniep5.Spec5
+'Persistent.rowVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.sep_ordered {l d w : Persistent.Spec} {μ : ℝ} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w)
+  (hm : 0 ≤ μ) (h0 : μ < d 0) (h1 : d 1 = μ) (h2 : μ ≤ d 2) (h3 : d 3 = μ) (h4 : d 4 = μ) (ho : d 2 ≤ d 0) :
+  Persistent.Sparse l
+'Persistent.sep_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.separated {l d w : Persistent.Spec} {μ : ℝ} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w)
+  (hm : 0 ≤ μ) (h0 : μ < d 0) (h1 : d 1 = μ) (h2 : μ ≤ d 2) (h3 : d 3 = μ) (h4 : d 4 = μ) : Persistent.Sparse l
+'Persistent.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.skew (t g q : ℝ) : Matrix (Fin 5) (Fin 5) ℝ
+'Persistent.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.skew_ok (t g q : ℝ) : Sniep5.IsSkew5 (Persistent.skew t g q)
+'Persistent.skew_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.target : Prop
+'Persistent.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.trace_direction (Y Q : Matrix (Fin 5) (Fin 5) ℝ) :
+  (Y * (Q.transpose * Matrix.diagonal Persistent.dir * Q)).trace =
+    Persistent.rowVec Q 0 ⬝ᵥ Y.mulVec (Persistent.rowVec Q 0) -
+      Persistent.rowVec Q 1 ⬝ᵥ Y.mulVec (Persistent.rowVec Q 1)
+'Persistent.trace_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.triple {l d w : Persistent.Spec} {μ : ℝ} (b : Persistent.Boundary l) (s : Persistent.Pentagon l d w)
+  (hm : 0 ≤ μ) (h0 : μ < d 0) (h1 : μ < d 1) (h2 : μ < d 2) (h3 : d 3 = μ) (h4 : μ ≤ d 4) : False
+'Persistent.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Persistent.two_off {M : Matrix (Fin 5) (Fin 5) ℝ} {e : Equiv.Perm (Fin 5)} (hm : M.IsSymm)
+  (he : ∀ (i : Fin 5), 0 < M (e i) (e (i + 1))) (i j : Fin 5) : ∃ k, k ≠ i ∧ k ≠ j ∧ 0 < M i k
+'Persistent.two_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.BranchR.Ar (mu q r : ℝ) : ℝ
+'Sniep5.BranchR.Ar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.BranchR.F (rho mu beta q k tau r e : ℝ) : ℝ
+'Sniep5.BranchR.F' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.BranchR.Y (rho mu beta q k tau r : ℝ) : ℝ
+'Sniep5.BranchR.Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.BranchR.x2 (mu q e : ℝ) : ℝ
+'Sniep5.BranchR.x2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.BranchR.y2 (rho mu beta q k tau r e : ℝ) : ℝ
+'Sniep5.BranchR.y2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block (n : ℕ) (p : ℝ) (f : Polynomial ℝ) : Type 1
+'Sniep5.Fiedler.Block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.Index {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) : Type
+'Sniep5.Fiedler.Block.Index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.M {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) :
+  Matrix self.Index self.Index ℝ
+'Sniep5.Fiedler.Block.M' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.card {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) :
+  Fintype.card self.Index = n
+'Sniep5.Fiedler.Block.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.dec {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) : DecidableEq self.Index
+'Sniep5.Fiedler.Block.dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.eigen {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) :
+  self.M.mulVec self.v = p • self.v
+'Sniep5.Fiedler.Block.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.finite {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) : Fintype self.Index
+'Sniep5.Fiedler.Block.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.mk {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (Index : Type) [finite : Fintype Index]
+  [dec : DecidableEq Index] (card : Fintype.card Index = n) (M : Matrix Index Index ℝ) (v : Index → ℝ) (symm : M.IsSymm)
+  (nonneg : ∀ (i j : Index), 0 ≤ M i j) (v_nonneg : ∀ (i : Index), 0 ≤ v i) (unit : v ⬝ᵥ v = 1)
+  (eigen : M.mulVec v = p • v) (poly : M.charpoly = (Polynomial.X - Polynomial.C p) * f) : Sniep5.Fiedler.Block n p f
+'Sniep5.Fiedler.Block.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.nonneg {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) (i j : self.Index) :
+  0 ≤ self.M i j
+'Sniep5.Fiedler.Block.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.poly {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) :
+  self.M.charpoly = (Polynomial.X - Polynomial.C p) * f
+'Sniep5.Fiedler.Block.poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.realizes {f : Polynomial ℝ} {lam : Sniep5.Spec5} (B : Sniep5.Fiedler.Block 5 (lam 0) f)
+  (h : (Polynomial.X - Polynomial.C (lam 0)) * f = Sniep5.spectrumPolynomial lam) : Sniep5.RealizableSpec5 lam
+'Sniep5.Fiedler.Block.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.symm {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) : self.M.IsSymm
+'Sniep5.Fiedler.Block.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.unit {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) : self.v ⬝ᵥ self.v = 1
+'Sniep5.Fiedler.Block.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.v {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) : self.Index → ℝ
+'Sniep5.Fiedler.Block.v' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.Block.v_nonneg {n : ℕ} {p : ℝ} {f : Polynomial ℝ} (self : Sniep5.Fiedler.Block n p f) (i : self.Index) :
+  0 ≤ self.v i
+'Sniep5.Fiedler.Block.v_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.append {n : ℕ} {p q : ℝ} {f : Polynomial ℝ} (A : Sniep5.Fiedler.Block n p f) (hq : 0 ≤ q) (hqp : q ≤ p) :
+  Sniep5.Fiedler.Block (n + 1) p ((Polynomial.X - Polynomial.C q) * f)
+'Sniep5.Fiedler.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.couple {n m : ℕ} {a b p q : ℝ} {f g : Polynomial ℝ} (A : Sniep5.Fiedler.Block n a f)
+  (B : Sniep5.Fiedler.Block m b g) (hqa : q ≤ a) (hap : a ≤ p) (hqb : q ≤ b) (hbp : b ≤ p) (hs : p + q = a + b) :
+  Sniep5.Fiedler.Block (n + m) p ((Polynomial.X - Polynomial.C q) * f * g)
+'Sniep5.Fiedler.couple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.coupled.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} (A : Matrix ι ι ℝ) (B : Matrix κ κ ℝ) (v : ι → ℝ)
+  (w : κ → ℝ) (c : ℝ) : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ
+'Sniep5.Fiedler.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.coupled_eq.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} (A : Matrix ι ι ℝ) (B : Matrix κ κ ℝ) (v : ι → ℝ)
+  (w : κ → ℝ) (c : ℝ) :
+  Sniep5.Fiedler.coupled A B v w c =
+    Matrix.fromBlocks A 0 0 B + Sniep5.Fiedler.frame v w * !![0, c; c, 0] * (Sniep5.Fiedler.frame v w).transpose
+'Sniep5.Fiedler.coupled_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.coupling_charpoly.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [DecidableEq ι] [Fintype κ]
+  [DecidableEq κ] (A : Matrix ι ι ℝ) (B : Matrix κ κ ℝ) (hA : A.IsSymm) (hB : B.IsSymm) (v : ι → ℝ) (w : κ → ℝ)
+  (a b p q : ℝ) (hv : v ⬝ᵥ v = 1) (hw : w ⬝ᵥ w = 1) (hAv : A.mulVec v = a • v) (hBw : B.mulVec w = b • w) (hqa : q ≤ a)
+  (hap : a ≤ p) (hqb : q ≤ b) (hbp : b ≤ p) (hs : p + q = a + b) :
+  have c := √((p - a) * (p - b));
+  (Sniep5.Fiedler.coupled A B v w c).charpoly * ((Polynomial.X - Polynomial.C a) * (Polynomial.X - Polynomial.C b)) =
+    A.charpoly * B.charpoly * ((Polynomial.X - Polynomial.C p) * (Polynomial.X - Polynomial.C q))
+'Sniep5.Fiedler.coupling_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.factors (xs : List ℝ) : Polynomial ℝ
+'Sniep5.Fiedler.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.four_roots (p q r s : ℝ) (hpq : q ≤ p) (hqr : r ≤ q) (hrs : s ≤ r) (hper : |s| ≤ p)
+  (hs : 0 ≤ p + q + r + s) : Sniep5.Fiedler.Block 4 p (Sniep5.Fiedler.factors [q, r, s])
+'Sniep5.Fiedler.four_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.frame.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} (v : ι → ℝ) (w : κ → ℝ) : Matrix (ι ⊕ κ) (Fin 2) ℝ
+'Sniep5.Fiedler.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.frame_eigen.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (A : Matrix ι ι ℝ)
+  (B : Matrix κ κ ℝ) (a b : ℝ) (v : ι → ℝ) (w : κ → ℝ) (hv : A.mulVec v = a • v) (hw : B.mulVec w = b • w) :
+  Matrix.fromBlocks A 0 0 B * Sniep5.Fiedler.frame v w = Sniep5.Fiedler.frame v w * Matrix.diagonal ![a, b]
+'Sniep5.Fiedler.frame_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.frame_gram.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (v : ι → ℝ) (w : κ → ℝ)
+  (hv : v ⬝ᵥ v = 1) (hw : w ⬝ᵥ w = 1) : (Sniep5.Fiedler.frame v w).transpose * Sniep5.Fiedler.frame v w = 1
+'Sniep5.Fiedler.frame_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.one_positive (p : ℝ) (xs : List ℝ) (hn : ∀ x ∈ xs, x ≤ 0) (hs : 0 ≤ p + xs.sum) :
+  Sniep5.Fiedler.Block (xs.length + 1) p (Sniep5.Fiedler.factors xs)
+'Sniep5.Fiedler.one_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.positive_direction {a b p q : ℝ} (ha : a ≤ p) (hb : b ≤ p) (hs : p + q = a + b) :
+  have c := √((p - a) * (p - b));
+  ∃ z, (∀ (i : Fin 2), 0 ≤ z i) ∧ z ⬝ᵥ z = 1 ∧ !![a, c; c, b].mulVec z = p • z
+'Sniep5.Fiedler.positive_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Fiedler.single (p : ℝ) (hp : 0 ≤ p) : Sniep5.Fiedler.Block 1 p 1
+'Sniep5.Fiedler.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations (a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ) : Prop
+'Sniep5.HEquations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations.e01 {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+  (self : Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄) : a * v₁ = p * v₀
+'Sniep5.HEquations.e01' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations.e02 {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+  (self : Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄) : a * (k - q₀) + b * v₂ = 0
+'Sniep5.HEquations.e02' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations.e03 {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+  (self : Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄) : a * v₂ + c * v₃ - b * q₀ - d * v₀ = 0
+'Sniep5.HEquations.e03' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations.e04 {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+  (self : Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄) : b * v₃ - e * v₀ + c * (q₄ - q₀) = 0
+'Sniep5.HEquations.e04' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations.e12 {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+  (self : Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄) : -a * v₀ + d * v₂ + (p - h) * v₁ = 0
+'Sniep5.HEquations.e12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations.e13 {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+  (self : Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄) : e * v₃ = b * v₀
+'Sniep5.HEquations.e13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations.e14 {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+  (self : Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄) : d * v₃ + e * q₄ - c * v₀ - f * v₁ = 0
+'Sniep5.HEquations.e14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations.e23 {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+  (self : Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄) : -d * v₁ + f * v₃ + (h - r) * v₂ = 0
+'Sniep5.HEquations.e23' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations.e24 {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+  (self : Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄) : f * (q₄ - k) - e * v₁ = 0
+'Sniep5.HEquations.e24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations.e34 {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+  (self : Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄) : r * v₃ = f * v₂
+'Sniep5.HEquations.e34' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HEquations.mk {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ} (e01 : a * v₁ = p * v₀)
+  (e02 : a * (k - q₀) + b * v₂ = 0) (e03 : a * v₂ + c * v₃ - b * q₀ - d * v₀ = 0)
+  (e04 : b * v₃ - e * v₀ + c * (q₄ - q₀) = 0) (e12 : -a * v₀ + d * v₂ + (p - h) * v₁ = 0) (e13 : e * v₃ = b * v₀)
+  (e14 : d * v₃ + e * q₄ - c * v₀ - f * v₁ = 0) (e23 : -d * v₁ + f * v₃ + (h - r) * v₂ = 0)
+  (e24 : f * (q₄ - k) - e * v₁ = 0) (e34 : r * v₃ = f * v₂) : Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄
+'Sniep5.HEquations.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HasPositiveConjugate (M : Matrix (Fin 5) (Fin 5) ℝ) : Prop
+'Sniep5.HasPositiveConjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HasPositiveConjugate.exists_isospectral {M : Matrix (Fin 5) (Fin 5) ℝ} (hp : Sniep5.HasPositiveConjugate M)
+  (hm : M.IsSymm) : ∃ P, P.IsSymm ∧ (∀ (i j : Fin 5), 0 < P i j) ∧ P.charpoly = M.charpoly
+'Sniep5.HasPositiveConjugate.exists_isospectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HasSpectrum5 (A : Matrix (Fin 5) (Fin 5) ℝ) (lam : Sniep5.Spec5) : Prop
+'Sniep5.HasSpectrum5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HasSpectrum5.orthogonal_diagonalization {M : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5}
+  (hs : Sniep5.HasSpectrum5 M lam) (hm : M.IsSymm) :
+  ∃ Q, Q.transpose * Q = 1 ∧ M = Q.transpose * Matrix.diagonal lam * Q
+'Sniep5.HasSpectrum5.orthogonal_diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HasSpectrum5.smul {M : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5} (hs : Sniep5.HasSpectrum5 M lam)
+  (hm : M.IsSymm) (c : ℝ) : Sniep5.HasSpectrum5 (c • M) (c • lam)
+'Sniep5.HasSpectrum5.smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HasSpectrum5.third_le_add_diagonal {A : Matrix (Fin 5) (Fin 5) ℝ} {μ lam D : Sniep5.Spec5} {s : ℝ}
+  (hA : Sniep5.HasSpectrum5 A μ) (hs : A.IsSymm) (ho : Sniep5.IsOrdered5 μ)
+  (hSpec : Sniep5.HasSpectrum5 (A + Matrix.diagonal D) lam) (hord : Sniep5.IsOrdered5 lam)
+  (hD : ∀ (i : Fin 5), D i ≤ s) : lam 2 ≤ μ 2 + s
+'Sniep5.HasSpectrum5.third_le_add_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HasSpectrum5.third_le_of_compression {A : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5} {t : ℝ}
+  (hA : Sniep5.HasSpectrum5 A lam) (hs : A.IsSymm) (ho : Sniep5.IsOrdered5 lam) (B : Matrix (Fin 5) (Fin 3) ℝ)
+  (hB : B.transpose * B = 1) (hupper : ∀ (x : Fin 3 → ℝ), x ⬝ᵥ (B.transpose * A * B).mulVec x ≤ t * x ⬝ᵥ x) : lam 2 ≤ t
+'Sniep5.HasSpectrum5.third_le_of_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HasSpectrum5.third_lt_of_rayleigh_lt {A : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5} {t : ℝ}
+  (hA : Sniep5.HasSpectrum5 A lam) (hs : A.IsSymm) (ho : Sniep5.IsOrdered5 lam) (B : Matrix (Fin 5) (Fin 3) ℝ)
+  (hneg : ∀ (x : Fin 3 → ℝ), x ≠ 0 → B.mulVec x ⬝ᵥ A.mulVec (B.mulVec x) < t * B.mulVec x ⬝ᵥ B.mulVec x) : lam 2 < t
+'Sniep5.HasSpectrum5.third_lt_of_rayleigh_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.HasSpectrum5.trace_eq {A : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5} (hspec : Sniep5.HasSpectrum5 A lam) :
+  A.trace = Sniep5.trace5 lam
+'Sniep5.HasSpectrum5.trace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.IsOrdered5 (lam : Sniep5.Spec5) : Prop
+'Sniep5.IsOrdered5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.IsSkew5 (K : Matrix (Fin 5) (Fin 5) ℝ) : Prop
+'Sniep5.IsSkew5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.IsSymmNonneg5 (A : Matrix (Fin 5) (Fin 5) ℝ) : Prop
+'Sniep5.IsSymmNonneg5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.IsSymmNonneg5.smul {M : Matrix (Fin 5) (Fin 5) ℝ} (hm : Sniep5.IsSymmNonneg5 M) {c : ℝ} (hc : 0 ≤ c) :
+  Sniep5.IsSymmNonneg5 (c • M)
+'Sniep5.IsSymmNonneg5.smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame (lam : Sniep5.Spec5) : Type
+'Sniep5.LoewyMcDonald.Frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.A {lam : Sniep5.Spec5} (self : Sniep5.LoewyMcDonald.Frame lam) : Matrix (Fin 5) (Fin 5) ℝ
+'Sniep5.LoewyMcDonald.Frame.A' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.Y {lam : Sniep5.Spec5} (self : Sniep5.LoewyMcDonald.Frame lam) : Matrix (Fin 5) (Fin 5) ℝ
+'Sniep5.LoewyMcDonald.Frame.Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.cert {lam : Sniep5.Spec5} (self : Sniep5.LoewyMcDonald.Frame lam) :
+  Sniep5.IsSymmNonneg5 self.Y
+'Sniep5.LoewyMcDonald.Frame.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.chord_zero {lam : Sniep5.Spec5} (F : Sniep5.LoewyMcDonald.Frame lam) (i : Fin 5) :
+  F.Y i (i + 2) = 0
+'Sniep5.LoewyMcDonald.Frame.chord_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.commute {lam : Sniep5.Spec5} (self : Sniep5.LoewyMcDonald.Frame lam) :
+  self.A * self.Y = self.Y * self.A
+'Sniep5.LoewyMcDonald.Frame.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.cycle {lam : Sniep5.Spec5} (self : Sniep5.LoewyMcDonald.Frame lam) (i : Fin 5) :
+  0 < self.A i (i + 2)
+'Sniep5.LoewyMcDonald.Frame.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.cycle_certificate {lam : Sniep5.Spec5} (F : Sniep5.LoewyMcDonald.Frame lam)
+  (ho : Sniep5.IsOrdered5 lam) (hl : Sniep5.StrictLowTrace lam) : ∃ e, ∀ (i : Fin 5), 0 < F.Y (e i) (e (i + 1))
+'Sniep5.LoewyMcDonald.Frame.cycle_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.disjoint {lam : Sniep5.Spec5} (self : Sniep5.LoewyMcDonald.Frame lam) (i j : Fin 5) :
+  self.A i j * self.Y i j = 0
+'Sniep5.LoewyMcDonald.Frame.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.entry {lam : Sniep5.Spec5} (F : Sniep5.LoewyMcDonald.Frame lam) (i j : Fin 5) :
+  F.A i j * F.Y j j + F.A i (j - 1) * F.Y (j - 1) j + F.A i (j + 1) * F.Y j (j + 1) =
+    F.A j i * F.Y i i + F.A j (i - 1) * F.Y (i - 1) i + F.A j (i + 1) * F.Y i (i + 1)
+'Sniep5.LoewyMcDonald.Frame.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.mk {lam : Sniep5.Spec5} (A Y : Matrix (Fin 5) (Fin 5) ℝ) (nonneg : Sniep5.IsSymmNonneg5 A)
+  (cert : Sniep5.IsSymmNonneg5 Y) (nonzero : Y ≠ 0) (commute : A * Y = Y * A)
+  (disjoint : ∀ (i j : Fin 5), A i j * Y i j = 0) (cycle : ∀ (i : Fin 5), 0 < A i (i + 2))
+  (spec : Sniep5.HasSpectrum5 A lam) : Sniep5.LoewyMcDonald.Frame lam
+'Sniep5.LoewyMcDonald.Frame.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.mul_column {lam : Sniep5.Spec5} (F : Sniep5.LoewyMcDonald.Frame lam) (i j : Fin 5) :
+  (F.A * F.Y) i j = F.A i j * F.Y j j + F.A i (j - 1) * F.Y (j - 1) j + F.A i (j + 1) * F.Y j (j + 1)
+'Sniep5.LoewyMcDonald.Frame.mul_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.no_four {lam : Sniep5.Spec5} (F : Sniep5.LoewyMcDonald.Frame lam)
+  (ho : Sniep5.IsOrdered5 lam) (ht : F.A.trace < lam 2) (hx : 0 < F.Y 0 1) (hy : 0 < F.Y 1 2) (hz : 0 < F.Y 2 3)
+  (hs : F.Y 3 4 = 0) (hw : F.Y 4 0 = 0) : False
+'Sniep5.LoewyMcDonald.Frame.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.no_matching_at {lam : Sniep5.Spec5} (F : Sniep5.LoewyMcDonald.Frame lam)
+  (ho : Sniep5.IsOrdered5 lam) (ht : F.A.trace < lam 2) (h12 : F.Y 1 2 = 0) (h34 : F.Y 3 4 = 0) (h40 : F.Y 4 0 = 0)
+  (hpos : 0 < F.A 0 0 ∨ 0 < F.A 1 1) : False
+'Sniep5.LoewyMcDonald.Frame.no_matching_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.no_three {lam : Sniep5.Spec5} (F : Sniep5.LoewyMcDonald.Frame lam)
+  (ho : Sniep5.IsOrdered5 lam) (ht : F.A.trace < lam 2) (hx : 0 < F.Y 0 1) (hy : 0 < F.Y 1 2) (hz : F.Y 2 3 = 0)
+  (hw : F.Y 4 0 = 0) : False
+'Sniep5.LoewyMcDonald.Frame.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.nonneg {lam : Sniep5.Spec5} (self : Sniep5.LoewyMcDonald.Frame lam) :
+  Sniep5.IsSymmNonneg5 self.A
+'Sniep5.LoewyMcDonald.Frame.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.nonzero {lam : Sniep5.Spec5} (self : Sniep5.LoewyMcDonald.Frame lam) : self.Y ≠ 0
+'Sniep5.LoewyMcDonald.Frame.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.reindex {lam : Sniep5.Spec5} (F : Sniep5.LoewyMcDonald.Frame lam) (e : Equiv.Perm (Fin 5))
+  (hc : ∀ (i : Fin 5), 0 < F.A (e i) (e (i + 2))) : Sniep5.LoewyMcDonald.Frame lam
+'Sniep5.LoewyMcDonald.Frame.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.row_pos {lam : Sniep5.Spec5} (F : Sniep5.LoewyMcDonald.Frame lam) (i : Fin 5) :
+  ∃ j, 0 < F.Y i j
+'Sniep5.LoewyMcDonald.Frame.row_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.spec {lam : Sniep5.Spec5} (self : Sniep5.LoewyMcDonald.Frame lam) :
+  Sniep5.HasSpectrum5 self.A lam
+'Sniep5.LoewyMcDonald.Frame.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.Frame.vanishes {lam : Sniep5.Spec5} (F : Sniep5.LoewyMcDonald.Frame lam) {i j : Fin 5}
+  (h : 0 < F.Y i j) : F.A i j = 0
+'Sniep5.LoewyMcDonald.Frame.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.diag_le_trace {A : Matrix (Fin 5) (Fin 5) ℝ} (hn : ∀ (i j : Fin 5), 0 ≤ A i j) (i : Fin 5) :
+  A i i ≤ A.trace
+'Sniep5.LoewyMcDonald.diag_le_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.hollow_det_pos {A : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5} (hA : Sniep5.IsSymmNonneg5 A)
+  (hs : Sniep5.HasSpectrum5 A lam) (ho : Sniep5.IsOrdered5 lam) (ht : A.trace < lam 2) :
+  0 < (A - Matrix.diagonal A.diag).det
+'Sniep5.LoewyMcDonald.hollow_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.LoewyMcDonald.positive_five_cycle {A : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5}
+  (hA : Sniep5.IsSymmNonneg5 A) (hs : Sniep5.HasSpectrum5 A lam) (ho : Sniep5.IsOrdered5 lam) (ht : A.trace < lam 2) :
+  ∃ σ, ∀ (i : Fin 5), 0 < A (σ i) (σ (i + 2))
+'Sniep5.LoewyMcDonald.positive_five_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.P_refl : Matrix (Fin 5) (Fin 5) ℝ
+'Sniep5.P_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.P_refl_orthogonal : Sniep5.P_refl.transpose * Sniep5.P_refl = 1
+'Sniep5.P_refl_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.PerronCondition (lam : Sniep5.Spec5) : Prop
+'Sniep5.PerronCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.RealizableSpec5 (lam : Sniep5.Spec5) : Prop
+'Sniep5.RealizableSpec5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.RealizableSpec5.abs_le_perron {lam : Sniep5.Spec5} (hr : Sniep5.RealizableSpec5 lam) (ho : Sniep5.IsOrdered5 lam)
+  (i : Fin 5) : |lam i| ≤ lam 0
+'Sniep5.RealizableSpec5.abs_le_perron' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.RealizableSpec5.perron {lam : Sniep5.Spec5} (hr : Sniep5.RealizableSpec5 lam) (ho : Sniep5.IsOrdered5 lam) :
+  Sniep5.PerronCondition lam
+'Sniep5.RealizableSpec5.perron' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.RealizableSpec5.smul_pos {lam : Sniep5.Spec5} (h : Sniep5.RealizableSpec5 lam) {c : ℝ} (hc : 0 < c) :
+  Sniep5.RealizableSpec5 (c • lam)
+'Sniep5.RealizableSpec5.smul_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.RealizableSpec5.trace_nonneg {lam : Sniep5.Spec5} (h : Sniep5.RealizableSpec5 lam) : 0 ≤ Sniep5.trace5 lam
+'Sniep5.RealizableSpec5.trace_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.Spec5 : Type
+'Sniep5.Spec5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.SpectorCondition (lam : Sniep5.Spec5) : Prop
+'Sniep5.SpectorCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.StrictLowTrace (lam : Sniep5.Spec5) : Prop
+'Sniep5.StrictLowTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.ZeroSupport (M : Matrix (Fin 5) (Fin 5) ℝ) : Submodule ℝ (Matrix (Fin 5) (Fin 5) ℝ)
+'Sniep5.ZeroSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.antitone_of_ordered {lam : Sniep5.Spec5} (h : Sniep5.IsOrdered5 lam) : Antitone lam
+'Sniep5.antitone_of_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.branchR_left_endpoint (rho mu beta q k tau r : ℝ) (hsum : tau = rho + mu + beta - q - k) (hkr : k ≤ rho)
+  (hbeta : tau < beta) (hrb : beta < rho) (hk : 0 < k) (hr : 0 ≤ r) (hr2 : 2 * r ≤ tau)
+  (_hY : Sniep5.BranchR.Y rho mu beta q k tau r < 0) :
+  have h := tau - 2 * r;
+  have v := -Sniep5.BranchR.Y rho mu beta q k tau r / Sniep5.BranchR.Ar mu q r;
+  Sniep5.BranchR.F rho mu beta q k tau r v = (h - rho) * (h - beta) * (h + k) ∧ 0 < (h - rho) * (h - beta) * (h + k)
+'Sniep5.branchR_left_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.branchR_sufficiency (rho mu beta q k tau r e : ℝ) (hsum : tau = rho + mu + beta - q - k) (_hrm : mu < rho)
+  (hrb : beta < rho) (hmu : tau < mu) (hbeta : tau < beta) (_ht : 0 < tau) (hq : 0 < q) (hk : 0 < k) (hkr : k ≤ rho)
+  (_hqr : q ≤ rho) (hr : 0 ≤ r) (hr2 : 2 * r ≤ tau) (he : 0 ≤ e) (her : e ≤ r)
+  (hy : 0 < Sniep5.BranchR.Y rho mu beta q k tau r + Sniep5.BranchR.Ar mu q r * e)
+  (hf : Sniep5.BranchR.F rho mu beta q k tau r e = 0) :
+  have d := q - mu;
+  have g := r - e;
+  have h := tau - 2 * r;
+  have z0 := r + d;
+  have M := Sniep5.reflect5 g e h (√(Sniep5.BranchR.x2 mu q e)) (√(Sniep5.BranchR.y2 rho mu beta q k tau r e)) z0;
+  0 < d ∧
+    0 < Sniep5.BranchR.x2 mu q e ∧
+      0 < Sniep5.BranchR.y2 rho mu beta q k tau r e ∧
+        0 < z0 ∧
+          (Sniep5.BranchR.Y rho mu beta q k tau r < 0 →
+              have v := -Sniep5.BranchR.Y rho mu beta q k tau r / Sniep5.BranchR.Ar mu q r;
+              Sniep5.BranchR.F rho mu beta q k tau r v = (h - rho) * (h - beta) * (h + k) ∧
+                0 < (h - rho) * (h - beta) * (h + k)) ∧
+            M.IsSymm ∧
+              (∀ (i j : Fin 5), 0 ≤ M i j) ∧
+                M.charpoly =
+                  (Polynomial.X - Polynomial.C rho) * (Polynomial.X - Polynomial.C mu) *
+                        (Polynomial.X - Polynomial.C beta) *
+                      (Polynomial.X + Polynomial.C q) *
+                    (Polynomial.X + Polynomial.C k)
+'Sniep5.branchR_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.branchR_zero_coupling (rho mu beta q k tau r : ℝ) (hsum : tau = rho + mu + beta - q - k) (hkr : k ≤ rho)
+  (hbeta : tau < beta) (hrb : beta < rho) (hk : 0 < k) (hr : 0 ≤ r) (hr2 : 2 * r ≤ tau) :
+  have h := tau - 2 * r;
+  have v := -Sniep5.BranchR.Y rho mu beta q k tau r / Sniep5.BranchR.Ar mu q r;
+  Sniep5.BranchR.F rho mu beta q k tau r v = (h - rho) * (h - beta) * (h + k) ∧ 0 < (h - rho) * (h - beta) * (h + k)
+'Sniep5.branchR_zero_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.card_le_of_rayleigh_lt_of_diagonalization.{u_1, u_2} {n : Type u_1} {m : Type u_2} [Fintype n] [DecidableEq n]
+  [Fintype m] {A Q : Matrix n n ℝ} {lam : n → ℝ} {t : ℝ} (hQ : Q.transpose * Q = 1)
+  (hA : A = Q.transpose * Matrix.diagonal lam * Q) (s : Finset n) (hs : ∀ i ∉ s, t ≤ lam i) (B : Matrix n m ℝ)
+  (hneg : ∀ (x : m → ℝ), x ≠ 0 → B.mulVec x ⬝ᵥ A.mulVec (B.mulVec x) < t * B.mulVec x ⬝ᵥ B.mulVec x) :
+  Fintype.card m ≤ s.card
+'Sniep5.card_le_of_rayleigh_lt_of_diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.charpoly_cycle5 (a b A B C D E : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C) (hD : 0 ≤ D) (hE : 0 ≤ E) :
+  have W := √A * √B * √C * √D * √E;
+  (Sniep5.cycle5 a 0 0 b 0 √A √B √C √D √E).charpoly =
+    Polynomial.X ^ 5 - Polynomial.C (a + b) * Polynomial.X ^ 4 +
+            Polynomial.C (a * b - A - B - C - D - E) * Polynomial.X ^ 3 -
+          Polynomial.C (-b * (A + E) - (a + b) * B - a * (C + D)) * Polynomial.X ^ 2 +
+        Polynomial.C (A * C + A * D + B * D + B * E + C * E - a * b * B) * Polynomial.X -
+      Polynomial.C (B * (a * D + b * E) + 2 * W)
+'Sniep5.charpoly_cycle5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.charpoly_orthogonal_conj.{u_1} {n : Type u_1} [Fintype n] [DecidableEq n] (P M : Matrix n n ℝ)
+  (hP : P.transpose * P = 1) : (P.transpose * M * P).charpoly = M.charpoly
+'Sniep5.charpoly_orthogonal_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.charpoly_submatrix_equiv.{u_1, u_2} {m : Type u_1} {n : Type u_2} [Fintype m] [Fintype n] [DecidableEq m]
+  [DecidableEq n] (M : Matrix n n ℝ) (e : m ≃ n) : (M.submatrix ⇑e ⇑e).charpoly = M.charpoly
+'Sniep5.charpoly_submatrix_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.chordCycle5 (d x : Fin 5 → ℝ) : Matrix (Fin 5) (Fin 5) ℝ
+'Sniep5.chordCycle5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.commuting_of_annihilates {M Y : Matrix (Fin 5) (Fin 5) ℝ} (hm : M.IsSymm) (hy : Y.IsSymm)
+  (h : ∀ (K : Matrix (Fin 5) (Fin 5) ℝ), Sniep5.IsSkew5 K → (Y * (M * K - K * M)).trace = 0) : M * Y = Y * M
+'Sniep5.commuting_of_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.compact_orthogonal : IsCompact {Q | Q.transpose * Q = 1}
+'Sniep5.compact_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.cycle5.{u_1} {R : Type u_1} [Zero R] (d0 d1 d2 d3 d4 w0 w1 w2 w3 w4 : R) : Matrix (Fin 5) (Fin 5) R
+'Sniep5.cycle5' depends on axioms: [propext, Quot.sound]
+Sniep5.cycle5_certificate_chords {d a : Sniep5.Spec5} {Y : Matrix (Fin 5) (Fin 5) ℝ} (ha : ∀ (i : Fin 5), 0 < a i)
+  (hy : Y.IsSymm) (hc : ∀ (i j : Fin 5), Sniep5.stdCycle5 d a i j * Y i j = 0) :
+  Y = Sniep5.chordCycle5 (fun i => Y i i) fun i => Y (i - 1) (i + 1)
+'Sniep5.cycle5_certificate_chords' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.det_cycle5.{u_1} {R : Type u_1} [CommRing R] (d0 d1 d2 d3 d4 w0 w1 w2 w3 w4 : R) :
+  (Sniep5.cycle5 d0 d1 d2 d3 d4 w0 w1 w2 w3 w4).det =
+    d0 * d1 * d2 * d3 * d4 -
+          (w0 ^ 2 * d2 * d3 * d4 + w1 ^ 2 * d0 * d3 * d4 + w2 ^ 2 * d0 * d1 * d4 + w3 ^ 2 * d0 * d1 * d2 +
+            w4 ^ 2 * d1 * d2 * d3) +
+        (w0 ^ 2 * w2 ^ 2 * d4 + w0 ^ 2 * w3 ^ 2 * d2 + w1 ^ 2 * w3 ^ 2 * d0 + w1 ^ 2 * w4 ^ 2 * d3 +
+          w2 ^ 2 * w4 ^ 2 * d1) +
+      2 * w0 * w1 * w2 * w3 * w4
+'Sniep5.det_cycle5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.eigenvector_of_diagonalization {M Q : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5} (hQ : Q.transpose * Q = 1)
+  (hM : M = Q.transpose * Matrix.diagonal lam * Q) (k : Fin 5) :
+  M.mulVec (Q.transpose.mulVec (Pi.single k 1)) = lam k • Q.transpose.mulVec (Pi.single k 1)
+'Sniep5.eigenvector_of_diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.evenBlock (g e h x y z0 : ℝ) : Matrix (Fin 3) (Fin 3) ℝ
+'Sniep5.evenBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.exists_ordered_spectrum_det (A : Matrix (Fin 5) (Fin 5) ℝ) (hs : A.IsSymm) :
+  ∃ μ, Sniep5.IsOrdered5 μ ∧ Sniep5.HasSpectrum5 A μ ∧ A.det = ∏ i, μ i
+'Sniep5.exists_ordered_spectrum_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.fiedler_block_charpoly (p q a b : ℝ) (_hqa : q ≤ a) (hap : a ≤ p) (_hqb : q ≤ b) (hbp : b ≤ p)
+  (hsum : p + q = a + b) :
+  have c := √((p - a) * (p - b));
+  0 ≤ (p - a) * (p - b) ∧
+    !![a, c; c, b].IsSymm ∧ !![a, c; c, b].charpoly = (Polynomial.X - Polynomial.C p) * (Polynomial.X - Polynomial.C q)
+'Sniep5.fiedler_block_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.hCertificate (q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ) : Matrix (Fin 5) (Fin 5) ℝ
+'Sniep5.hCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.hEquations_of_commute {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+  (hc :
+    Sniep5.stdH a b c d e f p r h * Sniep5.hCertificate q₀ v₀ v₁ k v₂ v₃ q₄ =
+      Sniep5.hCertificate q₀ v₀ v₁ k v₂ v₃ q₄ * Sniep5.stdH a b c d e f p r h) :
+  Sniep5.HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄
+'Sniep5.hEquations_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.isClosed_nonnegative : IsClosed {M | ∀ (i j : Fin 5), 0 ≤ M i j}
+'Sniep5.isClosed_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.oddBlock (g e x z0 : ℝ) : Matrix (Fin 2) (Fin 2) ℝ
+'Sniep5.oddBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.orthogonal_dot {Q : Matrix (Fin 5) (Fin 5) ℝ} (hQ : Q.transpose * Q = 1) (x y : Sniep5.Spec5) :
+  Q.mulVec x ⬝ᵥ Q.mulVec y = x ⬝ᵥ y
+'Sniep5.orthogonal_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.positive_top_eigenvector {M Q : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5}
+  (hpos : ∀ (i j : Fin 5), 0 < M i j) (hQ : Q.transpose * Q = 1) (hM : M = Q.transpose * Matrix.diagonal lam * Q)
+  (ho : Antitone lam) (v : Sniep5.Spec5) (hv : v ≠ 0) (heig : M.mulVec v = lam 0 • v) :
+  ∃ p, (∀ (i : Fin 5), 0 < p i) ∧ (p = v ∨ p = -v)
+'Sniep5.positive_top_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.quadratic2_nonneg {A B D u v : ℝ} (hA : 0 < A) (hdet : B ^ 2 ≤ A * D) : 0 ≤ A * u ^ 2 + 2 * B * u * v + D * v ^ 2
+'Sniep5.quadratic2_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.reflect5 (g e h x y z0 : ℝ) : Matrix (Fin 5) (Fin 5) ℝ
+'Sniep5.reflect5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.reflect5_block_diagonal (g e h x y z0 : ℝ) :
+  (Sniep5.P_refl.transpose * Sniep5.reflect5 g e h x y z0 * Sniep5.P_refl).submatrix ⇑finSumFinEquiv ⇑finSumFinEquiv =
+    Matrix.fromBlocks (Sniep5.oddBlock g e x z0) 0 0 (Sniep5.evenBlock g e h x y z0)
+'Sniep5.reflect5_block_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.reflect5_charpoly_blocks (g e h x y z0 : ℝ) :
+  (Sniep5.reflect5 g e h x y z0).charpoly =
+    (Sniep5.oddBlock g e x z0).charpoly * (Sniep5.evenBlock g e h x y z0).charpoly
+'Sniep5.reflect5_charpoly_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.reflect5_isSymm (g e h x y z0 : ℝ) : (Sniep5.reflect5 g e h x y z0).IsSymm
+'Sniep5.reflect5_isSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.reflect5_nonneg (g e h x y z0 : ℝ) (hg : 0 ≤ g) (he : 0 ≤ e) (hh : 0 ≤ h) (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z0)
+  (i j : Fin 5) : 0 ≤ Sniep5.reflect5 g e h x y z0 i j
+'Sniep5.reflect5_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.rotation5 (k : Fin 5) : Equiv.Perm (Fin 5)
+'Sniep5.rotation5' depends on axioms: [propext, Quot.sound]
+Sniep5.spectrumPolynomial (lam : Sniep5.Spec5) : Polynomial ℝ
+'Sniep5.spectrumPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.spectrumPolynomial_coeff_four (lam : Sniep5.Spec5) : (Sniep5.spectrumPolynomial lam).coeff 4 = -Sniep5.trace5 lam
+'Sniep5.spectrumPolynomial_coeff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.stdCycle5 (d a : Fin 5 → ℝ) : Matrix (Fin 5) (Fin 5) ℝ
+'Sniep5.stdCycle5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.stdCycle5_isSymm (d a : Sniep5.Spec5) : (Sniep5.stdCycle5 d a).IsSymm
+'Sniep5.stdCycle5_isSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.stdCycle5_nonneg {d a : Sniep5.Spec5} (hd : ∀ (i : Fin 5), 0 ≤ d i) (ha : ∀ (i : Fin 5), 0 < a i) :
+  Sniep5.IsSymmNonneg5 (Sniep5.stdCycle5 d a)
+'Sniep5.stdCycle5_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.stdCycle5_rotate (d a : Sniep5.Spec5) (k : Fin 5) :
+  (Sniep5.stdCycle5 d a).submatrix ⇑(Sniep5.rotation5 k) ⇑(Sniep5.rotation5 k) =
+    Sniep5.stdCycle5 (d ∘ ⇑(Sniep5.rotation5 k)) (a ∘ ⇑(Sniep5.rotation5 k))
+'Sniep5.stdCycle5_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.stdH (a b c d e f p r h : ℝ) : Matrix (Fin 5) (Fin 5) ℝ
+'Sniep5.stdH' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.stdH_edge_bounds {a b c d e f p r h : ℝ} {lam : Sniep5.Spec5} (hp : 0 < p) (hr : 0 < r) (hh : 0 ≤ h)
+  (hs : Sniep5.HasSpectrum5 (Sniep5.stdH a b c d e f p r h) lam) (ho : Sniep5.IsOrdered5 lam) (ht : p + r + h < lam 2) :
+  (p + r + h) * (p + r + h - h) < a ^ 2 ∧ (p + r + h) * (p + r + h - h) < f ^ 2
+'Sniep5.stdH_edge_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.stdH_isSymm (a b c d e f p r h : ℝ) : (Sniep5.stdH a b c d e f p r h).IsSymm
+'Sniep5.stdH_isSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.strict_low_trace_signs (l1 l2 l3 l4 l5 tau : ℝ) (h12 : l2 ≤ l1) (h23 : l3 ≤ l2) (_h34 : l4 ≤ l3) (h45 : l5 ≤ l4)
+  (hsum : tau = l1 + l2 + l3 + l4 + l5) (h15 : 0 ≤ l1 + l5) (h3 : tau < l3) (ht : 0 < tau) :
+  l2 < l1 ∧ 0 < l3 ∧ l4 < 0 ∧ l5 < 0
+'Sniep5.strict_low_trace_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.strictly_positive_interior {M : Matrix (Fin 5) (Fin 5) ℝ} {lam : Sniep5.Spec5} (hm : M.IsSymm)
+  (hp : ∀ (i j : Fin 5), 0 < M i j) (hs : Sniep5.HasSpectrum5 M lam) :
+  ∃ δ > 0, ∀ (mu : Sniep5.Spec5), (∀ (i : Fin 5), |mu i - lam i| < δ) → Sniep5.RealizableSpec5 mu
+'Sniep5.strictly_positive_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.symm_conjugate {M : Matrix (Fin 5) (Fin 5) ℝ} (hM : M.IsSymm) (Q : Matrix (Fin 5) (Fin 5) ℝ) :
+  (Q.transpose * M * Q).IsSymm
+'Sniep5.symm_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.symmetric2_charpoly (a b c : ℝ) :
+  !![a, c; c, b].charpoly = (Polynomial.X - Polynomial.C a) * (Polynomial.X - Polynomial.C b) - Polynomial.C (c ^ 2)
+'Sniep5.symmetric2_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.trace5 (lam : Sniep5.Spec5) : ℝ
+'Sniep5.trace5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.trace5_eq (lam : Sniep5.Spec5) : Sniep5.trace5 lam = lam 0 + lam 1 + lam 2 + lam 3 + lam 4
+'Sniep5.trace5_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.tridiagonal3_charpoly (a b c x y : ℝ) :
+  !![a, x, 0; x, b, y; 0, y, c].charpoly =
+    Polynomial.X ^ 3 - Polynomial.C (a + b + c) * Polynomial.X ^ 2 +
+        Polynomial.C (a * b + a * c + b * c - x ^ 2 - y ^ 2) * Polynomial.X -
+      Polynomial.C (a * b * c - a * y ^ 2 - c * x ^ 2)
+'Sniep5.tridiagonal3_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sniep5.zeroProj (M : Matrix (Fin 5) (Fin 5) ℝ) : Matrix (Fin 5) (Fin 5) ℝ →ₗ[ℝ] Matrix (Fin 5) (Fin 5) ℝ
+'Sniep5.zeroProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS 547 audited, 4 configured for comparator
+rejected unexpected axiom and missing report
+REJECTED custom axiom
+REJECTED forbidden
+REJECTED forbidden
+REJECTED Type mismatch
+45 -> 44
+REJECTED Type mismatch
+16 -> 15
+Persistent.Main Persistent.sniep5
+Persistent.Count Persistent.pair45
+Persistent.Count _private.Persistent.Count.0.Persistent.pair45._proof_1_1
+Persistent.Quotient Persistent.Change.degree45
+Persistent.Quotient Persistent.Change.exact_quotient
+Persistent.Quotient Persistent.Change.divisor_degree
+Persistent.Quotient Persistent.Change.slope_degree
+Persistent.Affine Persistent.Change.s._proof_2
+Persistent.Affine Persistent.Change.a
+Persistent.Quotient Persistent.Change.slope
+Persistent.Seventy Persistent.Change.invB
+Persistent.Seventy Persistent.Change.invB._proof_1
+Persistent.Quotient Persistent.Change.positive_inv
+Persistent.Quotient Persistent.Change.pc_degree
+Persistent.Quotient Persistent.Change.pc.eq_1
+Persistent.Quotient Persistent.Change.pc
+Persistent.Quotient Persistent.Change.dbase
+Persistent.Quotient Persistent.Change.zlin._proof_1
+Persistent.Affine Persistent.Change.d
+Persistent.Affine Persistent.Change.H
+Persistent.Affine Persistent.Change.s
+Persistent.Affine Persistent.Change.s._proof_1
+Persistent.Affine Persistent.Change.H._proof_1
+Persistent.Quotient Persistent.Change.zbase
+Persistent.Affine Persistent.Change.c
+Persistent.Quotient Persistent.Change.divisor.eq_1
+Persistent.Quotient Persistent.Change.divisor
+Persistent.Quotient Persistent.Change.nonzero_slope
+Persistent.Quotient Persistent.Change.nonzero_pc
+Persistent.Centered Persistent.Centered.high
+Persistent.Reduce Persistent.Centered.topG
+Persistent.Coefficients Persistent.Centered.f0._proof_1
+Persistent.Coefficients Persistent.Centered.f1._proof_2
+Persistent.Coefficients Persistent.Centered.g4
+Persistent.Coefficients Persistent.Centered.g3
+Persistent.Coefficients Persistent.Centered.g1._proof_1
+Persistent.Coefficients Persistent.Centered.f1._proof_4
+Persistent.Coefficients Persistent.Centered.f0._proof_2
+Persistent.Coefficients Persistent.Centered.g2
+Persistent.Coefficients Persistent.Centered.f2._proof_2
+Persistent.Coefficients Persistent.Centered.g2._proof_1
+Persistent.Coefficients Persistent.Centered.f1._proof_5
+Persistent.Coefficients Persistent.Centered.g1
+Persistent.Coefficients Persistent.Centered.g0
+Persistent.Coefficients Persistent.Centered.G
+Persistent.Reduce Persistent.Centered.red_eq
+Persistent.Reduce Persistent.Centered.e7
+Persistent.Coefficients Persistent.Centered.m3
+Persistent.Coefficients Persistent.Centered.f7
+Persistent.Reduce Persistent.Centered.r1._proof_1
+Persistent.Coefficients Persistent.Centered.f3
+Persistent.Coefficients Persistent.Centered.f3._proof_3
+Persistent.Coefficients Persistent.Centered.f3._proof_2
+Persistent.Coefficients Persistent.Centered.f1._proof_3
+Persistent.Coefficients Persistent.Centered.f2._proof_1
+Persistent.Coefficients Persistent.Centered.f1._proof_1
+Persistent.Coefficients Persistent.Centered.f2._proof_3
+Persistent.Coefficients Persistent.Centered.f3._proof_1
+Persistent.Coefficients Persistent.Centered.f2
+Persistent.Coefficients Persistent.Centered.f1
+Persistent.Reduce Persistent.Centered.e6
+Persistent.Coefficients Persistent.Centered.high6
+Persistent.Coefficients Persistent.Centered.m2
+Persistent.Coefficients Persistent.Centered.f6
+Persistent.Reduce Persistent.Centered.e5
+Persistent.Coefficients Persistent.Centered.high5._proof_4
+Persistent.Coefficients Persistent.Centered.high5._proof_3
+Persistent.Coefficients Persistent.Centered.high5._proof_2
+Persistent.Coefficients Persistent.Centered.high5._proof_1
+Persistent.Coefficients Persistent.Centered.m1._proof_1
+Persistent.Coefficients Persistent.Centered.f5._proof_1
+Persistent.Coefficients Persistent.Centered.high5
+Persistent.Coefficients Persistent.Centered.m1
+Persistent.Coefficients Persistent.Centered.f5
+Persistent.Reduce Persistent.Centered.e4
+Persistent.Coefficients Persistent.Centered.high4._proof_16
+Persistent.Coefficients Persistent.Centered.high4._proof_15
+Persistent.Coefficients Persistent.Centered.high4._proof_14
+Persistent.Coefficients Persistent.Centered.high4._proof_13
+Persistent.Coefficients Persistent.Centered.high4._proof_12
+Persistent.Coefficients Persistent.Centered.high4._proof_11
+Persistent.Coefficients Persistent.Centered.high4._proof_10
+Persistent.Coefficients Persistent.Centered.high4._proof_9
+Persistent.Coefficients Persistent.Centered.high4._proof_8
+Persistent.Coefficients Persistent.Centered.high4._proof_7
+Persistent.Coefficients Persistent.Centered.high4._proof_6
+Persistent.Coefficients Persistent.Centered.high4._proof_5
+Persistent.Coefficients Persistent.Centered.high4._proof_4
+Persistent.Coefficients Persistent.Centered.high4._proof_3
+Persistent.Coefficients Persistent.Centered.high4._proof_2
+Persistent.Coefficients Persistent.Centered.high4._proof_1
+Persistent.Coefficients Persistent.Centered.high4
+Persistent.Coefficients Persistent.Centered.f4
+Persistent.Reduce Persistent.Centered.r3
+Persistent.Reduce Persistent.Centered.r2
+Persistent.Reduce Persistent.Centered.r1
+Persistent.Coefficients Persistent.Centered.f0
+Persistent.Coefficients Persistent.Centered.red
+Persistent.Coefficients Persistent.Centered.M
+Persistent.Coefficients Persistent.Centered.F
+Persistent.DetFactors Persistent.Centered.High.mk
+Persistent.DetFactors Persistent.Centered.High
+Persistent.Quotient Persistent.Change.hn
+Persistent.Affine Persistent.Change.h
+Persistent.Affine Persistent.Change.v
+Persistent.Quotient Persistent.Change.en
+Persistent.Affine Persistent.Change.e
+Persistent.Quotient Persistent.Change.zlin
+Persistent.Affine Persistent.Change.b
+Persistent.Affine Persistent.Change.b._proof_1
+Persistent.Centered Persistent.Centered.low
+Persistent.DetFactors Persistent.Centered.Low.mk
+Persistent.DetFactors Persistent.Centered.Low
+Persistent.Quotient Persistent.Change.g4
+Persistent.Affine Persistent.Change.G
+Persistent.Quotient Persistent.Change.f6
+Persistent.DetFactors Persistent.Centered.universal_factors
+Persistent.DetFactors Persistent.Centered.high_entries
+Persistent.DetFactors Persistent.Centered.High.p4
+Persistent.DetFactors Persistent.Centered.lowRow._proof_1
+Persistent.DetFactors Persistent.Centered.syl
+Persistent.DetFactors Persistent.Centered.highRow
+Persistent.DetFactors Persistent.Centered.highCol
+Persistent.DetFactors Persistent.Centered.High.q4
+Persistent.DetFactors Persistent.Centered.High.p6
+Persistent.DetFactors Persistent.Centered.High.p5
+Persistent.DetFactors Persistent.Centered.low_entries
+Persistent.DetFactors Persistent.Centered.Low.p1
+Persistent.DetFactors Persistent.Centered.lowRow
+Persistent.DetFactors Persistent.Centered.lowCol
+Persistent.DetFactors Persistent.Centered.Low.q0
+Persistent.DetFactors Persistent.Centered.Low.p0
+Persistent.DetFactors Persistent.Centered.scaled_dvd
+Persistent.Quotient Persistent.Change.R67
+Persistent.Quotient Persistent.Change.R45
+Persistent.Quotient _private.Persistent.Quotient.0.Persistent.Change.degree45._proof_1_1
+Persistent.Quotient Persistent.Change.degree67
+Persistent.Quotient _private.Persistent.Quotient.0.Persistent.Change.degree67._proof_1_1
+Persistent.Quotient Persistent.Change.leading_factor
+Persistent.Reduce Persistent.Centered.reduced_resultant
+Persistent.Reduce Persistent.Centered.red_deg
+Persistent.Reduce Persistent.Centered.degG
+Persistent.Seventy Persistent.Change.res70
+Persistent.Centered Persistent.Centered.res
+Persistent.Seventy Persistent.Change.degree70
+Persistent.Seventy _private.Persistent.Seventy.0.Persistent.Change.degree70._proof_1_1
+Persistent.Degree Persistent.Weighted.degree98
+Persistent.Degree _private.Persistent.Degree.0.Persistent.Weighted.degree98._proof_1_1
+Persistent.Scale Persistent.Weighted.raw
+Persistent.Scale Persistent.Weighted.raw._proof_1
+Persistent.Weighted Persistent.Weighted.res
+Persistent.Weighted Persistent.Weighted.G
+Persistent.Weighted Persistent.Weighted.g
+Persistent.Weighted Persistent.Weighted.Z
+Persistent.Weighted Persistent.Weighted.n
+Persistent.Weighted Persistent.Weighted.J
+Persistent.Weighted Persistent.Weighted.D._proof_2
+Persistent.Weighted Persistent.Weighted.K
+Persistent.Weighted Persistent.Weighted.s._proof_2
+Persistent.Weighted Persistent.Weighted.W
+Persistent.Weighted Persistent.Weighted.B
+Persistent.Weighted Persistent.Weighted.s
+Persistent.Weighted Persistent.Weighted.s._proof_1
+Persistent.Weighted Persistent.Weighted.D
+Persistent.Weighted Persistent.Weighted.D._proof_1
+Persistent.Weighted Persistent.Weighted.g._proof_1
+Persistent.Weighted Persistent.Weighted.F
+Persistent.Weighted Persistent.Weighted.f
+Persistent.Weighted Persistent.Weighted.Y
+Persistent.Degree _private.Persistent.Degree.0.Persistent.Weighted.reverse_eval
+Persistent.Scale Persistent.Weighted.reciprocal
+Persistent.Scale Persistent.Weighted.scale_res
+Persistent.Scale Persistent.Weighted.scale_g
+Persistent.Scale Persistent.Weighted.scale_Z
+Persistent.Scale Persistent.Weighted.scale_n
+Persistent.Scale Persistent.Weighted.scale_J
+Persistent.Scale Persistent.Weighted.scale_K
+Persistent.Scale Persistent.Weighted.scale_W
+Persistent.Scale Persistent.Weighted.scale_B
+Persistent.Scale Persistent.Weighted.scale_s
+Persistent.Scale Persistent.Weighted.scale_D
+Persistent.Weighted Persistent.Weighted.evalG
+Persistent.Scale Persistent.Weighted.scale_f
+Persistent.Scale Persistent.Weighted.scale_Y
+Persistent.Weighted Persistent.Weighted.evalF
+Persistent.Scale Persistent.Weighted.true_degrees
+Persistent.Scale Persistent.Weighted.topG
+Persistent.Defs Persistent.Fiber.J
+Persistent.Defs Persistent.Fiber.K
+Persistent.Defs Persistent.pair._proof_3
+Persistent.Defs Persistent.Fiber.Z
+Persistent.Defs Persistent.Fiber.n
+Persistent.Defs Persistent.eq14._proof_1
+Persistent.Defs Persistent.pair._proof_1
+Persistent.Defs Persistent.Fiber.D
+Persistent.Defs Persistent.pair._proof_2
+Persistent.Defs Persistent.Fiber.W
+Persistent.Defs Persistent.Fiber.B
+Persistent.Defs Persistent.pair._proof_4
+Persistent.Defs Persistent.Fiber.G
+Persistent.Fiber Persistent.Fiber.degG
+Persistent.Fiber Persistent.Fiber.topF
+Persistent.Defs Persistent.Fiber.part
+Persistent.Defs Persistent.Fiber.Y
+Persistent.Defs Persistent.Fiber.F
+Persistent.Fiber Persistent.Fiber.degF
+Persistent.Scale Persistent.Weighted.fiberG
+Persistent.Scale Persistent.Weighted.fiberF
+Persistent.Weighted Persistent.Weighted.map_res
+Persistent.Weighted Persistent.Weighted.mapG
+Persistent.Weighted Persistent.Weighted.mapF
+Persistent.Weighted Persistent.Weighted.res.eq_1
+Persistent.Scale Persistent.Weighted.atInf.eq_1
+Persistent.Scale Persistent.Weighted.atInf
+Persistent.Scale Persistent.Weighted.raw.eq_1
+Persistent.Degree Persistent.Weighted.infinity_order
+Persistent.Leading Persistent.Weighted.leading_nonzero
+Persistent.Leading Persistent.Weighted.leading_coprime
+Persistent.Leading Persistent.Weighted.f₀._proof_1
+Persistent.Leading Persistent.Weighted.const_coprime
+Persistent.Leading Persistent.Weighted.g₁._proof_1
+Persistent.Hensel Persistent.Weighted.at_linear
+Persistent.Leading Persistent.Weighted.g₁
+Persistent.Leading Persistent.Weighted.q2._proof_1
+Persistent.Leading Persistent.Weighted.q2
+Persistent.Leading Persistent.Weighted.q2._proof_2
+Persistent.Leading Persistent.Weighted.lin
+Persistent.Leading Persistent.Weighted.lin._proof_1
+Persistent.Leading Persistent.Weighted.quad_test
+Persistent.Leading Persistent.Weighted.f₀
+Persistent.Leading Persistent.Weighted.leading_degrees
+Persistent.Weighted Persistent.Weighted.degG
+Persistent.Weighted Persistent.Weighted.degF
+Persistent.Hensel Persistent.Weighted.res_lift
+Persistent.Hensel Persistent.Weighted.res_congruence
+Persistent.Hensel _private.Persistent.Hensel.0.Persistent.Weighted.res_lift._proof_1_1
+Persistent.Infinity Persistent.Weighted.leading_value
+Persistent.Infinity Persistent.Weighted.jets
+Persistent.Hensel Persistent.Weighted.zero2
+Persistent.Hensel Persistent.Weighted.lift4
+Persistent.Leading Persistent.Weighted.g_at_zero
+Persistent.Leading Persistent.Weighted.f_at_zero
+Persistent.Seventy Persistent.Change.identity
+Persistent.Seventy Persistent.Change.invB_eq
+Persistent.Seventy Persistent.Change.transform_res
+Persistent.Affine Persistent.Change.transform
+Persistent.Reduce Persistent.Centered.evalG
+Persistent.Affine Persistent.Change.G.eq_1
+Persistent.Reduce Persistent.Centered.evalF
+Persistent.Affine Persistent.Change.F.eq_1
+Persistent.Affine Persistent.Change.F
+Persistent.Affine Persistent.Change.basic
+Persistent.Affine Persistent.Change.deg_pair
+Persistent.Reduce Persistent.Centered.topF
+Persistent.Reduce Persistent.Centered.degF
+Persistent.Seventy Persistent.Change.eval70
+Persistent.Centered Persistent.Centered.map_res
+Persistent.Centered Persistent.Centered.res.eq_1
+Persistent.Centered Persistent.Centered.map_evalG
+Persistent.Centered _private.Persistent.Centered.0.Persistent.Centered.map_evalG._simp_1_1
+Persistent.Centered Persistent.Centered.map_evalF
+Persistent.Centered _private.Persistent.Centered.0.Persistent.Centered.map_evalF._simp_1_1
+Persistent.Seventy Persistent.Change.res70.eq_1
+Persistent.Scale Persistent.Weighted.eval_raw
+Persistent.Count Persistent.fiber_multiplicity
+Persistent.Collision Persistent.Change.retained
+Persistent.Nodes Persistent.Centered.simultaneous_nodes
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.simultaneous_nodes._proof_1_5
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.simultaneous_nodes._proof_1_1
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.simultaneous_nodes._proof_1_4
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.sylColumn_degree
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.sylColumn_degree._proof_1_3
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.sylColumn_degree._proof_1_2
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.sylColumn
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.sylColumn_coeff
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.sylColumn_coeff._proof_1_6
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.sylColumn_coeff._proof_1_5
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.sylColumn_coeff._proof_1_4
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.sylColumn_coeff._proof_1_3
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.sylColumn_coeff._simp_1_2
+Persistent.DetFactors Persistent.Centered.syl.eq_1
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.evaluation_columns
+Persistent.Nodes _private.Persistent.Nodes.0.Persistent.Centered.evaluation_columns._proof_1
+Persistent.Collision Persistent.Change.node_injective
+Persistent.Collision Persistent.Change.back
+Persistent.Collision Persistent.Change.speed
+Persistent.Collision Persistent.Change.node
+Persistent.Collision Persistent.Change.node_property
+Persistent.Collision Persistent.Change.specialized
+Persistent.Collision Persistent.Change.g4.eq_1
+Persistent.Projection Persistent.Fiber.at_pair
+Persistent.Defs Persistent.pair
+Persistent.Fiber Persistent.Fiber.fiber_ne_zero
+Persistent.Fiber _private.Persistent.Fiber.0.Persistent.Fiber.fiber_ne_zero._simp_1_3
+Persistent.Fiber Persistent.Fiber.topPart
+Persistent.Fiber _private.Persistent.Fiber.0.Persistent.Fiber.fiber_ne_zero._proof_1_1
+Persistent.Fiber Persistent.Fiber.topY
+Persistent.Reflection Persistent.reflection16
+Persistent.Reflection Persistent.one_assignment
+Persistent.Reflection _private.Persistent.Reflection.0.Persistent.twoRoots
+Persistent.Reflection _private.Persistent.Reflection.0.Persistent.twoRoots._simp_1_3
+Persistent.Reflection _private.Persistent.Reflection.0.Persistent.twoRoots._simp_1_2
+Persistent.Reflection _private.Persistent.Reflection.0.Persistent.twoRoots._simp_1_1
+Persistent.Defs Persistent.eq14
+Persistent.Defs Persistent.Assignment
+Persistent.Defs Persistent.candidates
+Persistent.Necessity Persistent.criterion_iff
+Persistent.Sufficiency Persistent.sufficient
+Persistent.Sufficiency Persistent.normalized_sufficient
+Persistent.Matrix Persistent.pair_realizes
+Persistent.Matrix Persistent.edges_realize
+Persistent.Matrix Persistent.edge_matrix
+Sniep5.BranchCSufficiency Sniep5.charpoly_cycle5
+Sniep5.BranchCSufficiency _private.Sniep5.BranchCSufficiency.0.Sniep5.charpoly_cycle5._simp_1_2
+Sniep5.BranchCSufficiency Sniep5.det_cycle5
+Sniep5.BranchCSufficiency Sniep5.cycle5
+Persistent.Chart Persistent.Edges.casesOn
+Persistent.Chart Persistent.Edges.mk
+Persistent.Chart Persistent.Edges
+Persistent.Minimum Persistent.along
+Persistent.Defs Persistent.Spec
+Persistent.Defs Persistent.Realizable
+Persistent.Chart Persistent.reconstruct
+Persistent.Inverse Persistent.Chart.casesOn
+Persistent.Inverse Persistent.Chart.mk
+Persistent.Inverse Persistent.Chart
+Persistent.Inverse Persistent.inverse
+Persistent.ReflectMatrix Persistent.reflection_realizes
+Persistent.ReflectMatrix _private.Persistent.ReflectMatrix.0.Persistent.matrix_of_assignment
+Sniep5.BranchRSufficiency Sniep5.branchR_sufficiency
+Sniep5.BranchRSufficiency _private.Sniep5.BranchRSufficiency.0.Sniep5.BranchR.even_det
+Sniep5.BranchRSufficiency Sniep5.P_refl._proof_1
+Sniep5.Statement Sniep5.BranchR.Y._proof_2
+Sniep5.Statement Sniep5.BranchR.Y._proof_1
+Sniep5.BranchRSufficiency Sniep5.BranchR.x2
+Sniep5.BranchRSufficiency Sniep5.BranchR.y2
+Sniep5.Statement Sniep5.BranchR.Ar
+Sniep5.Statement Sniep5.BranchR.Y
+Sniep5.Statement Sniep5.BranchR.F
+Sniep5.BranchRSufficiency _private.Sniep5.BranchRSufficiency.0.Sniep5.BranchR.even_second
+Sniep5.BranchRSufficiency Sniep5.tridiagonal3_charpoly
+Sniep5.BranchRSufficiency Sniep5.evenBlock.eq_1
+Sniep5.BranchRSufficiency Sniep5.evenBlock
+Sniep5.OuterAndShift Sniep5.symmetric2_charpoly
+Sniep5.BranchRSufficiency Sniep5.oddBlock.eq_1
+Sniep5.BranchRSufficiency Sniep5.oddBlock
+Sniep5.BranchRSufficiency Sniep5.reflect5_charpoly_blocks
+Sniep5.BranchRSufficiency Sniep5.charpoly_submatrix_equiv
+Sniep5.BranchRSufficiency Sniep5.P_refl_orthogonal
+Sniep5.BranchRSufficiency Sniep5.P_refl
+Sniep5.BranchRSufficiency Sniep5.charpoly_orthogonal_conj
+Sniep5.BranchRSufficiency Sniep5.reflect5_block_diagonal
+Sniep5.BranchRSufficiency Sniep5.reflect5
+Sniep5.BranchRSufficiency Sniep5.reflect5_nonneg
+Sniep5.BranchRSufficiency Sniep5.reflect5_isSymm
+Sniep5.BranchRSufficiency Sniep5.branchR_left_endpoint
+Sniep5.BranchRSufficiency Sniep5.branchR_zero_coupling
+Persistent.Lift Persistent.lift
+Persistent.Lift Persistent.local_rise
+Sniep5.SecondOrderPositivity Sniep5.HasPositiveConjugate.exists_isospectral
+Sniep5.SecondOrderPositivity Sniep5.symm_conjugate
+Sniep5.SecondOrderPositivity Sniep5.HasPositiveConjugate
+Persistent.Lift Persistent.strict_direction
+Persistent.Lift Persistent.trace_direction
+Persistent.Lift Persistent.dir
+Sniep5.Statement Sniep5.Spec5
+Persistent.Perron Persistent.rowVec
+Persistent.Energy Persistent.energy_strict
+Persistent.Energy _private.Persistent.Energy.0.Persistent.energy_strict._simp_1_1
+Persistent.Energy _private.Persistent.Energy.0.Persistent.energy_strict._simp_1_2
+Sniep5.Statement Sniep5.IsSymmNonneg5
+Persistent.Cycle Sniep5.LoewyMcDonald.certificate_cycle
+Persistent.Cycle Sniep5.LoewyMcDonald.Frame.cycle_certificate
+Sniep5.LoewyMcDonaldMatching Sniep5.LoewyMcDonald.Frame.no_matching_at
+Sniep5.LoewyMcDonaldMatching _private.Sniep5.LoewyMcDonaldMatching.0.Sniep5.LoewyMcDonald.pair_det
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.cycle
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.mk
+Sniep5.Statement Sniep5.HasSpectrum5
+Sniep5.Statement Sniep5.spectrumPolynomial
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.A
+Sniep5.LoewyMcDonaldMatching _private.Sniep5.LoewyMcDonaldMatching.0.Sniep5.LoewyMcDonald.intertwiner
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.spec
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.hollow_det_pos
+Sniep5.Spectrum Sniep5.trace5_eq
+Sniep5.Statement Sniep5.trace5
+Sniep5.SecondOrderPositivity Sniep5.RealizableSpec5.perron
+Sniep5.SecondOrderPositivity Sniep5.RealizableSpec5.abs_le_perron
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.abs_rayleigh_le
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.rayleigh_diagonalization
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.orthogonal_dot
+Sniep5.Statement Sniep5.IsOrdered5._proof_1
+Sniep5.SecondOrderPositivity Sniep5.HasSpectrum5.orthogonal_diagonalization
+Sniep5.Statement Sniep5.IsOrdered5
+Sniep5.Statement Sniep5.RealizableSpec5
+Sniep5.Statement Sniep5.PerronCondition
+Sniep5.Spectrum Sniep5.HasSpectrum5.trace_eq
+Sniep5.Spectrum Sniep5.spectrumPolynomial_coeff_four
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.diag_le_trace
+Sniep5.HPatternExclusion Sniep5.HasSpectrum5.third_le_add_diagonal
+Sniep5.HPatternExclusion _private.Sniep5.HPatternExclusion.0.Sniep5.diagonal_rayleigh_ge
+Sniep5.HPatternExclusion _private.Sniep5.HPatternExclusion.0.Sniep5.diagonal_rayleigh
+Sniep5.HPatternExclusion _private.Sniep5.HPatternExclusion.0.Sniep5.orthogonal_sq
+Sniep5.HPatternExclusion _private.Sniep5.HPatternExclusion.0.Sniep5.conjugate_rayleigh
+Sniep5.HPatternExclusion Sniep5.HasSpectrum5.third_lt_of_rayleigh_lt
+Sniep5.HPatternExclusion Sniep5.card_le_of_rayleigh_lt_of_diagonalization
+Sniep5.HPatternExclusion Sniep5.exists_ordered_spectrum_det
+Sniep5.Spectrum Sniep5.spectrumPolynomial.eq_1
+Sniep5.Spectrum Sniep5.HasSpectrum5.eq_1
+Sniep5.LoewyMcDonaldGraphs _private.Sniep5.LoewyMcDonaldGraphs.0.Sniep5.LoewyMcDonald.hollow_nonneg
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.entry
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.commute
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.Y
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.nonneg
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.cert
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.mul_column
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.chord_zero
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.disjoint
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.vanishes
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.row_pos
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.nonzero
+Sniep5.LoewyMcDonaldGraphs _private.Sniep5.LoewyMcDonaldGraphs.0.Sniep5.LoewyMcDonald.cycle_induction
+Sniep5.LoewyMcDonaldPath Sniep5.LoewyMcDonald.Frame.no_three
+Sniep5.HPatternExclusion Sniep5.HasSpectrum5.third_le_of_compression
+Sniep5.LoewyMcDonaldPath Sniep5.LoewyMcDonald.Frame.no_four
+Sniep5.LoewyMcDonaldPath _private.Sniep5.LoewyMcDonaldPath.0.Sniep5.LoewyMcDonald.border_bound
+Sniep5.LoewyMcDonaldPath _private.Sniep5.LoewyMcDonaldPath.0.Sniep5.LoewyMcDonald.border_bound._simp_1_2
+Sniep5.LoewyMcDonaldPath _private.Sniep5.LoewyMcDonaldPath.0.Sniep5.LoewyMcDonald.border_bound._simp_1_1
+Persistent.Cycle Sniep5.LoewyMcDonald.Frame.full
+Persistent.Exclude Persistent.exclude_path
+Persistent.Path Persistent.repaired_path
+Persistent.Path Persistent.interlace_gap
+Persistent.PathCases Persistent.last_cost
+Sniep5.HPatternExclusion Sniep5.HEquations.e34
+Sniep5.HPatternExclusion Sniep5.HEquations
+Sniep5.HPatternExclusion Sniep5.HEquations.mk
+Sniep5.HPatternExclusion Sniep5.HEquations.e24
+Sniep5.HPatternExclusion Sniep5.HEquations.e13
+Sniep5.HPatternExclusion Sniep5.HEquations.e04
+Sniep5.HPatternExclusion Sniep5.HEquations.e02
+Sniep5.HPatternExclusion Sniep5.HEquations.e01
+Persistent.PathCases Persistent.first_bound
+Persistent.Compression Persistent.compressed_path
+Sniep5.HPatternExclusion Sniep5.quadratic2_nonneg
+Sniep5.HPatternExclusion Sniep5.stdH_isSymm
+Sniep5.HPatternExclusion Sniep5.stdH
+Persistent.Compression Persistent.path_cost
+Sniep5.HPatternExclusion Sniep5.HEquations.e14
+Sniep5.HPatternExclusion Sniep5.HEquations.e03
+Sniep5.HPatternExclusion Sniep5.HEquations.e23
+Sniep5.HPatternExclusion Sniep5.HEquations.e12
+Sniep5.HPatternExclusion Sniep5.hEquations_of_commute
+Sniep5.HPatternExclusion Sniep5.hCertificate
+Sniep5.HPatternExclusion Sniep5.stdH_edge_bounds
+Sniep5.HPatternExclusion _private.Sniep5.HPatternExclusion.0.Sniep5.reverse_stdH
+Sniep5.HPatternExclusion _private.Sniep5.HPatternExclusion.0.Sniep5.stdH_left_edge_sq
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.reindex
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.reindex._proof_7
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.reindex._proof_6
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.reindex._proof_2
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.reindex._proof_1
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.reindex._proof_5
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.reindex._proof_4
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.Frame.reindex._proof_3
+Persistent.Cycle _private.Persistent.Cycle.0.Sniep5.LoewyMcDonald.cover
+Persistent.Cycle _private.Persistent.Cycle.0.Sniep5.LoewyMcDonald.cover._proof_1_1
+Persistent.Cycle _private.Persistent.Cycle.0.Sniep5.LoewyMcDonald.order
+Persistent.Cycle _private.Persistent.Cycle.0.Sniep5.LoewyMcDonald.edge._proof_1
+Persistent.Cycle _private.Persistent.Cycle.0.Sniep5.LoewyMcDonald.edge
+Persistent.Cycle _private.Persistent.Cycle.0.Sniep5.LoewyMcDonald.Frame.cycle_certificate._simp_1_2
+Sniep5.Statement Sniep5.StrictLowTrace
+Sniep5.LoewyMcDonaldGraphs Sniep5.LoewyMcDonald.positive_five_cycle
+Sniep5.LoewyMcDonaldGraphs _private.Sniep5.LoewyMcDonaldGraphs.0.Sniep5.LoewyMcDonald.orbit_order
+Sniep5.LoewyMcDonaldGraphs _private.Sniep5.LoewyMcDonaldGraphs.0.Sniep5.LoewyMcDonald.orbit_order._proof_1_1
+Persistent.Perron Persistent.rowDot
+Persistent.Perron _private.Persistent.Perron.0.Persistent.rowDot._simp_1_1
+Sniep5.McDonaldNeumann Sniep5.orthogonal_dot
+Persistent.Perron Persistent.perron_sign
+Sniep5.McDonaldNeumann Sniep5.eigenvector_of_diagonalization
+Sniep5.McDonaldNeumann Sniep5.positive_top_eigenvector
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.rayleigh_le
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.rayleigh_diagonalization
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.rayleigh_lt_abs
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.positive_top_eigenvector._simp_1_1
+Sniep5.McDonaldNeumann Sniep5.antitone_of_ordered
+Persistent.Lift Persistent.eigen_top_commute
+Persistent.Lift _private.Persistent.Lift.0.Persistent.eigen_top_commute._proof_1_1
+Sniep5.SecondOrderPositivity Sniep5.affine_rise
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.affine_rise._abel_1_2
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.affine_rise._simp_1_1
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.conjugation_jet
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.expanded_conjugation
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.exp_skew_orthogonal
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.exp_quadratic
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.exp_quadratic._abel_1_2
+Sniep5.SecondOrderPositivity Sniep5.affine_tangent
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.symm_commut
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.symm_commut._abel_1_1
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.commut
+Sniep5.SecondOrderPositivity Sniep5.IsSkew5
+Sniep5.SecondOrderPositivity Sniep5.commuting_of_annihilates
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.trace_commutator
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.symMask
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.symMask._proof_3
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.symMask._proof_2
+Sniep5.SecondOrderPositivity Sniep5.zeroProj
+Sniep5.SecondOrderPositivity Sniep5.zeroProj._proof_2
+Sniep5.SecondOrderPositivity Sniep5.zeroProj._proof_1
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.symMask._proof_1
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.traceRep_pair
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.symMask_symm
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.symMask_apply
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.traceRep
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.allOnes
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.traceRep_mem
+Sniep5.SecondOrderPositivity Sniep5.ZeroSupport
+Sniep5.SecondOrderPositivity Sniep5.ZeroSupport._proof_6
+Sniep5.SecondOrderPositivity Sniep5.ZeroSupport._proof_3
+Sniep5.SecondOrderPositivity Sniep5.ZeroSupport._proof_5
+Sniep5.SecondOrderPositivity Sniep5.ZeroSupport._proof_2
+Sniep5.SecondOrderPositivity Sniep5.ZeroSupport._proof_4
+Sniep5.SecondOrderPositivity Sniep5.ZeroSupport._proof_1
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.tangentImage
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.tangentImage._proof_3
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.tangentImage._simp_3
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.tangentImage._proof_2
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.tangentImage._proof_1
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.tangentImage._abel_1
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.affine_tangent._abel_1_1
+Persistent.Minimum Persistent.bridge
+Persistent.Minimum Persistent.compact_line
+Sniep5.SecondOrderPositivity Sniep5.isClosed_nonnegative
+Sniep5.SecondOrderPositivity Sniep5.compact_orthogonal
+Persistent.Sufficiency Persistent.normalized_data
+Sniep5.SecondOrderPositivity Sniep5.RealizableSpec5.smul_pos
+Sniep5.SecondOrderPositivity Sniep5.HasSpectrum5.smul
+Sniep5.SecondOrderPositivity Sniep5.IsSymmNonneg5.smul
+Persistent.Defs Persistent.Ordered._proof_1
+Persistent.Defs Persistent.Ordered
+Persistent.Screen Persistent.regular_region
+Persistent.Outer Sniep5.outer_sufficiency
+Sniep5.Fiedler Sniep5.Fiedler.couple
+Sniep5.Fiedler Sniep5.Fiedler.couple._proof_11
+Sniep5.Fiedler Sniep5.Fiedler.couple._proof_3
+Sniep5.Fiedler Sniep5.Fiedler.Block.poly
+Sniep5.Fiedler Sniep5.Fiedler.Block
+Sniep5.Fiedler Sniep5.Fiedler.Block.mk
+Sniep5.Fiedler Sniep5.Fiedler.Block.M
+Sniep5.Fiedler Sniep5.Fiedler.Block.Index
+Sniep5.Fiedler Sniep5.Fiedler.Block.finite
+Sniep5.Fiedler Sniep5.Fiedler.Block.dec
+Sniep5.Fiedler Sniep5.Fiedler.Block.eigen
+Sniep5.Fiedler Sniep5.Fiedler.Block.v
+Sniep5.Fiedler Sniep5.Fiedler.Block.unit
+Sniep5.Fiedler Sniep5.Fiedler.Block.symm
+Sniep5.Fiedler Sniep5.Fiedler.coupling_charpoly
+Sniep5.OuterAndShift Sniep5.fiedler_block_charpoly
+Sniep5.Fiedler Sniep5.Fiedler.coupled_eq
+Sniep5.Fiedler Sniep5.Fiedler.frame
+Sniep5.Fiedler Sniep5.Fiedler.coupled
+Sniep5.Fiedler Sniep5.Fiedler.frame_gram
+Sniep5.Fiedler _private.Sniep5.Fiedler.0.Sniep5.Fiedler.update_charpoly
+Sniep5.Fiedler _private.Sniep5.Fiedler.0.Sniep5.Fiedler.update_charpoly._simp_1_1
+Sniep5.Fiedler Sniep5.Fiedler.frame_eigen
+Sniep5.Fiedler Sniep5.Fiedler.couple._proof_10
+Sniep5.Fiedler Sniep5.Fiedler.positive_direction
+Sniep5.Fiedler Sniep5.Fiedler.couple._proof_9
+Sniep5.Fiedler Sniep5.Fiedler.couple._proof_8
+Sniep5.Fiedler Sniep5.Fiedler.Block.v_nonneg
+Sniep5.Fiedler Sniep5.Fiedler.frame.eq_1
+Sniep5.Fiedler Sniep5.Fiedler.couple._proof_7
+Sniep5.Fiedler Sniep5.Fiedler.Block.nonneg
+Sniep5.Fiedler Sniep5.Fiedler.couple._proof_6
+Sniep5.Fiedler Sniep5.Fiedler.couple._proof_1
+Sniep5.Fiedler Sniep5.Fiedler.Block.card
+Sniep5.Fiedler Sniep5.Fiedler.couple._proof_5
+Sniep5.Fiedler Sniep5.Fiedler.couple._proof_4
+Sniep5.Fiedler Sniep5.Fiedler.couple._proof_2
+Sniep5.Fiedler Sniep5.Fiedler.one_positive
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_7
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_6
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_5
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_4
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_13
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_12
+Sniep5.Fiedler Sniep5.Fiedler.factors
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_11
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_3
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_2
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_10
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_9
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_8
+Sniep5.Fiedler Sniep5.Fiedler.one_positive._proof_1
+Sniep5.Fiedler Sniep5.Fiedler.single
+Sniep5.Fiedler Sniep5.Fiedler.single._proof_5
+Sniep5.Fiedler Sniep5.Fiedler.single._proof_4
+Sniep5.Fiedler Sniep5.Fiedler.single._proof_3
+Sniep5.Fiedler Sniep5.Fiedler.single._proof_2
+Sniep5.Fiedler Sniep5.Fiedler.single._proof_6
+Sniep5.Fiedler Sniep5.Fiedler.single._proof_1
+Persistent.Outer _private.Persistent.Outer.0.Sniep5.spectrum_five
+Sniep5.Fiedler Sniep5.Fiedler.append
+Sniep5.Fiedler Sniep5.Fiedler.append._proof_2
+Sniep5.Fiedler Sniep5.Fiedler.append._proof_1
+Sniep5.Fiedler Sniep5.Fiedler.Block.realizes
+Sniep5.Fiedler Sniep5.Fiedler.four_roots
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_23
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_11
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_10
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_9
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_8
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_22
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_21
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_20
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_19
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_7
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_6
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_5
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_4
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_3
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_2
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_18
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_17
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_16
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_15
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_14
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_13
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_12
+Sniep5.Fiedler Sniep5.Fiedler.four_roots._proof_1
+Sniep5.SpectorZeroTrace Sniep5.spector_zero_trace_iff_proved
+Sniep5.SpectorZeroTrace _private.Sniep5.SpectorZeroTrace.0.Sniep5.realizable_three_positive
+Sniep5.SpectorZeroTrace _private.Sniep5.SpectorZeroTrace.0.Sniep5.bisymmetric5_charpoly
+Sniep5.SpectorZeroTrace _private.Sniep5.SpectorZeroTrace.0.Sniep5.bisymmetric5
+Sniep5.SpectorZeroTrace _private.Sniep5.SpectorZeroTrace.0.Sniep5.exists_center_weights
+Sniep5.SpectorZeroTrace _private.Sniep5.SpectorZeroTrace.0.Sniep5.realizable_of_third_nonpos
+Sniep5.SpectorZeroTrace _private.Sniep5.SpectorZeroTrace.0.Sniep5.trace_cube_nonneg
+Sniep5.SpectorZeroTrace _private.Sniep5.SpectorZeroTrace.0.Sniep5.trace_cube_eq
+Sniep5.McDonaldNeumann Sniep5.mcdonald_neumann_ineq_proved
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.mcdonald_neumann_positive
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.le_rayleigh
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.rayleigh_positive_part
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.two_coordinate_bound
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.dot_twoCoordinates
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.twoCoordinates
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.exists_pair_of_small_support
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.exists_pair_of_small_support._proof_1_1
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.exists_positive_small_support
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.exists_positive_small_support._proof_1_1
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.eigenvalues_le_of_rayleigh_le
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.eigenvalues_le_of_rayleigh_le._proof_1_1
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.mcdonald_neumann_ineq_proved._simp_1_1
+Sniep5.McDonaldNeumann _private.Sniep5.McDonaldNeumann.0.Sniep5.exists_ordered_spectrum
+Sniep5.Statement Sniep5.SpectorCondition
+Persistent.Screen Persistent.screen
+Sniep5.SecondOrderPositivity Sniep5.RealizableSpec5.trace_nonneg
+Persistent.Defs Persistent.criterion
+Persistent.Necessity Persistent.necessary
+Persistent.Necessity Persistent.normalized_necessary
+Persistent.Necessity Persistent.boundary_test
+Persistent.Eliminate Persistent.to_pair
+Persistent.Eliminate Persistent.eliminate
+Persistent.Inverse Persistent.Chart.ht'
+Persistent.Inverse Persistent.Chart.hn'
+Persistent.Inverse Persistent.Chart.eN
+Persistent.Inverse Persistent.Chart.hu
+Persistent.Inverse Persistent.Chart.ht
+Persistent.Inverse Persistent.Chart.hk
+Persistent.Inverse Persistent.Chart.hd
+Persistent.Inverse Persistent.Chart.hn
+Persistent.Inverse Persistent.Chart.ek
+Persistent.Inverse Persistent.Chart.eu
+Persistent.Inverse Persistent.Chart.eL
+Persistent.Inverse Persistent.Chart.ed
+Persistent.Inverse Persistent.Chart.eJ
+Persistent.Inverse Persistent.Chart.eK
+Persistent.Seed Persistent.Seed.hz
+Persistent.Seed Persistent.Seed
+Persistent.Seed Persistent.Seed.mk
+Persistent.Split Persistent.CycleData
+Persistent.Split Persistent.CycleData.mk
+Persistent.Forward Persistent.forward_chart
+Persistent.Seed Persistent.Seed.eP
+Persistent.Seed Persistent.Seed.eB
+Persistent.Seed Persistent.Seed.eA
+Persistent.Seed Persistent.Seed.eE
+Persistent.Seed Persistent.Seed.eC
+Persistent.Seed Persistent.Seed.ek
+Persistent.Seed Persistent.Seed.eD
+Persistent.Seed Persistent.Seed.eu
+Persistent.Split Persistent.CycleData.hd
+Persistent.Seed Persistent.Seed.ht'
+Persistent.Seed Persistent.Seed.ht
+Persistent.Seed Persistent.Seed.hk
+Persistent.Seed Persistent.Seed.hu
+Persistent.Seed Persistent.Seed.hpos
+Persistent.Split Persistent.CycleData.hp
+Persistent.Split Persistent.CycleData.po
+Persistent.Seed Persistent.Seed.toCycleData
+Persistent.Split Persistent.CycleData.pq
+Persistent.ReadCycle Persistent.read_cycle
+Persistent.Pentagon Persistent.Pentagon.hw
+Persistent.Pentagon Persistent.Pentagon
+Persistent.Pentagon Persistent.Pentagon.mk
+Persistent.Pentagon Sniep5.stdCycle5
+Persistent.Pentagon Sniep5.stdCycle5._proof_1
+Persistent.Sparse Persistent.Pentagon.rev0
+Persistent.Pentagon Persistent.Pentagon.hs
+Persistent.Sparse Persistent.reverse5._proof_3
+Persistent.Pentagon Persistent.Pentagon.hd
+Persistent.Sparse Persistent.reverseEdge
+Persistent.Sparse Persistent.reverse5
+Persistent.Sparse Persistent.reverse5._proof_2
+Persistent.Sparse Persistent.reverse5._proof_1
+Persistent.Seed Persistent.get_seed
+Persistent.Split Persistent.CycleData.pr
+Persistent.Comm Persistent.Comm.e2
+Persistent.Comm Persistent.Comm
+Persistent.Comm Persistent.Comm.mk
+Persistent.Comm Persistent.Comm.e1
+Persistent.Split Persistent.CycleData.he
+Persistent.Comm Persistent.Comm.hm
+Persistent.Split Persistent.CycleData.hc
+Persistent.Comm Persistent.Comm.hl
+Persistent.Split Persistent.CycleData.hb
+Persistent.Split Persistent.CycleData.ha
+Persistent.Comm Persistent.Comm.e4
+Persistent.Split Persistent.Remaining.toComm
+Persistent.Split Persistent.Remaining
+Persistent.Split Persistent.Remaining.mk
+Persistent.Comm Persistent.Comm.pos
+Persistent.Split Persistent.CycleData.hP
+Persistent.Split Persistent.Remaining.hpos
+Persistent.Split Persistent.Remaining.toCycleData
+Persistent.Split Persistent.get_k
+Persistent.Comm Persistent.Comm.e3
+Persistent.Split Persistent.Remaining.key
+Persistent.Pentagon Persistent.Boundary.hl
+Persistent.Pentagon Persistent.Boundary
+Persistent.Pentagon Persistent.Boundary.mk
+Persistent.Pentagon Persistent.Boundary.ho
+Persistent.Odd Persistent.reflection_needed
+Persistent.Odd _private.Persistent.Odd.0.Persistent.reflection_eval
+Persistent.Odd _private.Persistent.Odd.0.Persistent.evenEval._proof_1
+Persistent.Odd _private.Persistent.Odd.0.Persistent.evenEval
+Persistent.Odd _private.Persistent.Odd.0.Persistent.oddEval
+Persistent.Odd _private.Persistent.Odd.0.Persistent.cancel_odd_pair
+Persistent.Odd _private.Persistent.Odd.0.Persistent.recover_eq
+Persistent.Odd _private.Persistent.Odd.0.Persistent.root_assign
+Persistent.Odd _private.Persistent.Odd.0.Persistent.root_assign._simp_1_1
+Persistent.Odd _private.Persistent.Odd.0.Persistent.odd_roots
+Persistent.Odd _private.Persistent.Odd.0.Persistent.odd_roots.match_1_1
+Sniep5.OuterAndShift Sniep5.strict_low_trace_signs
+Persistent.Pentagon Persistent.Pentagon.rot
+Persistent.Pentagon Sniep5.stdCycle5_rotate
+Persistent.Pentagon _private.Persistent.Pentagon.0.Sniep5.stdCycle5_apply
+Persistent.Pentagon Sniep5.rotation5
+Persistent.Pentagon Sniep5.rotation5._proof_2
+Persistent.Pentagon Sniep5.rotation5._proof_1
+Persistent.ReadCycle Persistent.cycle_data
+Persistent.Split Persistent.split_cycle
+Persistent.Comm Persistent.Comm.e0
+Persistent.Split Persistent.CycleData.hq
+Persistent.Comm Persistent.normalize_comm
+Persistent.Comm Persistent.Raw.casesOn
+Persistent.Comm Persistent.Raw.mk
+Persistent.Comm Persistent.Raw
+Persistent.Comm Persistent.Raw.c1
+Persistent.Comm Persistent.Raw.c4
+Persistent.Comm Persistent.Raw.hi
+Persistent.Comm Persistent.Raw.hg
+Persistent.Comm Persistent.Raw.hf
+Persistent.Comm Persistent.raw
+Persistent.Pentagon Sniep5.cycle5_certificate_chords
+Persistent.Pentagon Sniep5.chordCycle5
+Persistent.Pentagon Persistent.chord_pos
+Persistent.Pentagon Persistent.two_off
+Persistent.Pentagon Persistent.Pentagon.nn
+Persistent.Pentagon Sniep5.stdCycle5_nonneg
+Persistent.Pentagon Sniep5.stdCycle5_isSymm
+Persistent.Pentagon Persistent.Boundary.blocked
+Sniep5.SecondOrderPositivity Sniep5.complementary_certificate
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.positive_of_jet
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.positive_of_jet._simp_1_1
+Persistent.Sparse Persistent.sparse
+Persistent.Sparse Persistent.triple
+Persistent.Sparse Persistent.Pentagon.rev
+Persistent.JetMatrix Persistent.forbid_three
+Persistent.EdgeBounds Persistent.other_bound
+Persistent.EdgeBounds Persistent.edge_bound
+Persistent.JetMatrix Persistent.jet_trace
+Persistent.Jet Persistent.Relations.e2
+Persistent.Jet Persistent.Relations
+Persistent.Jet Persistent.Relations.mk
+Persistent.Jet Persistent.Relations.e4
+Persistent.Jet Persistent.Relations.e3
+Persistent.Jet Persistent.Jet.et
+Persistent.Jet Persistent.Jet
+Persistent.Jet Persistent.Jet.mk
+Persistent.Jet Persistent.Jet.eg
+Persistent.Jet Persistent.Jet.eq
+Persistent.Jet Persistent.skew
+Persistent.Jet Persistent.jet_sign
+Persistent.Jet Persistent.Jet.casesOn
+Persistent.Jet Persistent.Relations.casesOn
+Persistent.JetMatrix Persistent.relations
+Persistent.JetMatrix Persistent.jet_zero
+Persistent.Jet Persistent.Jet.ez
+Persistent.Jet Persistent.skew_ok
+Sniep5.SecondOrderPositivity Sniep5.simultaneous_second
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.trace_double_commutator
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.trace_double_commutator._abel_1_1
+Persistent.EdgeBounds Persistent.adjacent_bound
+Persistent.Jet Persistent.choose_jet
+Persistent.Jet Persistent.Relations.e1
+Persistent.Jet Persistent.Relations.hF
+Persistent.Rotate Persistent.rotate_pair
+Sniep5.BranchCSufficiency Sniep5.cycle5.eq_1
+Persistent.Pentagon Persistent.Boundary.off
+Persistent.Rotate Persistent.rotate_eq
+Persistent.Rotate Persistent.angle
+Persistent.Rotate Persistent.equal_y
+Persistent.Sparse Persistent.separated
+Persistent.Sparse Persistent.sep_ordered
+Persistent.Sparse Persistent.Sparse
+Persistent.Flat Persistent.flat_impossible
+Persistent.Flat Persistent.flatSkew
+Persistent.Flat Persistent.equal_w
+Persistent.Jet Persistent.Relations.hB
+Persistent.Sparse _private.Persistent.Sparse.0.Persistent.masks
+Persistent.Pentagon Persistent.Boundary.pentagon
+Persistent.Pentagon Persistent.Boundary.real
+Persistent.Minimum Persistent.minimum_certificate
+Persistent.Minimum _private.Persistent.Minimum.0.Persistent.minimum_certificate._simp_1_2
+Sniep5.SecondOrderPositivity Sniep5.strictly_positive_interior
+Sniep5.SecondOrderPositivity _private.Sniep5.SecondOrderPositivity.0.Sniep5.strictly_positive_interior._simp_1_1
+Persistent.Defs Persistent.target
+Criterion and finite bounds audited. Run compare.sh separately.

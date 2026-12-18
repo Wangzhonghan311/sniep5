@@ -243,3 +243,12 @@ def run():
     subprocess.run(['node','exterior_exact.js'],check=True)
     subprocess.run([sys.executable,'source/hermite_fiber.py'],check=True)
 if __name__=='__main__':run()
+
+# The repository-level regression entry point also checks the new release.
+# The unmodified v2 driver lives in reproduction/common-shift/solver.
+if __name__ == '__main__':
+    from pathlib import Path
+    suite = Path(__file__).resolve().parents[1] / 'reproduction'
+    for test in ('paired', 'fixed', 'reference'):
+        print('Fixed-trace release checks', test, flush=True)
+        subprocess.run(['bash', 'reproduce.sh', test], cwd=suite, check=True)

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the fixed-trace preprint."
+type: software
+title: "SNIEP5 proof developments and exact solvers"
+authors:
+  - family-names: Wang
+    given-names: Zhonghan
+version: 3.0.0
+date-released: 2026-12-18
+license: Apache-2.0
+repository-code: "https://github.com/Wangzhonghan311/sniep5"
+preferred-citation:
+  type: generic
+  title: "A fixed-trace criterion for the symmetric nonnegative inverse eigenvalue problem of order five"
+  authors:
+    - family-names: Wang
+      given-names: Zhonghan
+  doi: "10.5281/zenodo.25387528"
+  year: 2026
+  version: 3.0.0
+  publisher:
+    name: Zenodo

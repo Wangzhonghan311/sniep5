@@ -1,0 +1,7 @@
+Git v2.0.0 abf426a757ac9c5b76e269ff63768b985b204bc5
+sniep5_reproducibility_and_lean4_v2.0.0.zip 00e0ca4c07bba28d62d40339670fc68b402f331d7c5da46d7172cb8eabe57330
+Passed 69 internal SHA-256 checks. 57 retained archive members match exactly.
+56 byte comparisons to Git v2.0.0 passed, including LICENSE.
+sniep5-fixed-trace-1.0.0-rc2.zip 9eb00009b0dd51f6779f980dd677e99343ab23a9bb9332d0fb91e62ccc7ab011
+Passed 136 internal SHA-256 checks. 119 retained archive members match exactly.
+All seven legacy files in fixed-trace/reference/old match common-shift/solver. Both Lean projects share toolchain and Lake manifest.

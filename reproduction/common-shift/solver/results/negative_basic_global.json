@@ -1,0 +1,12 @@
+{
+  "spectrum": [
+    "1",
+    "1",
+    "1",
+    "-1",
+    "-2"
+  ],
+  "scope": "SNIEP5 Theorem 1.1, rational eigenvalues",
+  "status": "UNSAT",
+  "branch": "necessary_conditions"
+}

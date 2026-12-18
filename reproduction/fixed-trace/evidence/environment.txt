@@ -1,0 +1,6 @@
+Python 3.12.16
+SymPy 1.14.0
+v26.13.0
+Tectonic 0.17.0
+Lean (version 4.37.0-rc2, arm64-apple-darwin24.6.0, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+4ff82958b7858075a295783dd7afde928a214438

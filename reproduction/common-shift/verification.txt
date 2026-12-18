@@ -1,0 +1,14 @@
+SNIEP5 | Verification of the anonymous manuscript and supplement
+
+Checks executed and passed after final edits:
+1. Symbolic & algebraic identity checks (`python3 -O verify_algebra.py`): 381/381 PASS.
+2. Exact exterior construction (`node solver/exterior_exact.js`): 12/12 PASS.
+3. Rational dispatcher & exact algebraic solver regression (`OMP_NUM_THREADS=1 python3 solver/regression.py`):
+   - Negative basic control, exterior, zero-trace, R boundary, Z shift, C positive, global negative: PASS.
+   - 2026 stress tests: Jin-Ke-Sui (200,100,99,-154,-155) UNSAT (R cells [7,9,7,9]), Petkov boundary (140,49,49,-100,-100) SAT R, Petkov interior (1000,350,350,-714,-714) SAT R, Petkov exterior (1000,350,350,-715,-715) & 10^21-scaled exterior UNSAT: PASS.
+   - Admissible delta=0 fiber at u=0 and u=1/100 (j=529/600), weak vs strict C control at u=0, j=19/2, Appendix A P1 and P2 certificates, Hermite-Tarski irrational fiber checks: PASS.
+4. Lean 4 + Mathlib (`v4.37.0-rc2`, Mathlib `4ff82958b7858075a295783dd7afde928a214438`, `bash check_lean4.sh`):
+   - `lake --wfail --log-level=warning build Sniep5 Audit`: 5713 jobs, 0 errors, 0 warnings.
+   - 28 Lean source files (12,131 lines), 0 sorry, 0 admit, 0 custom axioms, 0 compiler-trust escapes.
+   - Verification.lean (241 `#print axioms` checks) and Audit.lean (5 headline `#print axioms` checks): all depend strictly on {propext, Classical.choice, Quot.sound}.
+5. Tectonic PDF build (`tectonic manuscript.tex`, two passes): 28 pages, 0 errors, 0 warnings, 0 overfull/underfull hboxes.

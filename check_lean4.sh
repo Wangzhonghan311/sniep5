@@ -288,3 +288,17 @@ print(f"PASS: Audit.lean verified {len(seen)} headline theorems in {{propext, Cl
 PY
 
 echo "PASS: check_lean4.sh completed cleanly."
+
+echo "=== 6. Fixed-trace criterion (v3) ==="
+root="$PWD"
+(
+  cd reproduction/fixed-trace/formal
+  if [[ "${GITHUB_ACTIONS:-}" = true && ! -e .lake/packages ]]; then
+    cmp "$root/lake-manifest.json" lake-manifest.json
+    mkdir -p .lake
+    ln -s "$root/.lake/packages" .lake/packages
+  elif [[ ! -d .lake/packages/mathlib ]]; then
+    lake exe cache get
+  fi
+  bash check_lean4.sh
+)

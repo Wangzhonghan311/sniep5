@@ -1,0 +1,24 @@
+-- Root of the SNIEP₅ Lean library.
+import Sniep5.Basic
+import Sniep5.CoreIdentities
+import Sniep5.BranchCSufficiency
+import Sniep5.ProjectionMod7
+import Sniep5.HAndQ0Identities
+import Sniep5.OuterAndShift
+import Sniep5.BranchRSufficiency
+import Sniep5.BranchRCells
+import Sniep5.Q1Q2Reductions
+import Sniep5.SylvesterValuation
+import Sniep5.Spectrum
+import Sniep5.SecondOrderPositivity
+import Sniep5.HPatternExclusion
+import Sniep5.CycleNecessityQ0
+import Sniep5.CycleNecessity
+import Sniep5.McDonaldNeumann
+import Sniep5.Fiedler
+import Sniep5.SpectorZeroTrace
+import Sniep5.LoewyMcDonald
+import Sniep5.ClassicalAxioms
+import Sniep5.ProjectionBound
+import Sniep5.GlobalCriterion
+import Sniep5.Verification

@@ -1,0 +1,28 @@
+[0, [3, 3, -2, -2, -2], "UNSAT", "necessary_conditions", "UNSAT", "(1)"]
+[1, [1, 0, 0, 0, -1], "SAT", "zero_trace", "SAT", "(1)"]
+[2, [1000, 350, 350, -714, -714], "SAT", "R", "SAT", "(14)"]
+[3, [140, 49, 49, -100, -100], "SAT", "R", "SAT", "(14)"]
+[4, [100, 35, 34, -72, -72], "SAT", "R", "SAT", "(14)"]
+early delta fiber UNSAT_FIBER delta_gcd_hermite
+projection quotient144_plus_delta squarefree degree 129 seconds 1.178
+fiber SAT S1_exact_interval degree 108 seconds 1.49337
+[5, [1000, 363, 350, -680, -747], "SAT", "C", "SAT", "(19)"]
+early delta fiber UNSAT_FIBER delta_gcd_hermite
+projection quotient144_plus_delta squarefree degree 69 seconds 1.119
+fiber UNSAT_GUARD S1_exact_interval degree 13 seconds 0.21125
+fiber UNSAT_GUARD S1_exact_interval degree 13 seconds 0.15306
+[6, [1000, 350, 350, -715, -715], "UNSAT", "all_branches_rejected", "UNSAT", "(19)"]
+projection quotient144_plus_delta squarefree degree 124 seconds 0.993
+[7, [200, 100, 99, -154, -155], "UNSAT", "all_branches_rejected", "UNSAT", "(19)"]
+early delta fiber UNSAT_FIBER delta_gcd_hermite
+projection quotient144_plus_delta squarefree degree 69 seconds 1.045
+[8, [100, 36, 36, -72, -72], "UNSAT", "all_branches_rejected", "UNSAT", "(19)"]
+early delta fiber UNSAT_FIBER delta_gcd_hermite
+projection quotient144_plus_delta squarefree degree 129 seconds 1.466
+[9, [9544, 3809, 2920, -6816, -7250], "UNSAT", "all_branches_rejected", "UNSAT", "(19)"]
+early delta fiber UNSAT_FIBER delta_gcd_hermite
+projection quotient144_plus_delta squarefree degree 129 seconds 1.56
+fiber SAT S1_exact_interval degree 108 seconds 2.13038
+[10, [9545, 3808, 2920, -6816, -7250], "SAT", "C", "SAT", "(19)"]
+early delta fiber UNSAT_FIBER delta_gcd_hermite
+projection quotient144_plus_delta squarefree degree 129 seconds 3.678

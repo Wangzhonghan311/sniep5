@@ -1,0 +1,16 @@
+{
+  "challenge_module": "CheckChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Test5.criterion_iff",
+    "Test5.reflection16",
+    "Test5.pair45",
+    "Test5.sniep5"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

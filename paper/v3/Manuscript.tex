@@ -1,0 +1,729 @@
+\RequirePackage{fix-cm}
+\documentclass{interact}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zhonghan Wang},pdftitle={A fixed-trace criterion for the symmetric nonnegative inverse eigenvalue problem of order five}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\diag}{\operatorname{diag}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\fontdimen3\font=2.2pt}
+\widowpenalty=9000
+\clubpenalty=9000
+\setcounter{secnumdepth}{2}
+\hyphenation{Mc-Donald}
+
+\raggedbottom
+\begin{document}
+\articletype{Research Article}
+\title{A fixed-trace criterion for the symmetric nonnegative inverse eigenvalue problem of order five}
+\author{\name{Zhonghan Wang\thanks{CONTACT Zhonghan Wang. Email: wangzhonghan0311@gmail.com}}
+\affil{Independent Researcher}}
+\history{Manuscript prepared 18 December 2026}
+\maketitle
+\begin{abstract}
+We give a finite algebraic criterion for five real numbers, with arbitrary
+multiplicities, to be the spectrum of a symmetric entrywise nonnegative matrix.
+We fix the three smallest eigenvalues and the sum of the two largest.
+For realizable lists of trace $S$ with $0<S<\lambda_3$ we show that a realization at the smallest
+feasible Perron root can be chosen on a pentagon with at most two nonzero
+diagonal entries, in nonadjacent positions. This gives two tests. The first
+uses eight quadratics with at most sixteen distinct candidates in total.
+The second uses two polynomial equations with at most forty-five admissible
+pairs. To count pairs even when several have the same projection, we extract
+universal factors from a Sylvester determinant while retaining the required
+root multiplicities. The equivalence and both finite bounds have been
+formalized in Lean~4.
+\end{abstract}
+
+\begin{keywords}
+Inverse eigenvalue problem, symmetric nonnegative matrices, spectral perturbation, resultants, formal verification
+\end{keywords}
+\begin{amscode}
+15A29, 15B48, 15A18, 68V20
+\end{amscode}
+
+\section*{Introduction}
+How much can the largest eigenvalue of a symmetric nonnegative matrix
+decrease if the second largest increases by the same amount?
+Consider the two lists
+\[
+ (r,13353-r,2920,-6816,-7250),\qquad
+ r\in\{9544.8665,9544.8666\}.
+\]
+Both have the same positive trace. Both satisfy the three necessary
+inequalities in \eqref{screen}. Yet only the second list has a symmetric
+entrywise nonnegative realization. Section~\ref{sec:computations} reports the
+outcome of our algebraic tests for these exact decimal inputs.
+
+The symmetric nonnegative inverse eigenvalue problem asks which real
+lists occur as spectra of such matrices. Symmetry matters even for real
+spectra \cite{JLL}. In order five, the inequality of McDonald and Neumann
+\cite{MN} and the constructions of Fiedler \cite{Fiedler} settle the case
+where the third eigenvalue does not exceed the trace. Spector \cite{Spec}
+characterized the trace-zero case. Loewy and Spector \cite{LS,LS21}
+studied necessary conditions in order five. In particular, when the trace
+is at least half the Perron root, the third eigenvalue cannot exceed the
+trace \cite{LS}. This leaves the regime of small positive trace. Recent results
+there include an exclusion region due to Jin, Ke and Sui \cite{JKS} and
+a criterion for two repeated pairs due to Petkov \cite{Petkov}.
+
+\paragraph*{Choosing a boundary.}
+Alternating projections can help locate a realizing matrix \cite{Orsi}.
+A decision procedure must also certify infeasibility. Clark \cite{Clark}
+studied feasibility regions through polynomial inequalities and
+computational tests, including in order five. The extremal approach
+\cite{Laffey,LM} seeks a boundary realization whose zero pattern
+restricts its possible entries. The earlier common-shift criterion
+\cite{baseline} subtracts the same number from all five eigenvalues
+until it reaches a boundary spectrum. Its trace may fall to zero.
+
+Here we keep the three smallest eigenvalues and the sum of the two largest
+fixed. We minimize the Perron root on this segment. The trace at the
+minimum is the original trace, so a positive trace remains positive.
+To return to the given spectrum we increase the Perron root at the
+expense of the second eigenvalue. This direction of perturbation also
+appears in the work of \v{S}migoc \cite{Guo}. We prove the required
+order-five result directly. The commuting matrices used to justify the
+return step also constrain the support at the minimum.
+
+\paragraph*{Counting the candidates.}
+Building on the support analysis of Loewy and \mbox{McDonald}~\cite{LM}, we
+show that a complementary commuting matrix is connected and exclude
+a path by compression. A second variation and a paired rotation reduce
+the diagonal of a realization on the resulting pentagon. In the presence
+of a reflection the matrix splits into two blocks. The second test uses
+the product of the two moving eigenvalues as one of its two coordinates.
+
+Eliminating one coordinate may send several admissible pairs to the
+same root. Merely counting distinct projected roots would miss these
+collisions. We insert evaluation columns in a Sylvester determinant
+to retain one order of vanishing for each admissible pair, even over
+zeros of the universal factors removed from the determinant. This step
+gives the bound of 45 in Theorem~\ref{main}.
+
+\section{Statement and first tests}
+Write the five real numbers in decreasing order, with ties allowed, as
+$\lambda=(r,a,b,-c,-d)$ and put $S=r+a+b-c-d$. Realizability means equality of
+the full characteristic polynomial with $\prod_i(x-\lambda_i)$ for a real symmetric
+entrywise nonnegative matrix.
+\begin{theorem}\label{main}
+Reject unless
+\begin{equation}\label{screen}
+ r\ge d,\qquad S\ge0,\qquad a-d\le S .
+\end{equation}
+Then accept if $b\le S$. For $b>S=0$, accept exactly when
+$\sum_i\lambda_i^3\ge0$. For $b>S>0$ divide all entries by $S$,
+reusing the letters for the normalized values. Accept exactly when the reflection
+test \eqref{refl} or the pair test \eqref{pair} succeeds.
+There are at most 16 distinct reflection candidates and at most 45 admissible
+pairs in the second test.
+\end{theorem}
+Table~\ref{tab:bounds} compares the two eliminations. The degrees refer
+to the eliminated variable, and each bound counts distinct admissible
+pairs in its own parametrization.
+\begin{table}[ht]
+\centering
+\caption{Elimination in the two pair tests.}\label{tab:bounds}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Degrees & Sylvester order & Pair bound\\
+\midrule
+Common shift \cite{baseline} & $11,20$ & 31 & 144\\
+Fixed trace & $7,4$ & 11 & 45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The common-shift reflection test partitions each assignment into at most
+43 sign-invariant cells. The present reflection test counts distinct
+roots across all assignments. The bounds give no running-time ratio.
+
+\subsection*{Elementary reductions}
+The first two inequalities in \eqref{screen} follow from Perron--Frobenius and the trace.
+For the McDonald--Neumann inequality \cite{MN}, perturb by a small positive
+multiple of the all-ones matrix. For the positive matrix, a second eigenvector
+has both signs. Choose its sign so its positive support has size one or two.
+There the principal block times the positive part dominates $a$ times that part,
+so its largest eigenvalue is at least $a$. For size two the other root is at
+least $-d$ by interlacing. For size one use $S\ge a$ if $d\ge0$.
+If $d<0$ all roots are positive and the inequality is immediate.
+Pass to the limit by continuity.
+
+To couple two realizations as in Fiedler's construction \cite{Fiedler}, take top roots $p,q$ and unit nonnegative Perron
+vectors $u,v$. Insert the off-diagonal blocks $tuv^T,tvu^T$. Only the two
+selected eigenvectors interact. If $p+q=r+a$ and $a\le p,q\le r$,
+$t=\sqrt{(r-p)(r-q)}$ gives the roots $r,a$.
+For one positive root start with the total sum and attach zeros, replacing
+$p,0$ by $p+x,-x$ for each required negative root. For two nonnegative roots
+and two groups of negative magnitudes totaling $B,C$, this construction applies
+if $r\ge\max(B,C)$ and $r+a\ge B+C$. Indeed
+$\max(a,B)+\max(a,C)\le r+a$, so choose $p,q$ above these lower bounds.
+For $b\le0\le a$ take $B=-b+c,C=d$ using \eqref{screen}.
+For $0<b\le S$ split off $b$ and apply the construction to the four remaining
+roots with the negatives separated, or pair the only negative with $r$.
+Nonnegative lists are diagonal.
+
+In the remaining region
+\begin{equation}\label{hard}
+ r\ge d\ge c>a\ge b>S\ge0
+\end{equation}
+since $c+d>r+a$. Every realization is irreducible. Both negative roots must
+belong to the Perron block, and removing any other positive root makes its trace
+negative. The off-diagonal graph has minimum degree two. Otherwise deleting
+a vertex leaves a singleton and a triple. The second root of a nonnegative
+symmetric triple is bounded by its trace by Perron--Frobenius, contradicting
+interlacing. Three independent vertices are impossible by the same argument
+on their principal submatrix.
+
+\section{The trace-preserving segment}
+Assume $S>0$. Put $U=r+a$ and consider
+\[
+ (R,U-R,b,-c,-d),\qquad d\le R\le r .
+\]
+Throughout, $U-d=c+S-b<c$ and \eqref{hard} persists. The feasible values of $R$ form a
+closed set by compactness of the orthogonal group. If nonempty take its minimum,
+with realization $M$. No positive conjugate exists. A positive realization has
+$R>d$ and one could move a little to the left in a fixed orthonormal eigenbasis.
+Write $v>0$ for the unit Perron vector.
+There is a certificate
+\begin{equation}\label{cert}
+ X=X^T\ge0,\quad MX=XM,\quad M_{ij}X_{ij}=0,\quad Xv=v .
+\end{equation}
+Indeed restrict $[K,M]=KM-MK$ for skew $K$ to upper triangular zero
+positions of $M$. Its image misses the open positive orthant, since otherwise
+conjugation by $\exp(tK)$ gives positivity. Separation gives a nonzero
+nonnegative functional annihilating the image. Represent it by a symmetric matrix
+supported on the zeros, halving off-diagonal coefficients. The trace pairing
+with every skew matrix then forces commutation. Simplicity of $R$ gives
+$Xv=(v^TXv)v$, so rescale.
+
+\begin{lemma}
+For every realization on this segment every certificate is connected.
+Every feasible point can be raised to $r$.
+\end{lemma}
+\begin{proof}
+The graph of $X$ has maximum degree two and no triangle. Write $T=S$ and
+$a'=U-R$. The restrictions of $v$ to connected components, normalized and
+extended by zero, form an orthonormal basis for $V=\ker(X-I)$ by block
+Perron--Frobenius. Both $V$ and its orthogonal complement are invariant under $M$.
+Each $M[C]$ commutes with $X[C]$, so the restricted vector gives its Perron
+root $h_C$. The compression to the orthogonal complement inside $C$ removes this
+one root. A singleton has $M_{ii}=0$. A pair has $M[C]=pI$. On a triple the
+middle vertex of the path is isolated in $M[C]$, so its diagonal equals $h_C$.
+
+For $4+1$ the other root on $V$ is $h_C-R<0$ by irreducibility.
+The four-block thus has roots $h_C,a',b,-k$ with $k\le h_C$, contradicting
+its trace bound. For $3+2$ the two $h_C$ sum to at most $T$, so again the
+other root on $V$ is negative. The two roots $a',b>T$ on $V^\perp$ contradict
+interlacing with its two-dimensional compression on the triple. For $3+1+1$
+or $2+1+1+1$ all roots on $V^\perp$ have magnitude at most $T$, impossible.
+For $2+2+1$ their sum lies in $[0,T]$, whereas no two of $a',b,-c,-d$
+have such a sum. Five singletons imply $T=0$.
+
+For a unit second eigenvector $w\perp v$, every certificate gives
+$\tr X(vv^T-ww^T)=1-w^TXw>0$ by connectivity. Thus some skew $K$ makes
+$vv^T-ww^T+[K,M]$ positive on every zero. Otherwise affine separation as above
+gives a certificate with nonpositive pairing. Conjugate $M+t(vv^T-ww^T)$ by
+$\exp(tK)$ for small positive $t$. This increases $R$, even for $a'=b$.
+The maximum feasible point must therefore be $r$.
+\end{proof}
+
+\section{Excluding a path}
+At the minimum the graph of $X$ is a cycle or a path. In path order the internal
+vertices force five positive edges of $M$. Commutation at $12,45$ forces
+$M_{22},M_{44}>0$, and at $13,35$ gives $X_{11}>X_{33}$ and $X_{55}>X_{33}$.
+Consequently
+\[
+ M=\begin{pmatrix}0&0&a&b&h\\0&p&0&c&d\\a&0&f&0&e\\b&c&0&q&0\\h&d&e&0&0\end{pmatrix},
+\quad X=\begin{pmatrix}l&x&0&0&0\\x&0&y&0&0\\0&y&m&z&0\\0&0&z&0&w\\0&0&0&w&n\end{pmatrix}.
+\]
+Letters here are local. All displayed variables are positive except $f,h,m\ge0$.
+Reverse if necessary so $\delta=q-p\ge0$. Put $T=p+q+f$,
+$u=a^2/p,v=e^2/q,P=u+f-p,Q=v+f-q,H=aeh$.
+Commutation gives
+\[
+ \begin{gathered}x=ay/p,\ w=ez/q,\ cz=Py,\ cy=Qz,\ bx=dw,\\
+ l=m+bz/a,\ n=m+dy/e,\ bw-dx=h(l-n).\end{gathered}
+\]
+Thus $P,Q>0$, $c^2=PQ$ and
+\[
+ ae(b^2-d^2)=h(qb^2-pd^2),\qquad qb^2/(pd^2)=vP/(uQ).
+\]
+At $14,25$, $az+hw=cx+bl$ and $ey+hx=cw+dn$. Dropping terms in $m$
+gives $qb^2\le qu(p-Q)+H$ and $pd^2\le pv(q-P)+H$, hence
+\[
+ L=T(a^2+e^2)+2H\ge qb^2+pd^2+p^2u+q^2v
+\]
+with additional slack at least $quQ+pvP+f(pu+qv)$.
+It suffices to find positive $s,t$ with
+\[
+ (ebt+ads)^2\le L D(s,t),\qquad D(s,t)=(q+f)s^2+(p+f)t^2+2cst .
+\]
+Indeed $TI-M$ is then nonnegative on the span of
+$e\mathbf e_1-a\mathbf e_5,s\mathbf e_2-t\mathbf e_4,\mathbf e_3$,
+contradicting $\lambda_3>T$. Cauchy's inequality bounds the square by
+$(qb^2+\beta d^2)(vt^2+a^2s^2/\beta)$ for $\beta>0$.
+For $\beta=p$ the excess of $D$ over the second factor at $(y,z)$ and $(z,y)$
+is respectively
+\[
+ 2f(y^2+z^2)+\delta(y^2-z^2),\qquad
+ 2f(y^2+z^2)+(u-v)(y^2-z^2).
+\]
+It remains to treat $\delta>2f,z>y,u>v$.
+Now $vP-uQ=u(q-f)-v(p-f)>0$, so $qb^2>pd^2$ and
+$h=ae(b^2-d^2)/(qb^2-pd^2)<ae/q$.
+Thus $H<puv$ and $pd^2<pv(p+q-f)$.
+On vertices $3,4,5$ the isolated $q<T$ and the block with diagonal $f,0$
+and edge $e$ force $e^2>T(p+q)$ by interlacing. Consequently
+\[
+ Q>T(p+q)/q+f-q=2p+p^2/q+f(2+p/q)>p .
+\]
+Set $W=Q+\delta$, $\beta=pW/Q$, $s=1,t=c/W$. Then
+$(\beta-p)d^2<\delta(p+q)v<q^2v$ and
+\[
+ D(1,t)-vt^2-a^2/\beta
+ =\frac{(\delta+2f)Q+(q+f)\delta}{W}+2ft^2>0.
+\]
+This proves the compression bound, including $h=0$. The two graphs must
+therefore be complementary pentagons.
+
+\section{Sparsifying the diagonal}
+Let $M$ realize the minimum. If a skew $K$ gives $P=[K,M]$ zero on all zeros
+of $M$ and
+\begin{equation}\label{second}
+ -\tr([K,X]P)>0
+\end{equation}
+for every nonzero complementary commuting symmetric nonnegative $X$, affine
+separation yields a skew $J$ making $[J,M]+[K,P]$ positive there.
+Indeed a separating certificate would pair nonpositively with $[K,P]$,
+contrary to cyclicity of trace. Conjugating by $\exp(tK+t^2J/2)$ now gives
+a positive realization by Taylor expansion.
+
+In cyclic order starting at zero, suppose $M-\mu I\ge0$ for $\mu\ge0$,
+with diagonal $(a,b,c,0,e)$, edges $(x,y,w,v,z)$, $a>0$, and
+$c\le\max(a,e)$. Assume the original first three diagonals are positive.
+Only the homogeneous conditions on $X$ in \eqref{cert} are needed from here on.
+Since $02$ is an edge of the complementary pentagon, $X_{02}>0$.
+We replace the normalization $Xv=v$ by $X_{02}=1$, rescaling each
+certificate by a positive factor. Write $A=X_{03},B=X_{13},C=X_{14}$.
+The first three diagonal entries of $X$ vanish. With $T'=T-5\mu$,
+interlacing on $013,124$ gives
+$x^2>(T'-a)(T'-b)\ge ab$ and $y^2>(T'-b)(T'-c)\ge c^2$,
+since $\lambda_3-\mu>T'$ and $T'-c\ge c$.
+Commutation gives $Bw=x,Cz=y,w=aA+Bx,Cv=Ax+Bb$, so $B<1$.
+Set
+\[
+ g=a/x,\quad t=gv/z,\quad q=(x^2-ab)/(xw)\in(0,B].
+\]
+Use the same skew matrix for every certificate, with upper entries
+$K_{01}=-t,K_{03}=1,K_{12}=q,K_{13}=-g$ and all others zero.
+Direct multiplication gives zeros of $P$ at $33,44,03,13,14,24$,
+and $\tr(XP)=0$ gives $P_{02}=0$. On the first three diagonals and
+five cyclic edges the two matrices have entries
+\[
+\begin{array}{c|c|c}
+ &\text{diagonals}&\text{edges}\\\hline
+ P&-2tx,2tx+2qy,-2qy&(a-b)t,(c-b)q-gw,gy,-z,v\\
+ {[K,X]}&2A,-2Bg,0&-Ag+B+q,t,-Bq-1,Cg,-Ct .
+\end{array}
+\]
+Thus
+\begin{align*}
+ -\tfrac12\tr([K,X]P)
+ &=t\{A[3x+(2a-b)g]+2(a+b)B+(2b-a-c)q\}+gy(3Bq+2)\\
+ &\ge t[2Cv+2y^2/(Cv)-cq]>0 .
+\end{align*}
+Here $bg<x$, $2aB+(2b-a)q\ge0$, and $y>c$. This excludes the pattern.
+
+For diagonal $(a,b,0,d,0)$ after subtraction, with $a,b>0$,
+commutation gives $Cz=y,Cy=z$, hence $y=z$, even when $X_{22}>0$.
+In order $(0,1),(4,2),(3)$ the connecting block is $yI_2$.
+Rotate both pairs simultaneously by the same planar rotation, decreasing the
+first diagonal.
+More precisely, for left rotation with first row $(\cos\theta,-\sin\theta)$
+the derivative is minus twice that edge. The edge stays positive and bounded
+away from zero while both diagonals are nonnegative since $ab-x^2<0$
+by interlacing. Thus the first diagonal reaches zero. Neither connection to
+the singleton can vanish first, since adding back $\mu I$ would give a
+nonnegative realization with a vertex of degree one.
+
+If a diagonal is zero take $\mu=0$. Four positives or three consecutive
+positives fit the excluded pattern by reversal, and any remaining adjacent pair
+can be rotated away. If all are positive fix their minimum $\mu$ and maximize
+the number equal to $\mu$ among realizations bounded below on the diagonal
+by $\mu$. Apply the same argument after subtraction. Even one remaining positive
+or two separated positives fit the excluded pattern by putting the larger at zero.
+If all entries on the shifted diagonal vanish, all certificate diagonals vanish.
+Applying the two equalities for $C$ cyclically gives equal edge weights,
+and commutation gives equal certificate weights. Scale both sets of weights
+to one. Taking upper entries $K_{03}=K_{12}=K_{24}=1,K_{01}=-1$
+and zeros elsewhere gives $P$ with diagonal $(-2,4,-2,0,0)$, cyclic
+edges $(0,0,1,-2,1)$ and zero chords. The left side of \eqref{second}
+equals 16, a contradiction.
+
+\section{Zero trace}
+For \eqref{hard} put $R_0=r-S=c+d-a-b$. If $R_0\ge d$, put
+$M_3=(R_0^3+a^3+b^3-c^3-d^3)/3$. Its nonnegativity is necessary for
+the modified list by the trace of the cube. If it holds, set
+\[
+ V=(R_0+a)c-R_0a-bd,\quad w=R_0ac/V,\quad z=M_3/V,\quad y=\sqrt{bd+zw}.
+\]
+Indeed $V(d-b)=R_0ac+M_3>0$, so $w+z=d-b$.
+Connect a singleton to both members of the first pair with weight $\sqrt{V/2}$.
+Use pair edges $z,w$, interpair block $yI_2$, and all other entries zero.
+Odd and even blocks are
+\[
+ \begin{pmatrix}-z&y\\y&-w\end{pmatrix},\qquad
+ \begin{pmatrix}0&\sqrt V&0\\\sqrt V&z&y\\0&y&w\end{pmatrix}.
+\]
+The first has roots $b,-d$, the second has trace $R_0+a-c$, second coefficient
+$-V-bd$ and determinant $-R_0ac$, hence roots $R_0,a,-c$.
+Adding $Svv^T$ along a unit nonnegative Perron vector recovers the original
+list. This is an optional shortcut when $S>0$.
+
+\section{Normalized cycles}
+Normalize to $S=1$. Put $U=r+a$, $V=U-1=c+d-b$, $Q=cd-b(c+d)$,
+$C_0=bcd$. The product $H=R(U-R)$ decreases on $[d,r]$ since $U<2d$.
+Write the characteristic polynomial as
+$x^5-x^4-Kx^3+Jx^2+Lx-N$, with
+\begin{equation}\label{coeff}
+ K=UV-Q-H,\quad J=VH-UQ-C_0,\quad L=UC_0+QH,\quad N=C_0H .
+\end{equation}
+At the minimum take the cycle just proved to exist. Its diagonal is
+$(p,0,q,0,0)$ with $p\ge q\ge0,p+q=1$.
+Write $A,B,C,D,E$ for the cyclic squared edges $e_i=w_i^2$ and
+$\Pi=\prod w_i$. The matching terms and the two oriented cycles give
+\begin{align}
+ K&=A+B+C+D+E-pq,&J&=qA+pB+pC+qE+D,\nonumber\\
+ L&=AC+BE+CE+D(A+B-pq),&N&=D(qA+pB)+2\Pi .\label{match}
+\end{align}
+Write $d_i=M_{ii},\ell_i=X_{ii},X_{i,i+2}=\omega_i w_i w_{i+1}$,
+with indices modulo five. Here we rescale $X$ by a positive factor so that
+$\omega_0=1$. On chords and edges commutation reads
+\[
+ (d_i-d_{i+2})\omega_i e_i e_{i+1}=\Pi(\omega_{i-2}-\omega_{i+2}),
+ \quad \ell_{i+1}-\ell_i=\omega_i e_{i+1}-\omega_{i-1}e_{i-1}.
+\]
+Hence $\omega_1=\omega_2=l$, $\omega_3=\omega_4=m$, and
+\begin{align}
+ (p-q)AB&=\Pi(m-l),&pmDE&=\Pi(1-l),&qlCD&=\Pi(1-m),\nonumber\\
+ (1-l)(D-B)&=(1-m)(D-A).&&&&\label{comm}
+\end{align}
+For $q=0$, $m=1,l<1,D=B$. The first two equations give $E=A$,
+so there is reflection at zero.
+For $q>0$ we have $l,m<1$, $\ell_0=\ell_2=0$ and
+\[
+ \eta=\ell_1=B-mE=A-lC,\qquad \ell_3=l(D-B),\quad \ell_4=m(D-A).
+\]
+Thus $D\ge A,B$. If $A=B<D$ then $m=l$.
+If $A=B=D$, substitution gives $(m-l)\eta=0$.
+For $A=B,m=l$ we have $C=E,p=q$, giving reflection at vertex one.
+
+\subsection{Reflection}
+Choose $(f,j)=(1,0)$ or $(0,1/2)$. The axis vertex has diagonal $f$,
+its neighbors $j$, and the last two zero. Edges are $x,y,v,y,x$.
+The even and odd blocks are
+\[
+ \begin{pmatrix}f&\sqrt2x&0\\\sqrt2x&j&y\\0&y&v\end{pmatrix},\qquad
+ \begin{pmatrix}j&y\\y&-v\end{pmatrix}.
+\]
+The Perron vector is even and the odd determinant is negative. Permute
+$(U-R,b)$ into $(s,s')$ and $(c,d)$ into $(t,t')$. Set
+$v=t-s+j$, $Y_0=st-jv$, $X_0=f(j+v)+jv-Y_0-Rs'+(R+s')t'$.
+The test is existence of
+\begin{equation}\label{refl}
+ R\in[d,r],\qquad f(jv-Y_0)-vX_0+Rs't'=0 .
+\end{equation}
+Here $v>0$, $Y_0=(s-j)(t+j)>0$ and at a root
+$vX_0=Rs't'-fst>0$ since $R\ge t,t'>s,s'>1$.
+Traces, second coefficients and determinants now give exactly the required
+roots with $2x^2=X_0,y^2=Y_0$. For $s=U-R$ the quadratic coefficient is
+$-U$, and for $s=b$ it is $-(U-1+j)$. Both are nonzero, proving the count.
+
+\subsection{The pair parametrization and its overlap with reflection}
+For necessity, consider a cycle outside the reflection cases above.
+Set $n=pq$. For $A\ne B$, \eqref{comm} forces $D>A,B$.
+Let $\rho=(1-l)/(D-A)=(1-m)/(D-B)>0$. Then
+\[
+ p=\frac{\rho\Pi(D-A)}{D(B-\eta)},\quad
+ q=\frac{\rho\Pi(D-B)}{D(A-\eta)} .
+\]
+Substitution into the first equation in \eqref{comm} and cancellation of $A-B$
+give $D[AB+(A-\eta)(B-\eta)]=AB(A+B-\eta)$.
+With $k=2AB/(A+B-\eta)$ this says $D=AB/(k-\eta)$.
+Since $A(B-A+\eta)=(A+B-\eta)(k-A)$, substituting $D$ above shows
+$p,q$ proportional to $k-A,k-B$ with the same positive multiplier.
+Write $A=k(1-\tau p)$, $B=k(1-\tau q)$.
+Then $u=1-\tau+2n\tau^2$, $h=1-\tau+n\tau^2$ give
+$\eta=k(1-u)$, $AB=k^2h$, $D=kh/u$ and $u>\tau p$ from $A>\eta$.
+Positivity gives $\tau<1/p$. The identity
+$(1-\tau)(1-\tau p)=u-\tau p+p\tau^2(1-2q)>0$ now gives $\tau<1$.
+Use $(u-\tau p)(u-\tau q)=(2u-1)h$ to get $2u>1$.
+For $A=B=D,\eta=0$ take $k=A,\tau=0$ directly.
+
+With $g=\Pi/(AB)$, $z=g+\tau n/u$, equations \eqref{comm} give
+$l=(z-p)/g,m=(z-q)/g$ and
+$C=kg(u-\tau p)/(z-p), E=kg(u-\tau q)/(z-q)$.
+Hence $z>p$, and $g^2=CE/(ku)$ yields
+\begin{align}
+ D&=(z^2-z+n)/(2u-1),& k&=uD/h,\nonumber\\
+ C&=(uz-\tau n)(z-q)/(u-\tau q),&
+ E&=(uz-\tau n)(z-p)/(u-\tau p).\label{chart}
+\end{align}
+Conversely, for $0<n\le1/4$, $0\le\tau<1$, $2u>1$, $z>p$,
+choose $p,q=(1\pm\sqrt{1-4n})/2$. Since $u>1/2>\tau q$, the product
+identity gives $u>\tau p$, hence $uz>\tau n$. All edges are positive.
+
+\section{Elimination}
+Substituting \eqref{chart} into \eqref{match} gives
+\begin{align}
+ K&=2z^2-z+3D-n,\qquad J=z^2-2nz+2D,\nonumber\\
+ L&=2uD(2D+z^2)-2nD-(2u-1)Dk,\nonumber\\
+ N&=8D^2nu+[D+2uDz-4n(u+1)D]k.\label{inv}
+\end{align}
+For a direct check use $r'=uz-\tau n$, $\Delta=(2u-1)h$.
+Then $C+E=r'[(2u-\tau)z-u+2\tau n]/\Delta$ and
+$pC+qE=r'[(u-\tau(1-2n))z-2un+\tau n]/\Delta$.
+In $L$ replace $CE$ by $k(r')^2/u$ and in $N$ use
+$\Pi=ABr'/u$. Reduce using $2n\tau^2=u-1+\tau$ and
+$\tau k=(u+1)k-2uD$.
+
+Use \eqref{coeff} and variables $z,H$. Define
+\begin{align*}
+ s&=6z-2,&D_0&=-4z^3+3z^2+2Kz-J,\\
+ n_0&=-z^2+2z+2K-3J,& B_0&=s(z^2-z)+n_0,\\
+ W_0&=(D_0+B_0)/2,& Z_0&=2W_0(2D_0+sz^2)-2n_0D_0-Ls^2,\\
+ Y_0&=(W_0+D_0)Z_0-2W_0D_0B_0 .
+\end{align*}
+\begin{align*}
+ F&=n_0Y_0^2-sW_0D_0Z_0(Z_0-D_0B_0),\\
+ G&=Ns^3B_0-8D_0n_0W_0B_0-(D_0s+2W_0zs-4n_0(W_0+D_0))Z_0 .
+\end{align*}
+The second test asks whether
+\begin{equation}\label{pair}
+\begin{gathered}
+ z>1/2,\qquad ra\le H\le d(U-d),\qquad F=G=0,\\
+ D_0,B_0,Z_0>0,\qquad 0<4n_0\le s,\qquad 0\le Y_0<D_0Z_0 .
+\end{gathered}
+\end{equation}
+Indeed the first two equations of \eqref{inv} give $D=D_0/s,n=n_0/s$.
+Then $(2u-1)D=B_0/s$, $u=W_0/D_0$ and the third equation gives
+$k=Z_0/(sB_0)$. Set $\tau=Y_0/(D_0Z_0)$.
+This is equivalent to $k(1+u-\tau)=2uD$.
+Now $F=0$ gives $n\tau^2=u(1-D/k)$, hence
+$u=1-\tau+2n\tau^2$ and $k=uD/h$. The last equation is precisely
+$G=0$ after clearing denominators. All these steps reverse under the guards.
+Since $z>1/2$, positivity of $z^2-z+n$ is equivalent to $z>p$.
+Thus the reconstructed cycle has the required polynomial and the segment
+lemma returns the original spectrum. This proves both directions of the
+decision rule, including ties.
+
+The two tests can both succeed. If a pair in \eqref{pair} satisfies $4n_0=s$,
+then $pq=1/4$, so $p=q=1/2$, $A=B$ and $C=E$. The reconstructed cycle
+is symmetric about vertex one, so the spectrum also passes \eqref{refl}.
+
+\section{Degree and removal of universal factors}
+Let $\mathcal R=\Res_H(F,G)$, with rows the descending shifts of $F$ by
+$3,2,1,0$ and of $G$ by $6,\ldots,0$, columns in descending degree.
+The degrees in $H$ are generically seven and four. We keep the same matrix
+size under specialization. Put
+$f_\epsilon(x)=\epsilon^{20}F(1/\epsilon,x/\epsilon^2)$ and
+$g_\epsilon(x)=\epsilon^{11}G(1/\epsilon,x/\epsilon^2)$.
+After multiplying $s,D_0,n_0,B_0,W_0,Z_0,Y_0$ respectively by powers
+$1,3,2,3,3,6,9$ of $\epsilon$ write bars for the resulting polynomials.
+Scaling the determinant gives
+$\Res_x(f_\epsilon,g_\epsilon)=\epsilon^{101}\mathcal R(1/\epsilon)$.
+Put $b_*=3U-1$ and $q_2(x)=2x^2+5x+5$. Direct substitution gives
+\[
+ f_0=-144(x-1)^2q_2(x)^2(b_*x+1),\quad
+ g_0=48(x-1)[(b_*x+1)q_2+(x-1)(2x+1)] .
+\]
+The only common root is one, as $U>2$.
+At $(x,\epsilon)=(1,0)$ the $x,\epsilon$ derivatives of $g$ are
+$1728U,864U(U+4)$. Thus its simple root continues to
+$x=1-(U+4)\epsilon/2+O(\epsilon^2)$.
+The corresponding derivative pairs for $\bar W,\bar Z,\bar Y$ are
+$(-1,-2(U+1)),(12,-12(U-2)),(-144,-72(U+4))$, with all values zero.
+Along this branch $\bar W,\bar Z$ have linear terms
+$-3U\epsilon/2,-18U\epsilon$ and $\bar Y=O(\epsilon^2)$.
+Since $\bar D,\bar B,\bar s$ tend to $-6,6,6$,
+\[
+ f_\epsilon=\bar n\bar Y^2-\epsilon\bar s\bar W\bar D\bar Z
+ (\bar Z-\bar D\bar B)=34992U^2\epsilon^3+O(\epsilon^4).
+\]
+This reasoning needs only polynomial arithmetic. Start at the indicated
+linear approximation $a$. Write $g_\epsilon(x)=(x-a)A(x)+\epsilon^2r$.
+Since $A(a)$ is nonzero at zero, choose a polynomial $v$ with
+$vA(a)\equiv1\pmod{\epsilon^2}$. At $b=a-\epsilon^2vr$ we have
+$g_\epsilon(b)\equiv0\pmod{\epsilon^4}$ with the same displayed term of $f$.
+Modulo $\epsilon^4$, replace $g$ by $(x-b)$ times its monic-division
+quotient. At zero this cubic quotient is coprime to $f_0$ since neither
+$1$ nor $-1/2$ annihilates $q_2(x)(b_*x+1)$.
+Multiplicativity of the resultant gives order exactly three at zero
+and hence degree 98.
+
+\subsection{Changing the fiber coordinate}
+Write $A_*=2z+U-1,\alpha=A_*/b_*$. Replace $H$ by
+\[
+ H=(-z^2+2z+2U(U-1)+(3U-2)Q+3C_0-sn)/b_* .
+\]
+This affine map is invertible for $z>1/2$. In this section use local letters
+\begin{align*}
+ D&=(K-2z^2+z+n)/3,\quad B=z^2-z+n,\quad W=(D+B)/2,\\
+ Z&=2W(2D+z^2)-2nD-L,\qquad Y=(W+D)Z-2WDB,\\
+ f&=nY^2-WDZ(Z-DB),\quad
+ g=NB-8DnWB-(D+2Wz-4n(W+D))Z .
+\end{align*}
+Then $D_0=sD,n_0=sn,B_0=sB,W_0=sW,Z_0=s^2Z,Y_0=s^3Y$.
+Since $F=s^7f,G=s^4g$, the affine scaling rule yields
+$R=\Res_n(f,g)=\mathcal R/(b_*^{28}s^{28})$, of degree 70.
+With $n_*=z-z^2$ let $P=(DZ)|_{n=n_*}$. We claim that
+\begin{equation}\label{quot}
+ R_{45}=\frac{R}{P^2(3z-1) A_*^4(3A_*^2-b_*^2)}
+\end{equation}
+is polynomial and its multiplicity at each $z>1/2$ bounds the number of
+distinct admissible $H$ there. The two factors of $P$ have respective
+degrees three and six with leading terms $-2z^3/b_*,8z^6/b_*^2$,
+so this proves the asserted degree and count.
+
+\subsection{Extracting the factors together}
+Translate to $x=B$, so $n=x+n_*$, $n_*=z-z^2$. Write
+$D=d_0+\alpha x$, $Z=c_0+c_1x+2\alpha^2 x^2$ and $P=c_0d_0$.
+The following reduction keeps the coefficients integral in these parameters.
+Put
+\[
+ y=2Y=(3D+x)Z-2(D+x)Dx,\quad
+ F_c=4f=ny^2-2(D+x)DZ(Z-Dx),\quad G_c=g.
+\]
+Use a hat to denote reversal in $m=1/x$, with formal degrees
+$1,2,3,7,4$ for $D,Z,y,F_c,G_c$, respectively.
+In $I=(\alpha,m)$ both $\widehat D$ and $\widehat Z$ vanish modulo $I$,
+and direct substitution gives
+\[
+ \widehat y\equiv\widehat Z-2\widehat D,\qquad
+ \widehat G_c\equiv2\widehat Z-4\widehat D\pmod{I^2}.
+\]
+Define $M$ of degree at most three with zero constant term by
+\[
+ m^3M(1/m)\equiv(1+n_*m)(4\widehat y-\widehat G_c)\pmod{m^3}.
+\]
+The factor $1+n_*m$ accounts for the translation. Set $J_c=4F_c-MG_c$.
+In formal degree seven,
+\[
+ \widehat J_c\equiv(1+n_*m)(2\widehat y-\widehat G_c)^2\equiv0\pmod{I^4}.
+\]
+Indeed the omitted product in $\widehat F_c$ contains
+$m\widehat D\widehat Z(\widehat Z-\widehat D)$, and the truncation error is
+a multiple of $m^3\widehat G_c$. Also $[x^7]J_c=0$ exactly since
+$[x^3]y=2\alpha(3\alpha^2-1)$ and $[x^4]G_c=4\alpha(3\alpha^2-1)$.
+Thus $[x^j]J_c$ is divisible by $\alpha^{j-3}$ for $j=4,5,6$.
+Adding a polynomial multiple of the second input and removing the vanishing
+top coefficient give
+\[
+ 4^8 R=4\alpha(3\alpha^2-1)R_{67},\qquad
+ R_{67}=\Res_{6,4}(J_c,G_c).
+\]
+Here $R$ is the unscaled degree-70 resultant. The subscripts specify
+fixed degrees. The identity follows from the elementary Sylvester row
+operations, including the two factors $4^4$ from scaling $f$ twice.
+
+Take the order-ten matrix in ascending powers $0,\ldots,9$ with rows
+$x^iG_c$ for $0\le i\le5$ and $x^iJ_c$ for $0\le i\le3$.
+At the low end,
+\[
+ [x^0]F_c=-(3z-2)(3z-1)P^2,\quad
+ [x^0]G_c=-(2z-1)(3z-1)P,\quad P\mid[x]F_c .
+\]
+The last divisibility follows by differentiating the displayed expression
+for $F_c$. Since $M(0)=0$ the same divisibilities hold for $J_c$.
+Multiply the row $G_c$ by $P$. Columns zero and one now contain factors
+$P^2(3z-1)$ and $P$, respectively.
+At the high end multiply rows $x^4G_c,x^5G_c$ by $\alpha,\alpha^2$.
+Columns seven, eight and nine then contain $\alpha,\alpha^2,\alpha^3$,
+respectively. Canceling the row factors in the polynomial domain proves
+\[
+ P^2(3z-1)\alpha^3\mid R_{67}.
+\]
+Consequently the quotient in \eqref{quot} is polynomial even for coincident
+factors. The equivalent quotient used in Lean is
+$R_{67}/(P^2(3z-1)\alpha^3)=4^7 b_*^6 R_{45}$.
+
+\subsection{Collisions}
+Fix $z_1>1/2$ and put $w=z-z_1$. Here $\alpha(z_1)>0$. If
+$3\alpha^2=1$ at this point, the coefficient of $x^6$ in $f$ is
+$-(1+\alpha)\alpha^4(2\alpha-1)\ne0$. Otherwise its leading coefficient
+$\alpha^2(3\alpha^2-1)^2$ survives. Thus there are at most seven distinct
+admissible nodes $x_i$, all nonzero since $B>0$. Distinct $H$ give distinct
+nodes by the invertible affine change.
+For $k$ such nodes replace the last $k$ columns by evaluation columns,
+multiplying the matrix on the right by the identity with those columns
+replaced by $(1,x_i,\ldots,x_i^9)^T$. The determinant of the change is a
+Vandermonde determinant times $\prod_i x_i^{10-k}$, a nonzero real constant.
+Each replaced column is divisible by $w$, because both inputs vanish at each
+node when $z=z_1$. Columns zero and one are unchanged. The same low-end
+scaling therefore gives $P^2(3z-1)w^k\mid R_{67}$.
+Cancel the common factors and use $\alpha(z_1)\ne0$ to see that the
+quotient retains at least $k$ orders, even at a zero of $P$ or of
+$3\alpha^2-1$. Summing multiplicities proves Theorem~\ref{main}.
+
+\section{Execution and scope}\label{sec:computations}
+Isolate the quotient roots above $1/2$, then test the common roots in $H$
+with every original guard. Never discard a point solely because the denominator
+in \eqref{quot} vanishes. Square-free reduction, Sturm counts and rational
+bisection suffice with exact sign access in the input field. At an isolated
+root, gcd detects equality and interval refinement determines a nonzero sign.
+This extends recursively to the next algebraic coordinate.
+The branch identifiers (14) and (19) in the code refer to
+\eqref{refl} and \eqref{pair}, respectively.
+The Python implementation uses rational inputs and a linear subresultant when
+regular, with algebraic-field division and signed remainders for exceptional
+fibers. On $(r,13353-r,2920,-6816,-7250)$ it rejects $9544.8665$ and
+accepts $9544.8666$. These are exact decimal inputs. An accepting pair
+certifies existence by the segment argument and need not exhibit the final
+matrix. The Lean 4 theorem \texttt{Persistent.sniep5} proves the equivalence
+and both counts for arbitrary ordered real inputs. Its proof uses a positive
+spanning cycle to control the support, a polynomial lift at infinity and
+the translated determinant above. The implementation of rational arithmetic,
+root isolation and certificate replay in Python is outside that theorem.
+
+\section*{Data availability statement}
+The fixed-trace Lean~4 proofs, rational solver and test inputs are
+available from the author. The common-shift manuscript and its
+reproducibility files are archived separately on Zenodo \cite{baseline}.
+
+\paragraph*{Disclosure statement.}
+The author reports no relevant financial or non-financial competing interests.
+
+\paragraph*{Funding.}
+This research received no specific grant from any funding agency.
+
+\paragraph*{Disclosure on AI use.}
+{\hyphenpenalty=10000\relax
+The author conceived and directed the research, using OpenAI Codex (GPT-6.3 Astra) and Google Gemini models to assist with exploratory proof search, symbolic algebra, Lean~4 proof engineering, implementation of the exact rational solver, and English language editing, in order to accelerate algebraic verification and machine-checked formalization. All mathematical statements, proofs, formal artifacts, and the final manuscript were reviewed, verified, and approved by the author, who fully understands the arguments and assumes full responsibility for the content of this article.\par}
+
+\begingroup
+\newcommand{\refdoi}[1]{\href{https://doi.org/#1}{doi:\,#1}.}
+\small
+\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{JLL} Johnson CR, Laffey TJ, Loewy R. The real and the symmetric nonnegative inverse eigenvalue problems are different. Proc Amer Math Soc. 1996;124(12):3647--3651. \refdoi{10.1090/S0002-9939-96-03587-3}
+\bibitem{MN} McDonald JJ, Neumann M. The Soules approach to the inverse eigenvalue problem for nonnegative symmetric matrices of order $n\leq5$. In: Algebra and its applications. Providence (RI): American Mathematical Society; 2000. p. 387--407. (Contemporary Mathematics; vol. 259). \refdoi{10.1090/conm/259/04110}
+\bibitem{Fiedler} Fiedler M. Eigenvalues of nonnegative symmetric matrices. Linear Algebra Appl. 1974;9:119--142. \refdoi{10.1016/0024-3795(74)90031-7}
+\bibitem{Spec} Spector O. A characterization of trace zero symmetric nonnegative $5\times5$ matrices. Linear Algebra Appl. 2011;434:1000--1017. \refdoi{10.1016/j.laa.2010.10.006}
+\bibitem{LS} Loewy R, Spector O. A necessary condition for the spectrum of nonnegative symmetric $5\times5$ matrices. Linear Algebra Appl. 2017;528:206--272. \refdoi{10.1016/j.laa.2016.08.006}
+\bibitem{LS21} Loewy R, Spector O. Some notes on the spectra of nonnegative symmetric $5\times5$ matrices. Linear Multilinear Algebra. 2021;69(7):1363--1382. \refdoi{10.1080/03081087.2019.1646205}
+\bibitem{JKS} Jin J, Ke ZT, Sui B. A new impossibility region for the $5\times5$ symmetric nonnegative inverse eigenvalue problem [preprint]. 2026. \href{https://arxiv.org/abs/2608.19435}{arXiv:2608.19435}.
+\bibitem{Petkov} Petkov S. The repeated-pair symmetric nonnegative inverse eigenvalue problem in dimension five [preprint]. Hexagon. 2026. \href{https://hexagonmath.org/2611.00565v1}{2611.00565v1}.
+\bibitem{Orsi} Orsi R. Numerical methods for solving inverse eigenvalue problems for nonnegative matrices. SIAM J Matrix Anal Appl. 2006;28(1):190--212. \refdoi{10.1137/050634529}
+\bibitem{Clark} Clark BJ. \href{https://rex.libraries.wsu.edu/esploro/outputs/doctoral/The-Nonnegative-Inverse-Eigenvalue-Problem-A/99901393504301842}{The nonnegative inverse eigenvalue problem: a theoretical and computational investigation} [dissertation]. Pullman (WA): Washington State University; 2026.
+\bibitem{Laffey} Laffey TJ. Extreme nonnegative matrices. Linear Algebra Appl. 1998;275--276:349--357. \refdoi{10.1016/S0024-3795(97)10059-3}
+\bibitem{LM} Loewy R, McDonald JJ. The symmetric nonnegative inverse eigenvalue problem for $5\times5$ matrices. Linear Algebra Appl. 2004;393:275--298. \refdoi{10.1016/j.laa.2003.10.018}
+\bibitem{baseline} Wang Z. A finite algebraic criterion for the symmetric nonnegative inverse eigenvalue problem in dimension five [preprint]. Version 2.0.0. Zenodo; 2026. \refdoi{10.5281/zenodo.25075851}
+\bibitem{Guo} \v{S}migoc H. A note on Guo's perturbation result for symmetric nonnegative matrices [preprint]. 2026. \href{https://arxiv.org/abs/2610.14759}{arXiv:2610.14759}.
+\end{thebibliography}
+\endgroup
+\end{document}

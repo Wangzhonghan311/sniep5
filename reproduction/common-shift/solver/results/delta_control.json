@@ -1,0 +1,35 @@
+{
+  "status": "SAT",
+  "scope": "C template only",
+  "charpoly": [
+    "1",
+    "-1",
+    "-170617261/17280000",
+    "175417261/25920000",
+    "811803656319311023/41654476800000000",
+    "-661331008442099161/39988297728000000"
+  ],
+  "projection": "delta_early",
+  "records": [
+    {
+      "status": "SAT",
+      "method": "delta_gcd_hermite",
+      "raw_gcd_degree": 6,
+      "gcd_degree": 1,
+      "admissible_roots": 1,
+      "gcd": "j - 529/600",
+      "j_exact": "529/600",
+      "u_interval": [
+        "0",
+        "0"
+      ],
+      "u_polynomial_desc": [
+        "1",
+        "0"
+      ],
+      "factor_degree": 1,
+      "seconds": 0.03231
+    }
+  ],
+  "seconds": 0.0802
+}

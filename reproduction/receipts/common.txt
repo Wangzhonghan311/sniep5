@@ -1,0 +1,597 @@
+PASS H commutator to linear equation 0
+PASS H commutator to linear equation 1
+PASS H commutator to linear equation 2
+PASS H linear determinant
+PASS H linear solution row 0
+PASS H linear solution row 1
+PASS H linear solution row 2
+PASS H U at T=1
+PASS H J at h=0
+PASS H factorization of J
+PASS H F3 identity
+PASS H F1 identity
+PASS H F1 endpoint
+PASS H F1=0 a
+PASS H F1=0 f
+PASS H F1=0 U
+PASS H F1=0 fx-ay
+PASS H be-c
+PASS H zero-diagonal determinant
+PASS H odd block determinant bound
+PASS q0 principal minor
+PASS q0 direction 0, edge 0
+PASS q0 direction 0, diagonal 0
+PASS q0 direction 0, edge 1
+PASS q0 direction 0, diagonal 1
+PASS q0 direction 0, edge 2
+PASS q0 direction 0, diagonal 2
+PASS q0 direction 0, edge 3
+PASS q0 direction 0, diagonal 3
+PASS q0 direction 0, edge 4
+PASS q0 direction 0, diagonal 4
+PASS q0 direction 1, edge 0
+PASS q0 direction 1, diagonal 0
+PASS q0 direction 1, edge 1
+PASS q0 direction 1, diagonal 1
+PASS q0 direction 1, edge 2
+PASS q0 direction 1, diagonal 2
+PASS q0 direction 1, edge 3
+PASS q0 direction 1, diagonal 3
+PASS q0 direction 1, edge 4
+PASS q0 direction 1, diagonal 4
+PASS q0 direction 2, edge 0
+PASS q0 direction 2, diagonal 0
+PASS q0 direction 2, edge 1
+PASS q0 direction 2, diagonal 1
+PASS q0 direction 2, edge 2
+PASS q0 direction 2, diagonal 2
+PASS q0 direction 2, edge 3
+PASS q0 direction 2, diagonal 3
+PASS q0 direction 2, edge 4
+PASS q0 direction 2, diagonal 4
+PASS q0 direction 3, edge 0
+PASS q0 direction 3, diagonal 0
+PASS q0 direction 3, edge 1
+PASS q0 direction 3, diagonal 1
+PASS q0 direction 3, edge 2
+PASS q0 direction 3, diagonal 2
+PASS q0 direction 3, edge 3
+PASS q0 direction 3, diagonal 3
+PASS q0 direction 3, edge 4
+PASS q0 direction 3, diagonal 4
+PASS q0 direction 4, edge 0
+PASS q0 direction 4, diagonal 0
+PASS q0 direction 4, edge 1
+PASS q0 direction 4, diagonal 1
+PASS q0 direction 4, edge 2
+PASS q0 direction 4, diagonal 2
+PASS q0 direction 4, edge 3
+PASS q0 direction 4, diagonal 3
+PASS q0 direction 4, edge 4
+PASS q0 direction 4, diagonal 4
+PASS q0 direction 5, edge 0
+PASS q0 direction 5, diagonal 0
+PASS q0 direction 5, edge 1
+PASS q0 direction 5, diagonal 1
+PASS q0 direction 5, edge 2
+PASS q0 direction 5, diagonal 2
+PASS q0 direction 5, edge 3
+PASS q0 direction 5, diagonal 3
+PASS q0 direction 5, edge 4
+PASS q0 direction 5, diagonal 4
+PASS q0 polarized trace 0,0
+PASS q0 polarized trace 1,0
+PASS q0 polarized trace 1,1
+PASS q0 polarized trace 2,0
+PASS q0 polarized trace 2,1
+PASS q0 polarized trace 2,2
+PASS q0 polarized trace 3,0
+PASS q0 polarized trace 3,1
+PASS q0 polarized trace 3,2
+PASS q0 polarized trace 3,3
+PASS q0 polarized trace 4,0
+PASS q0 polarized trace 4,1
+PASS q0 polarized trace 4,2
+PASS q0 polarized trace 4,3
+PASS q0 polarized trace 4,4
+PASS q0 polarized trace 5,0
+PASS q0 polarized trace 5,1
+PASS q0 polarized trace 5,2
+PASS q0 polarized trace 5,3
+PASS q0 polarized trace 5,4
+PASS q0 polarized trace 5,5
+PASS q0 zeros (0, 2), direction 0, D_0
+PASS q0 zeros (0, 2), direction 0, D_2
+PASS q0 zeros (0, 2), direction 1, D_0
+PASS q0 zeros (0, 2), direction 1, D_2
+PASS q0 zeros (0, 2), plane determinant
+PASS q0 zeros (0, 1, 2), direction 0, D_0
+PASS q0 zeros (0, 1, 2), direction 0, D_1
+PASS q0 zeros (0, 1, 2), direction 0, D_2
+PASS q0 zeros (0, 1, 2), direction 1, D_0
+PASS q0 zeros (0, 1, 2), direction 1, D_1
+PASS q0 zeros (0, 1, 2), direction 1, D_2
+PASS q0 zeros (0, 1, 2), plane determinant
+PASS q0 zeros (0, 1, 3), direction 0, D_0
+PASS q0 zeros (0, 1, 3), direction 0, D_1
+PASS q0 zeros (0, 1, 3), direction 0, D_3
+PASS q0 zeros (0, 1, 3), direction 1, D_0
+PASS q0 zeros (0, 1, 3), direction 1, D_1
+PASS q0 zeros (0, 1, 3), direction 1, D_3
+PASS q0 zeros (0, 1, 3), plane determinant
+PASS q0 zeros (0, 1, 2, 3), direction 0, D_0
+PASS q0 zeros (0, 1, 2, 3), direction 0, D_1
+PASS q0 zeros (0, 1, 2, 3), direction 0, D_2
+PASS q0 zeros (0, 1, 2, 3), direction 0, D_3
+PASS q0 zeros (0, 1, 2, 3), direction 1, D_0
+PASS q0 zeros (0, 1, 2, 3), direction 1, D_1
+PASS q0 zeros (0, 1, 2, 3), direction 1, D_2
+PASS q0 zeros (0, 1, 2, 3), direction 1, D_3
+PASS q0 zeros (0, 1, 2, 3), plane determinant
+PASS q2 nonadjacent positive edge a
+PASS q2 nonadjacent positive edge b
+PASS q2 nonadjacent positive edge c
+PASS q2 nonadjacent positive edge d
+PASS q2 nonadjacent positive edge e
+PASS q2 nonadjacent [M,Y] 01
+PASS q2 nonadjacent [M,Y] 02
+PASS q2 nonadjacent [M,Y] 03
+PASS q2 nonadjacent [M,Y] 04
+PASS q2 nonadjacent [M,Y] 12
+PASS q2 nonadjacent [M,Y] 13
+PASS q2 nonadjacent [M,Y] 14
+PASS q2 nonadjacent [M,Y] 23
+PASS q2 nonadjacent [M,Y] 24
+PASS q2 nonadjacent [M,Y] 34
+PASS q2 nonadjacent nu
+PASS q2 nonadjacent projected H 00
+PASS q2 nonadjacent projected H 22
+PASS q2 nonadjacent projected H 12
+PASS q2 nonadjacent projected H 04
+PASS q2 nonadjacent projected H 34
+PASS q2 nonadjacent projected H 01
+PASS q2 nonadjacent projected H 23
+PASS q2 nonadjacent H table 11
+PASS q2 nonadjacent G table 11
+PASS q2 nonadjacent H table 33
+PASS q2 nonadjacent G table 33
+PASS q2 nonadjacent H table 44
+PASS q2 nonadjacent G table 44
+PASS q2 nonadjacent H table 02
+PASS q2 nonadjacent G table 02
+PASS q2 nonadjacent H table 03
+PASS q2 nonadjacent G table 03
+PASS q2 nonadjacent H table 13
+PASS q2 nonadjacent G table 13
+PASS q2 nonadjacent H table 14
+PASS q2 nonadjacent G table 14
+PASS q2 nonadjacent H table 24
+PASS q2 nonadjacent G table 24
+PASS q2 nonadjacent G14 identity
+PASS q2 adjacent positive edge w
+PASS q2 adjacent positive edge u
+PASS q2 adjacent positive edge v1
+PASS q2 adjacent det C
+PASS q2 adjacent y0 entry 0
+PASS q2 adjacent y0 entry 1
+PASS q2 adjacent Y0 entry 0
+PASS q2 adjacent Y0 entry 1
+PASS q2 adjacent Y0 entry 2
+PASS q2 adjacent Y0 entry 3
+PASS q2 adjacent [M,Y] 01
+PASS q2 adjacent [M,Y] 02
+PASS q2 adjacent [M,Y] 03
+PASS q2 adjacent [M,Y] 04
+PASS q2 adjacent [M,Y] 12
+PASS q2 adjacent [M,Y] 13
+PASS q2 adjacent [M,Y] 14
+PASS q2 adjacent [M,Y] 23
+PASS q2 adjacent [M,Y] 24
+PASS q2 adjacent [M,Y] 34
+PASS q2 adjacent w1=w4=0 characteristic polynomial
+PASS two nonadjacent sigma=0 characteristic polynomial
+PASS ring flux 0
+PASS ring flux 1
+PASS ring flux 2
+PASS ring flux 3
+PASS ring flux 4
+PASS nonadjacent chord 0
+PASS nonadjacent chord 1
+PASS nonadjacent chord 2
+PASS nonadjacent chord 3
+PASS nonadjacent chord 4
+PASS adjacent coefficient 0
+PASS adjacent coefficient 1
+PASS adjacent coefficient 2
+PASS adjacent coefficient 3
+PASS adjacent coefficient 4
+PASS adjacent coefficient 5
+PASS nonadjacent coefficient 0
+PASS nonadjacent coefficient 1
+PASS nonadjacent coefficient 2
+PASS nonadjacent coefficient 3
+PASS nonadjacent coefficient 4
+PASS nonadjacent coefficient 5
+PASS single-diagonal final ring residual
+PASS adjacent full e4 chart
+PASS adjacent full e3 chart
+PASS adjacent transverse derivative
+PASS adjacent S derivative
+PASS adjacent y derivative of e4
+PASS adjacent h derivative of e4
+PASS adjacent y derivative of e5
+PASS adjacent escape curve constant
+PASS C flow sum left
+PASS C flow sum right
+PASS C product residual
+PASS C second elimination equation
+PASS C E guard equivalence before elimination
+PASS C weak endpoint E guard
+PASS C center e2
+PASS C center e3
+PASS C center e4
+PASS C center e5 pre-elimination
+PASS C cycle product formula from matching
+PASS C reconstruction K identity
+PASS C reconstruction E margin
+PASS C reconstruction product bracket
+PASS C positive Jc
+PASS q2 adjacent projected [M,K1] 00
+PASS q2 adjacent projected [M,K1] 01
+PASS q2 adjacent projected [M,K1] 11
+PASS q2 adjacent projected [M,K1] 03
+PASS q2 adjacent projected [M,K1] 12
+PASS q2 adjacent projected [M,K1] 24
+PASS q2 adjacent projected [M,K1] 34
+PASS q2 adjacent T1 off-diagonal sum
+PASS q2 trace form B00
+PASS q2 trace form B01
+PASS q2 trace form B10
+PASS gamma-zero M orthogonality 0
+PASS gamma-zero M orthogonality 1
+PASS gamma-zero M orthogonality 2
+PASS gamma-zero M orthogonality 3
+PASS gamma-zero M orthogonality 4
+PASS gamma-zero M orthogonality 5
+PASS gamma-zero M orthogonality 6
+PASS gamma-zero M orthogonality 7
+PASS gamma-zero M orthogonality 8
+PASS gamma-zero M orthogonality 9
+PASS gamma-zero M orthogonality 10
+PASS gamma-zero M orthogonality 11
+PASS gamma-zero M orthogonality 12
+PASS gamma-zero M orthogonality 13
+PASS gamma-zero M orthogonality 14
+PASS gamma-zero M orthogonality 15
+PASS gamma-zero M orthogonality 16
+PASS gamma-zero M orthogonality 17
+PASS gamma-zero M orthogonality 18
+PASS gamma-zero M orthogonality 19
+PASS gamma-zero M orthogonality 20
+PASS gamma-zero M orthogonality 21
+PASS gamma-zero M orthogonality 22
+PASS gamma-zero M orthogonality 23
+PASS gamma-zero M orthogonality 24
+PASS gamma-zero M odd/even blocks 0
+PASS gamma-zero M odd/even blocks 1
+PASS gamma-zero M odd/even blocks 2
+PASS gamma-zero M odd/even blocks 3
+PASS gamma-zero M odd/even blocks 4
+PASS gamma-zero M odd/even blocks 5
+PASS gamma-zero M odd/even blocks 6
+PASS gamma-zero M odd/even blocks 7
+PASS gamma-zero M odd/even blocks 8
+PASS gamma-zero M odd/even blocks 9
+PASS gamma-zero M odd/even blocks 10
+PASS gamma-zero M odd/even blocks 11
+PASS gamma-zero M odd/even blocks 12
+PASS gamma-zero M odd/even blocks 13
+PASS gamma-zero M odd/even blocks 14
+PASS gamma-zero M odd/even blocks 15
+PASS gamma-zero M odd/even blocks 16
+PASS gamma-zero M odd/even blocks 17
+PASS gamma-zero M odd/even blocks 18
+PASS gamma-zero M odd/even blocks 19
+PASS gamma-zero M odd/even blocks 20
+PASS gamma-zero M odd/even blocks 21
+PASS gamma-zero M odd/even blocks 22
+PASS gamma-zero M odd/even blocks 23
+PASS gamma-zero M odd/even blocks 24
+PASS q2 degenerate block factorization
+PASS q2 explicit reflection factorization
+PASS q2 reflection orthogonal basis 0
+PASS q2 reflection orthogonal basis 1
+PASS q2 reflection orthogonal basis 2
+PASS q2 reflection orthogonal basis 3
+PASS q2 reflection orthogonal basis 4
+PASS q2 reflection orthogonal basis 5
+PASS q2 reflection orthogonal basis 6
+PASS q2 reflection orthogonal basis 7
+PASS q2 reflection orthogonal basis 8
+PASS q2 reflection orthogonal basis 9
+PASS q2 reflection orthogonal basis 10
+PASS q2 reflection orthogonal basis 11
+PASS q2 reflection orthogonal basis 12
+PASS q2 reflection orthogonal basis 13
+PASS q2 reflection orthogonal basis 14
+PASS q2 reflection orthogonal basis 15
+PASS q2 reflection orthogonal basis 16
+PASS q2 reflection orthogonal basis 17
+PASS q2 reflection orthogonal basis 18
+PASS q2 reflection orthogonal basis 19
+PASS q2 reflection orthogonal basis 20
+PASS q2 reflection orthogonal basis 21
+PASS q2 reflection orthogonal basis 22
+PASS q2 reflection orthogonal basis 23
+PASS q2 reflection orthogonal basis 24
+PASS q2 reflection block entry 0
+PASS q2 reflection block entry 1
+PASS q2 reflection block entry 2
+PASS q2 reflection block entry 3
+PASS q2 reflection block entry 4
+PASS q2 reflection block entry 5
+PASS q2 reflection block entry 6
+PASS q2 reflection block entry 7
+PASS q2 reflection block entry 8
+PASS q2 reflection block entry 9
+PASS q2 reflection block entry 10
+PASS q2 reflection block entry 11
+PASS q2 reflection block entry 12
+PASS q2 reflection block entry 13
+PASS q2 reflection block entry 14
+PASS q2 reflection block entry 15
+PASS q2 reflection block entry 16
+PASS q2 reflection block entry 17
+PASS q2 reflection block entry 18
+PASS q2 reflection block entry 19
+PASS q2 reflection block entry 20
+PASS q2 reflection block entry 21
+PASS q2 reflection block entry 22
+PASS q2 reflection block entry 23
+PASS q2 reflection block entry 24
+PASS R even trace
+PASS R even second coefficient
+PASS R even determinant residual
+PASS R left endpoint value
+PASS projection trace identity H_n + 2 Z_n J_n
+PASS projection trace identity K_n + Z_n J_n^2
+PASS H_n degree in j
+PASS H_n leading coefficient in j
+PASS K_n degree in j
+PASS K_n leading coefficient in j
+PASS first subresultant minor degree budget
+PASS Z_n at j=t=0
+PASS N_n at j=t=0
+PASS B_n at j=t=0
+PASS X_n at j=t=0
+PASS d_n at j=t=0
+PASS J_n at j=t=0
+PASS H_n at j=t=0
+PASS Z_n expansion at Q=delta
+PASS p_n expansion at Q=delta
+PASS N_n expansion at Q=delta
+PASS B_n expansion at Q=delta
+PASS B_n pure D0^1 coefficient modulo Q
+PASS X_n pure D0^2 coefficient modulo Q
+PASS d_n pure D0^3 coefficient modulo Q
+PASS J_n pure D0^3 coefficient modulo Q
+PASS H_n pure D0^4 coefficient modulo Q
+PASS K_n pure D0^7 coefficient modulo Q
+PASS delta(u) shift expansion
+PASS mod-7 31x31 resultant determinant
+ALL 381 EXACT IDENTITY CHECKS PASS
+{
+  "module": "exterior-exact",
+  "domain": "rational inputs; finite Number means its exact binary64 rational",
+  "passed": 12,
+  "results": [
+    {
+      "name": "original_0",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_1",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_2",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_3",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_4",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_5",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_6",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_7",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "rounding_regression",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "underflow_regression",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "smallest_binary64_scale",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "large_scale",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    }
+  ],
+  "oldIncorrectUnderflowMatrixRejected": true,
+  "numericalPreviewIsNotProof": true
+}
+PASS negative_basic UNSAT necessary_conditions
+PASS exterior SAT exterior
+PASS zero_trace SAT zero_trace
+PASS R_boundary SAT R
+PASS Z_shift SAT Z
+early delta fiber UNSAT_FIBER delta_gcd_hermite
+projection quotient144_plus_delta squarefree degree 129 seconds 1.37
+fiber SAT S1_exact_interval degree 108 seconds 1.57827
+PASS C_positive SAT C
+PASS rational example: coefficients [1, -286, -1096441, 201565870, 245411448000, -64536318000000], Z cubic sum -725520708/25, R sign cells [7, 11, 7, 11], F>0 throughout each feasible interval
+PASS C: square-free quotient degree 126, factor 108, u=[247139/212762,7110/6121], j=[3067/10,3068/10], H_n=K_n=0, strict guard signs [1, 1, 1, 1, 1, 1, 1]
+projection quotient144_plus_delta squarefree degree 105 seconds 1.134
+PASS global_negative UNSAT all_branches_rejected
+projection quotient144_plus_delta squarefree degree 124 seconds 1.138
+PASS JKS_2026 UNSAT all_branches_rejected
+PASS Petkov_interior SAT R
+PASS Petkov_exact_boundary SAT R
+early delta fiber UNSAT_FIBER delta_gcd_hermite
+projection quotient144_plus_delta squarefree degree 69 seconds 1.316
+fiber UNSAT_GUARD S1_exact_interval degree 13 seconds 0.25994
+fiber UNSAT_GUARD S1_exact_interval degree 13 seconds 0.18237
+PASS Petkov_exterior UNSAT all_branches_rejected
+early delta fiber UNSAT_FIBER delta_gcd_hermite
+projection quotient144_plus_delta squarefree degree 69 seconds 11.757
+fiber UNSAT_GUARD S1_exact_interval degree 13 seconds 0.51794
+fiber UNSAT_GUARD S1_exact_interval degree 13 seconds 0.3843
+PASS Petkov_exterior_scaled_1e21 UNSAT all_branches_rejected
+early delta fiber SAT delta_gcd_hermite
+PASS delta 0
+early delta fiber SAT delta_gcd_hermite
+PASS delta 1/100
+PASS integer example: coefficients [1, -8, -863, 4439, 152046, -1120815], Z cubic sum -16101/25, R closed boxes [23, 178, 21, 74], F>0 throughout each feasible interval
+PASS isolating eigenvalue intervals (descending): [('199832/7125', '929941/33157'), ('171901/16885', '176014/17289'), ('168503/17169', '218890/22303'), ('-239399/12544', '-159224/8343'), ('-104596/4991', '-725361/34612')]
+early delta fiber UNSAT_FIBER delta_gcd_hermite
+projection quotient144_plus_delta squarefree degree 129 seconds 1.078
+fiber SAT S1_exact_interval degree 108 seconds 1.35563
+PASS C: square-free quotient degree 126, factor 108, u=[157/8618,277/15205], j=[85790/10000,85791/10000], H_n=K_n=0, strict guard signs [1, 1, 1, 1, 1, 1, 1]
+projection quotient144_plus_delta squarefree degree 120 seconds 0.97
+fiber UNSAT_GUARD S1_exact_interval degree 98 seconds 2.8174
+fiber UNSAT_GUARD S1_exact_interval degree 98 seconds 3.4183
+PASS u=0, j=19/2: strict C rejected; weak endpoint reconstructed
+PASS scaled CRootOf
+{
+  "module": "exterior-exact",
+  "domain": "rational inputs; finite Number means its exact binary64 rational",
+  "passed": 12,
+  "results": [
+    {
+      "name": "original_0",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_1",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_2",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_3",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_4",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_5",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_6",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "original_7",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "rounding_regression",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "underflow_regression",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "smallest_binary64_scale",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    },
+    {
+      "name": "large_scale",
+      "exactCoefficientMatches": 6,
+      "principalMinorPermutationTerms": 325,
+      "previewUnderflowPositions": []
+    }
+  ],
+  "oldIncorrectUnderflowMatrixRejected": true,
+  "numericalPreviewIsNotProof": true
+}
+PASS algebraic multi-root sign count 5
+PASS algebraic multi-root sign count 3
+PASS algebraic multi-root sign count 2
+PASS algebraic multi-root sign count 3
+PASS algebraic multi-root sign count 2
+PASS algebraic multi-root sign count 2
+PASS algebraic multi-root sign count 0
+PASS rational delta SAT j - 529/600 1
+PASS irrational delta fiber (100, 36, 33, -71, -76) minimal polynomial 5*x**3 - 66*x**2 - 103683*x + 279680 gcd degree 0 admissible count 0 seconds 0.01916
+PASS irrational delta fiber (100, 37, 32, -72, -75) minimal polynomial 5*x**3 - 66*x**2 - 103683*x + 303008 gcd degree 0 admissible count 0 seconds 0.01922
+PASS algebraic input irrational shift SAT: u=alpha/100, j=529*alpha/600; alpha^3-alpha-1=0, alpha>0; count= 1
