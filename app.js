@@ -6,14 +6,16 @@ const examples=[
   ["Trace zero","迹为零","4 -1 -1 -1 -1"],
   ["Trace zero · rejection","迹为零 · 拒绝","7 6 1 -7 -7"],
   ["Necessary conditions","必要条件不满足","1 1 1 -1 -2"],
-  ["Z · shifted spectrum","Z · 平移谱","101 31 21 -69 -79"],
-  ["R · endpoint r = 0","R · 端点 r = 0","1 2/5 2/5 -169/310 -9/10"],
+  ["Perron increase","Perron 根增加","101 31 21 -69 -79"],
+  ["R · repeated entries","R · 重根","1 2/5 2/5 -169/310 -9/10"],
   ["R · exact boundary","R · 精确边界","140 49 49 -100 -100"],
-  ["C · Appendix A","C · 附录 A","1000 363 350 -680 -747"],
+  ["Pair test · acceptance","参数对检验 · 通过","1000 363 350 -680 -747"],
   ["All branches fail","所有分支均拒绝","100 49 49 -97 -98"],
-  ["Tiny rational entries","极小有理数","1 1/9007199254740992 -1/36028797018963968 -1/36028797018963968 -1"]
+  ["Tiny rational entries","极小有理数","1 1/9007199254740992 -1/36028797018963968 -1/36028797018963968 -1"],
+  ["Paper · below threshold","论文 · 阈值以下","9544.8665 3808.1335 2920 -6816 -7250"],
+  ["Paper · above threshold","论文 · 阈值以上","9544.8666 3808.1334 2920 -6816 -7250"]
 ];
-const slugs=["exterior","trace-zero","trace-reject","necessary","shift","r-endpoint","r-boundary","c","negative","tiny"];
+const slugs=["exterior","trace-zero","trace-reject","necessary","shift","r-endpoint","r-boundary","c","negative","tiny","below","above"];
 const strings={
   paper:["Preprint","预印本"],lean:["Lean proof","Lean 证明"],
   title:["Symmetric nonnegative inverse eigenvalue problem","五阶对称非负逆特征值问题"],
@@ -26,33 +28,33 @@ const strings={
   stop:["Stop","停止"],stopped:["Stopped. No verdict was issued.","计算已停止，未作判定。"],
   loading:["Downloading the algebra engine…","正在下载代数计算组件…"],
   sympy:["Preparing SymPy 1.14.0…","正在准备 SymPy 1.14.0…"],
-  reflection:["Testing reflection symmetry (R)…","正在检验反射对称分支（R）…"],
-  core:["Eliminating variables (C)…","正在进行多项式消元（C）…"],
+  reflection:["Checking the low-trace spectrum…","正在检验低迹谱…"],
+  core:["Checking admissible pairs…","正在检验可行参数对…"],
   factor:["Factoring the projection polynomial (C)…","正在分解投影多项式（C）…"],
   fiber:["Checking algebraic solutions (C)…","正在检验代数解（C）…"],
-  loadingNote:["The first R or C test downloads Python and SymPy. Algebraic elimination can take several minutes. Keep this tab open.","首次进入 R 或 C 分支需下载 Python 和 SymPy。代数消元可能需要几分钟，请保持标签页打开。"],
+  loadingNote:["The first low-trace test downloads Python and SymPy. Algebraic elimination can take several minutes. Keep this tab open.","首次进入低迹分支需下载 Python 和 SymPy。代数消元可能需要几分钟，请保持标签页打开。"],
   busy:["Computing…","计算中…"], failed:["Computation interrupted. No verdict. Check your connection and retry, or run the release solver locally.","计算中断，未作判定。请检查网络后重试，或在本地运行发布版程序。"],
   copy:["Copy JSON","复制 JSON"],copied:["Copied","已复制"],manual:["Select and copy below","请在下方手动复制"],save:["Download JSON","下载 JSON"],record:["Solver output","求解器原始输出"],
   SAT:["Realizable","可实现"],UNSAT:["Not realizable","不可实现"],UNKNOWN:["Undetermined","尚未判定"],
   necessary_conditions:["Necessary conditions","必要条件"],zero_trace:["Trace zero","迹为零"],
-  exterior:["Exterior region","外部区域"],Z:["Branch Z · Trace shift","分支 Z · 迹平移"],
+  exterior:["Exterior region","外部区域"],perron:["Perron increase","Perron 根增加"],
   R:["Branch R · Reflection symmetry","分支 R · 反射对称"],
-  C:["Branch C · Algebraic test","分支 C · 代数检验"],
+  C:["Pair test · 45-pair bound","参数对检验 · 上界 45 对"],
   C_unresolved:["Branch C · Unresolved","分支 C · 未判定"],
   all_branches_rejected:["All branches rejected","所有分支均拒绝"],
   matrix:["Realizing matrix A","实现矩阵 A"],squares:["Entrywise squares  (Aᵢⱼ²)","各元素的平方 (Aᵢⱼ²)"],
   root:["Take the nonnegative square root of each entry to get A.","逐项取非负平方根即得到 A。"],
   exact:["Exact entries from the reflection test.","由反射检验得到的精确矩阵元素。"],
-  privacy:["Runs in your browser. R and C load Pyodide from jsDelivr and SymPy from PyPI. Your inputs stay on this device.","计算在浏览器内完成。R 和 C 分支从 jsDelivr 加载 Pyodide，从 PyPI 加载 SymPy。输入值保留在本机。"],
-  method:["How the criterion works","判据如何工作"],theorem:["Theorem 1.1 ↗","定理 1.1 ↗"],source:["Release solver ↗","发布版求解器 ↗"],
+  privacy:["Runs in your browser. Low-trace tests load Pyodide from jsDelivr and SymPy from PyPI. Your inputs stay on this device.","计算在浏览器内完成。低迹检验从 jsDelivr 加载 Pyodide，从 PyPI 加载 SymPy。输入值保留在本机。"],
+  method:["How the criterion works","判据如何工作"],theorem:["Theorem 1 ↗","定理 1 ↗"],source:["Release solver ↗","发布版求解器 ↗"],
   math:[
     `<p>Order the eigenvalues λ₁ ≥ ⋯ ≥ λ₅ and write τ = ∑ λᵢ. Reject if any of λ₁ ≥ 0, λ₁ + λ₅ ≥ 0, τ ≥ 0 or λ₁ + λ₃ + λ₄ ≥ 0 fails.</p>
     <p>When τ = 0, Spector’s criterion also requires λ₂ + λ₅ ≤ 0 and ∑ λᵢ³ ≥ 0. When τ &gt; 0 and λ₃ ≤ τ, an exterior construction gives a realizing matrix.</p>
-    <p>For λ₃ &gt; τ &gt; 0, one success suffices. Z tests the list shifted by τ/5. R tests four reflection-symmetric assignments, with at most 43 sign cells each. C checks two equations and seven strict inequalities, with at most 144 distinct admissible parameter pairs.</p>
+    <p>For λ₃ &gt; τ &gt; 0, first try decreasing only λ₁ by τ to get a realizable trace-zero list. Otherwise normalize by τ and test eight reflection quadratics (at most 16 distinct candidates) and two polynomial equations with sign constraints (at most 45 admissible pairs). Success in either test suffices.</p>
     <p>Lean formalizes the mathematical criterion over the reals. This separate implementation takes rational inputs, uses exact arithmetic for decisions and provides matrices only when available. The computations here do not run Lean.</p>`,
     `<p>按 λ₁ ≥ ⋯ ≥ λ₅ 排序，记 τ = ∑ λᵢ。若 λ₁ ≥ 0、λ₁ + λ₅ ≥ 0、τ ≥ 0、λ₁ + λ₃ + λ₄ ≥ 0 中任一条件不成立，则不可实现。</p>
     <p>若 τ = 0，Spector 判据还要求 λ₂ + λ₅ ≤ 0 且 ∑ λᵢ³ ≥ 0。若 τ &gt; 0 且 λ₃ ≤ τ，则可直接构造实现矩阵。</p>
-    <p>若 λ₃ &gt; τ &gt; 0，以下三项中有一项通过即可。Z 检验各项减去 τ/5 后的零迹谱。R 检验四种反射对称分配，每种至多 43 个符号不变单元。C 检验两个方程和七个严格不等式，至多有 144 对不同的可行参数。</p>
+    <p>若 λ₃ &gt; τ &gt; 0，先尝试只将 λ₁ 降低 τ，检查能否得到可实现的零迹谱。若未通过，按迹归一化，检验八个反射二次式（至多 16 个不同候选）和带符号约束的两个多项式方程（至多 45 对可行参数）。任一检验通过即可。</p>
     <p>Lean 形式化证明覆盖实数谱的数学判据。网页独立实现有理数输入的精确判定，在能构造矩阵时展示矩阵。网页计算不运行 Lean。</p>`
   ]
 };
@@ -120,23 +122,17 @@ function renderAnswer() {
       why=pick(`The third eigenvalue λ₃ = ${middle} does not exceed the trace τ = ${i.trace}. All necessary tests pass.`,`第三特征值 λ₃ = ${middle} 不超过迹 τ = ${i.trace}，且所有必要条件均满足。`);
       extra=pick("The constructed matrix has the required characteristic polynomial, checked exactly.","精确核验通过，构造矩阵的特征多项式符合输入谱。");
       break;
-    case "Z":
-      why=pick(`Subtracting τ/5 = ${r.u} gives a realizable trace-zero spectrum. Adding (${r.u})I recovers the requested spectrum.`,`每项减去 τ/5 = ${r.u} 后得到可实现的零迹谱，给对应矩阵加上 (${r.u})I 即可还原原谱。`);
-      extra="μ = ("+r.shifted.join(", ")+")";
+    case "perron":
+      why=pick("Lowering the largest eigenvalue by the trace gives a realizable trace-zero spectrum. Increasing the Perron root recovers this list.","最大特征值减去迹后得到可实现的零迹谱。再增加 Perron 根即可还原输入谱。");
+      extra="τ = "+i.trace;
       break;
-    case "R":{
-      const [lo,hi]=last.r_interval;
-      why=pick(`Reflection assignment ${records.length} succeeds. Its partition has ${last.cells} sign cells.`,`第 ${records.length} 种反射分配通过，该分配的参数区间分为 ${last.cells} 个符号单元。`);
-      extra=(lo===hi?"r = "+lo:`r ∈ [${lo}, ${hi}]`)+"   ·   τ = "+i.trace;
+    case "R":
+      why=pick("One of the eight quadratics has a root in the required interval.","八个反射二次式中有一个在指定区间内有根。");
+      extra=pick("Quadratics tested","已检验二次式数")+" · "+r.proof.trace.filter(x=>x.test==="reflection").length+" / 8";
       break;
-    }
     case "C":
-      why=pick("Z and all four R tests fail. C finds a common root satisfying all seven strict inequalities.","Z 和四种 R 检验均未通过。C 找到满足七个严格不等式的公共根。");
-      extra=pick("Isolating interval","隔离区间")+"   u ∈ ["+r.core.records.at(-1).u_interval.join(", ")+"]";
-      break;
-    case "all_branches_rejected":
-      why=pick("The trace shift and all four reflection tests fail. The remaining algebraic test finds no admissible pair.","迹平移与四种反射检验均未通过。其余代数检验没有找到可行参数对。");
-      extra=pick("R sign cells","R 符号单元数")+"   "+records.map(x=>x.cells).join(" / ");
+      why=r.status==="SAT"?pick("An admissible pair satisfies both equations and the sign constraints.","存在同时满足两个方程与符号约束的可行参数对。"):pick("All reflection tests fail and there is no admissible pair.","所有反射检验均未通过，且不存在可行参数对。");
+      extra=pick("Projection degree bounds","投影次数上界")+" · 98 → 70 → 45";
       break;
     default: why=pick("The calculation returned no conclusive decision.","计算未给出确定结论。");
   }
@@ -149,7 +145,7 @@ function renderAnswer() {
   $("extra").textContent=extra;
   $("ordered").textContent="λ = ("+r.spectrum.join(", ")+")";
   displayMatrix(r.certificate?.entrySquares || last?.matrix_radicals,!!r.certificate);
-  $("json").textContent=JSON.stringify(r,null,2);
+  $("json").textContent=JSON.stringify(r.proof||r,null,2);
   $("answer").hidden=false;
   const slug=slugs[$("example").value];
   $("link").hidden=!slug;
@@ -212,7 +208,7 @@ function run() {
   try{
     $("solve").disabled=true;
     started=performance.now();
-    worker??=new Worker("./engine.js");
+    worker??=new Worker("./engine.js?v=3.0.0");
     worker.onerror=e=>fail(e.message);
     worker.onmessage=({data})=>{
       if(data.error) return fail(data.error);

@@ -1,4 +1,4 @@
-/* Browser adapter for the v2.0.0 solver. Input strings are validated in both
+/* Browser adapter for the v3.0.0 solver. Input strings are validated in both
    threads. Q and construct are the release's BigInt arithmetic and verifier. */
 "use strict";
 importScripts("./solver/exterior_exact.js");
@@ -14,26 +14,23 @@ function traceZero(l) {
   return l[0].cmp(Z)>=0 && l[0].cmp(l[4].neg())>=0 && sum(l).eq(Z) &&
          l[1].add(l[4]).cmp(Z)<=0 && sum(l.map(x=>x.mul(x).mul(x))).cmp(Z)>=0;
 }
-// The first tests of sniep5.solve need only rational arithmetic.
+// The first tests of criterion.decision need only rational arithmetic.
 // No WASM download for these paths, including the exterior construction.
 function dispatch(l) {
   const [p,,r,s,t]=l, tau=sum(l);
-  const out={spectrum:l.map(x=>x.str()),scope:"SNIEP5 Theorem 1.1, rational eigenvalues"};
+  const out={spectrum:l.map(x=>x.str()),scope:"SNIEP5 v3 Theorem 1, rational eigenvalues"};
   if (p.cmp(Z)<0 || p.cmp(t.neg())<0 || tau.cmp(Z)<0 || p.add(r).add(s).cmp(Z)<0)
     return {...out,status:"UNSAT",branch:"necessary_conditions"};
   if (tau.eq(Z)) return {...out,status:traceZero(l)?"SAT":"UNSAT",branch:"zero_trace",
     matrix_generator:"not implemented; classical zero-trace theorem"};
   if (r.cmp(tau)<=0) return {...out,status:"SAT",branch:"exterior",certificate:construct(out.spectrum)};
-  const u=tau.div(5n), shifted=l.map(x=>x.sub(u));
-  if (traceZero(shifted)) return {...out,status:"SAT",branch:"Z",u:u.str(),shifted:shifted.map(x=>x.str()),
-    matrix_generator:"not implemented; add uI to a zero-trace realization"};
   return null;
 }
 
 const progress = (stage,detail="") => postMessage({stage,detail});
 const runtimeUrl = "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
 const wheelUrl = "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl";
-const solverFiles=["sniep5.py","core_solver.py","weak_fixed_shift.py","source/hermite_fiber.py","source/dyadic_fiber.py"];
+const solverFiles=["criterion.py"];
 let runtime;
 
 async function fetchBytes(url) {
@@ -45,10 +42,7 @@ async function boot() {
   progress("loading");
   importScripts(runtimeUrl+"pyodide.js");
   const [py,wheel,...files]=await Promise.all([
-    loadPyodide({indexURL:runtimeUrl,stdout:line=>{
-      if (line.startsWith("projection ")) progress("factor");
-      if (line.startsWith("fiber ")) progress("fiber");
-    }}),
+    loadPyodide({indexURL:runtimeUrl}),
     fetchBytes(wheelUrl),...solverFiles.map(name=>fetchBytes("./solver/"+name))
   ]);
   progress("sympy");
@@ -67,12 +61,12 @@ sys.path.insert(0, '/work')
 sys.set_int_max_str_digits(0)
 import sympy
 assert sympy.__version__ == '1.14.0'
-import sniep5
-_original_core = sniep5.solve_core
-def _report_core(*args, **kwargs):
-    report_stage('core')
-    return _original_core(*args, **kwargs)
-sniep5.solve_core = _report_core
+import criterion
+_pair = criterion.nonreflection
+def pair_with_progress(*args):
+    report_stage("core")
+    return _pair(*args)
+criterion.nonreflection = pair_with_progress
 `);
   return py;
 }
@@ -87,7 +81,10 @@ async function solve(values) {
     const py=await runtime;
     progress("reflection");
     py.globals.set("spectrum_json",JSON.stringify(l.map(x=>x.str())));
-    result=JSON.parse(py.runPython("json.dumps(sniep5.solve(json.loads(spectrum_json)))"));
+    const proof=JSON.parse(py.runPython("json.dumps(criterion.certificate(json.loads(spectrum_json)))"));
+    const branch={"(14)":"R","(19)":"C","trace zero + Perron increase":"perron"}[proof.branch];
+    if (!branch) throw Error("Unexpected fixed-trace response");
+    result={spectrum:proof.values,branch,status:proof.status,proof};
   }
   postMessage({result,info});
 }

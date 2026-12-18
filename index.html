@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#faf9f5">
-  <meta name="description" content="Decide whether five rational numbers are the eigenvalues of a real symmetric entrywise nonnegative matrix. An in-browser implementation of Zhonghan Wang’s finite algebraic criterion.">
+  <meta name="description" content="Decide whether five rational numbers are the eigenvalues of a real symmetric entrywise nonnegative matrix. An in-browser implementation of Zhonghan Wang’s fixed-trace criterion.">
   <title>SNIEP₅ · Exact spectrum solver</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=3.0.0"></script>
 </head>
 <body>
   <header>
     <div class="brand"><img src="./mark.svg" width="32" height="32" alt="">SNIEP₅</div>
     <nav>
-      <a href="https://doi.org/10.5281/zenodo.25075851"><span data-t="paper">Preprint</span> ↗</a>
-      <a href="https://github.com/Wangzhonghan311/sniep5/blob/v2.0.0/Audit.lean"><span data-t="lean">Lean proof</span> ↗</a>
+      <a href="https://doi.org/10.5281/zenodo.25387528"><span data-t="paper">Preprint</span> ↗</a>
+      <a href="https://github.com/Wangzhonghan311/sniep5/blob/v3.0.0/reproduction/fixed-trace/formal/Audit.lean"><span data-t="lean">Lean proof</span> ↗</a>
       <a href="https://github.com/Wangzhonghan311/sniep5">GitHub ↗</a>
       <button id="language" lang="zh-Hans" type="button">中文</button>
     </nav>
@@ -53,7 +53,7 @@
         <button id="stop" data-t="stop">Stop</button>
       </div>
       <p id="timing"></p>
-      <p data-t="loadingNote">The first R or C test downloads Python and SymPy. Algebraic elimination can take several minutes. Keep this tab open.</p>
+      <p data-t="loadingNote">The first low-trace test downloads Python and SymPy. Algebraic elimination can take several minutes. Keep this tab open.</p>
     </section>
     <div role="status" class="sr" id="announce"></div>
     <section id="answer" hidden>
@@ -85,13 +85,13 @@
     <details class="method">
       <summary data-t="method">How the criterion works</summary>
       <div data-t="math"></div>
-      <p><a href="https://github.com/Wangzhonghan311/sniep5/blob/v2.0.0/paper/manuscript.tex#L34-L49" data-t="theorem">Theorem 1.1 ↗</a> · <a href="https://github.com/Wangzhonghan311/sniep5/tree/v2.0.0/solver" data-t="source">Release solver ↗</a></p>
+      <p><a href="https://github.com/Wangzhonghan311/sniep5/blob/v3.0.0/paper/v3/Manuscript.tex#L106-L123" data-t="theorem">Theorem 1 ↗</a> · <a href="https://github.com/Wangzhonghan311/sniep5/tree/v3.0.0/reproduction/fixed-trace/solver" data-t="source">Release solver ↗</a></p>
     </details>
-    <p class="fine" data-t="privacy">Runs in your browser. R and C load Pyodide from jsDelivr and SymPy from PyPI. Your inputs stay on this device.</p>
+    <p class="fine" data-t="privacy">Runs in your browser. Low-trace tests load Pyodide from jsDelivr and SymPy from PyPI. Your inputs stay on this device.</p>
   </main>
   <footer>
-    <span>Zhonghan Wang · <a href="https://github.com/Wangzhonghan311/sniep5/tree/v2.0.0">v2.0.0</a></span>
-    <a href="https://doi.org/10.5281/zenodo.25075851">DOI 10.5281/zenodo.25075851 ↗</a>
+    <span>Zhonghan Wang · <a href="https://github.com/Wangzhonghan311/sniep5/tree/v3.0.0">v3.0.0</a> · <a href="./v2/">v2.0.0</a></span>
+    <a href="https://doi.org/10.5281/zenodo.25387528">DOI 10.5281/zenodo.25387528 ↗</a>
   </footer>
 </body>
 </html>
