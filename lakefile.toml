@@ -1,7 +1,7 @@
 name = "sniep5"
-version = "0.1.0"
+version = "3.0.0"
 keywords = ["math"]
-defaultTargets = ["Sniep5", "Challenge", "Solution", "Audit"]
+defaultTargets = ["Persistent", "Challenge", "Solution", "Audit"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -12,7 +12,7 @@ name = "mathlib"
 scope = "leanprover-community"
 
 [[lean_lib]]
-name = "Sniep5"
+name = "Persistent"
 
 [[lean_lib]]
 name = "Challenge"
@@ -24,3 +24,6 @@ roots = ["Solution"]
 
 [[lean_lib]]
 name = "Audit"
+
+[[lean_lib]]
+name = "Sniep5"

@@ -1,149 +1,118 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
-
 project:
-  name: "SNIEP5: Finite Algebraic Criterion for the 5x5 Symmetric Nonnegative Inverse Eigenvalue Problem"
-  description: >-
-    Necessary and sufficient algebraic conditions for an ordered list of five
-    real numbers to be the spectrum of a real symmetric entrywise nonnegative
-    matrix. The positive low-trace case uses a trace-zero shift, four reflection
-    tests, and a non-reflection test with at most 144 distinct admissible real
-    parameter pairs. Each reflection assignment partitions the search interval
-    into at most 43 singletons and open intervals. All eight polynomials have
-    constant sign on each cell, and exactly one representative per cell suffices
-    to decide that test. The development also proves the McDonald–Neumann
-    inequality, Spector's trace-zero characterization, and the Loewy–McDonald
-    extreme-support classification.
-  authors: [Zhonghan Wang]
-  responsible_maintainers: [Zhonghan Wang]
+  name: SNIEP5 with fixed trace and bounds of 16 and 45
+  description: An ordered real five-tuple, including any ties, is the spectrum of a symmetric entrywise nonnegative matrix exactly when it passes the explicit fixed-trace criterion. In the normalized positive low-trace case the first test has at most 16 distinct reflection candidates and the second has at most 45 distinct admissible real pairs. Pairs with a common projection still count separately.
+  authors:
+  - Zhonghan Wang
+  responsible_maintainers:
+  - Zhonghan Wang
   contact: wangzhonghan0311@gmail.com
   license: Apache-2.0
-
 classification:
-  arxiv: [math.RA, math.SP]
-  msc2020: ["15A29", "15B48", "15A18"]
-
+  arxiv:
+  - math.RA
+  - math.SP
+  msc2020:
+  - 15A29
+  - 15B48
+  - 15A18
 sources:
-  - title: A finite algebraic criterion for the symmetric nonnegative inverse eigenvalue problem in dimension five
-    authors: [Zhonghan Wang]
-    type: paper
-    id: "doi:10.5281/zenodo.25075851"
-    location: "https://doi.org/10.5281/zenodo.25075851"
-    relationship: formalizes
-    note: "Zenodo preprint, 2026, version 2.0.0. Theorem 1.1 gives the global criterion and finite bounds. Section 8 gives the reflection sign partition."
-    license: CC-BY-4.0
-    author_endorsement: participated
-  - title: The Soules approach to the inverse eigenvalue problem for nonnegative symmetric matrices of order n ≤ 5
-    authors: [J. J. McDonald, M. Neumann]
-    type: paper
-    location: "https://doi.org/10.1090/conm/259/04110"
-    relationship: adapts
-    note: "2000, Lemma 4.1. The formal inequality includes the reducible case stated in Loewy–McDonald (2004)."
-  - title: The symmetric nonnegative inverse eigenvalue problem for 5×5 matrices
-    authors: [R. Loewy, J. J. McDonald]
-    type: paper
-    location: "https://doi.org/10.1016/j.laa.2003.10.018"
-    relationship: formalizes
-    note: "2004, Theorem 4. Lemma 1 and Remark 1 also give the inequality in the reducible case."
-  - title: A characterization of trace zero symmetric nonnegative 5×5 matrices
-    authors: [O. Spector]
-    type: paper
-    location: "https://doi.org/10.1016/j.laa.2010.10.006"
-    relationship: formalizes
-    note: "2011, Theorem 3. Lean states the equivalence under the Perron inequalities and trace-zero hypothesis."
-  - title: A necessary condition for the spectrum of nonnegative symmetric 5×5 matrices
-    authors: [R. Loewy, O. Spector]
-    type: paper
-    location: "https://doi.org/10.1016/j.laa.2016.08.006"
-    relationship: background
-    note: "2017. Background on extreme matrices and complementary commuting certificates."
-  - title: A new impossibility region for the 5×5 symmetric nonnegative inverse eigenvalue problem
-    authors: [Jiashun Jin, Zheng Tracy Ke, Bingcheng Sui]
-    type: paper
-    location: "https://arxiv.org/abs/2608.19435"
-    relationship: background
-    note: "2026. Supplies a nonrealizable example used in the exact solver regression."
-  - title: The repeated-pair symmetric nonnegative inverse eigenvalue problem in dimension five
-    authors: [Samuil Petkov]
-    type: paper
-    location: "https://hexagonmath.org/2611.00565v1"
-    relationship: background
-    note: "2026. Supplies a repeated-pair boundary example used in the exact solver regression."
-
+- title: A fixed-trace criterion for the symmetric nonnegative inverse eigenvalue problem of order five
+  authors:
+  - Zhonghan Wang
+  type: paper
+  id: doi:10.5281/zenodo.25387528
+  location: https://doi.org/10.5281/zenodo.25387528
+  relationship: formalizes
+  note: Version 3.0.0, main theorem. The two tests can overlap.
+  license: CC-BY-4.0
+  author_endorsement: participated
+- title: A finite algebraic criterion for the symmetric nonnegative inverse eigenvalue problem in dimension five
+  authors:
+  - Zhonghan Wang
+  type: paper
+  id: doi:10.5281/zenodo.25075851
+  location: https://doi.org/10.5281/zenodo.25075851
+  relationship: adapts
+  note: Previous common-shift criterion. This development reuses auxiliary spectral, matrix, and polynomial results. The pair test has a different parametrization.
+  license: CC-BY-4.0
+  author_endorsement: participated
+- title: The Soules approach to the inverse eigenvalue problem for nonnegative symmetric matrices of order n ≤ 5
+  authors:
+  - J. J. McDonald
+  - M. Neumann
+  type: paper
+  location: https://doi.org/10.1090/conm/259/04110
+  relationship: adapts
+  note: 2000, Lemma 4.1. The formal inequality includes the reducible case stated in Loewy–McDonald (2004).
+- title: The symmetric nonnegative inverse eigenvalue problem for 5×5 matrices
+  authors:
+  - R. Loewy
+  - J. J. McDonald
+  type: paper
+  location: https://doi.org/10.1016/j.laa.2003.10.018
+  relationship: formalizes
+  note: 2004, Theorem 4. Lemma 1 and Remark 1 also give the inequality in the reducible case.
+- title: A characterization of trace zero symmetric nonnegative 5×5 matrices
+  authors:
+  - O. Spector
+  type: paper
+  location: https://doi.org/10.1016/j.laa.2010.10.006
+  relationship: formalizes
+  note: 2011, Theorem 3. Lean states the equivalence under the Perron inequalities and trace-zero hypothesis.
+- title: A necessary condition for the spectrum of nonnegative symmetric 5×5 matrices
+  authors:
+  - R. Loewy
+  - O. Spector
+  type: paper
+  location: https://doi.org/10.1016/j.laa.2016.08.006
+  relationship: background
+  note: 2017. Background on extreme matrices and complementary commuting certificates.
 related_formalizations:
-  - id: "https://github.com/Wangzhonghan311/sniep5/tree/v2.0.0"
-    relationship: builds-on
-    note: "Earlier public release of the same Lean development. This snapshot packages the existing results for comparison."
-
+- id: https://github.com/Wangzhonghan311/sniep5/tree/a44fc8ddff0a170177a77650112c890de852232b
+  relationship: builds-on
+  note: Previous version registered as PALOMAR-2026-12-14-000008. Reuses supporting proofs in Sniep5.
+- id: https://github.com/Wangzhonghan311/sniep5/tree/v3.0.0/reproduction/fixed-trace/formal
+  relationship: builds-on
+  note: Released proof tree. Registry packaging isolates the comparison statements from the proofs.
 status:
-  scope: >-
-    The mathematical criterion and both finite bounds concern arbitrary ordered
-    real five-tuples, including ties and trace-zero cases. The proof development
-    includes the three classical inputs, the reflection sign-invariance proof,
-    and the degree-144 projection quotient. The Sylvester valuation proof covers
-    the instance used for that quotient. The separate Python and JavaScript
-    tools are reproducibility software outside the Lean proof's scope.
+  scope: The equivalence and the two finite cardinality bounds over the reals. The implementation of the exact rational solver is outside the Lean statement.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: [propext, Classical.choice, Quot.sound]
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: manual
-      tool_setup: Human research direction, mathematical statement verification, and manuscript review.
-    - method: agent
-      tool_setup: AI assistance with proof search, Lean 4 formalization, and manuscript drafting.
-    - method: agent
-      framework: OpenAI Codex
-      tool_setup: AI assistance with registry packaging, the proof of one representative per cell, statement comparison, and kernel axiom audits.
-  notes: >-
-    Zhonghan Wang is the human author and maintainer. The Lean kernel checks
-    every theorem in the proof development. The development has zero unfinished
-    proofs and zero custom axioms. Challenge contains the six explicit
-    statement-only proof placeholders used by Comparator.
-
+  - method: manual
+    tool_setup: Human research direction, mathematical statement verification, and manuscript review.
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean formalization, verification, and registry packaging.
+  notes: The author conceived and directed the research, using OpenAI Codex (GPT-6.3 Astra) and Google Gemini models to assist with exploratory proof search, symbolic algebra, Lean 4 proof engineering, implementation of the exact rational solver, and English language editing, in order to accelerate algebraic verification and machine-checked formalization. All mathematical statements, proofs, formal artifacts, and the final manuscript were reviewed, verified, and approved by the author, who fully understands the arguments and assumes full responsibility for the content of this article.
 fidelity:
-  divergences: >-
-    The formal statement uses zero-based indices and represents spectra by
-    characteristic polynomials with multiplicity. The Perron tests and ordering
-    force the zero tuple when the largest eigenvalue is zero, so the separate
-    zero-matrix case in Theorem 1.1 is covered by the trace-zero branch.
-    The finite bounds hold over the reals. Lean does not certify the executable
-    rational root-isolation procedure described in the paper.
-
+  divergences: Spectra use zero-based indices and characteristic polynomial equality with multiplicities. The separate bounds quantify over parameters subject to the stated algebraic constraints. Four statement-only holes in Challenge are confined to the registry interface. Solution and its imports contain no proof holes.
 review:
   status: self-assessed
-  notes: >-
-    The published manuscript documents the author's scope and statement audit.
-    The submission snapshot adds Lean kernel, axiom-dependency, and
-    Challenge/Solution checks. Independent review of this snapshot is unrecorded.
-
+  notes: Author review and local kernel checks. This report does not claim independent registry verification of this version.
 alignment:
-  namespace: Sniep5.Palomar
+  namespace: Test5
   statements:
-    - source: "Wang (2026), Theorem 1.1, realizability"
-      lean: Sniep5.Palomar.sniep5_global_criterion
-      module: Solution
-      status: proved
-    - source: "Wang (2026), Theorem 1.1, realizability and finite bounds"
-      lean: Sniep5.Palomar.sniep5_global_criterion_with_finite_bounds
-      module: Solution
-      status: proved
-    - source: "Wang (2026), Theorem 1.1 and Section 8, sign partition and representative sampling"
-      lean: Sniep5.Palomar.reflection_cells_43
-      module: Solution
-      status: proved
-    - source: "McDonald–Neumann (2000), Lemma 4.1, and Loewy–McDonald (2004), Lemma 1 and Remark 1"
-      lean: Sniep5.Palomar.mcdonald_neumann_ineq_proved
-      module: Solution
-      status: proved
-    - source: "Spector (2011), Theorem 3"
-      lean: Sniep5.Palomar.spector_zero_trace_iff_proved
-      module: Solution
-      status: proved
-    - source: "Loewy–McDonald (2004), Theorem 4"
-      lean: Sniep5.Palomar.loewy_mcdonald_2004_thm4_proved
-      module: Solution
-      status: proved
-
+  - source: Wang (2026), v3.0.0, main theorem, criterion
+    lean: Test5.criterion_iff
+    module: Solution
+    status: proved
+  - source: Wang (2026), v3.0.0, main theorem, reflection candidate bound
+    lean: Test5.reflection16
+    module: Solution
+    status: proved
+  - source: Wang (2026), v3.0.0, main theorem, admissible pair bound
+    lean: Test5.pair45
+    module: Solution
+    status: proved
+  - source: Wang (2026), v3.0.0, main theorem, combined statement
+    lean: Test5.sniep5
+    module: Solution
+    status: proved
 acknowledgements: Lean 4 and Mathlib.

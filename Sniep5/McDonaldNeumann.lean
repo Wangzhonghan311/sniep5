@@ -13,7 +13,7 @@ open scoped BigOperators
 
 local notation "Mat" => Matrix (Fin 5) (Fin 5) ℝ
 
-private theorem antitone_of_ordered {lam : Spec5} (h : IsOrdered5 lam) : Antitone lam := by
+theorem antitone_of_ordered {lam : Spec5} (h : IsOrdered5 lam) : Antitone lam := by
   obtain ⟨h₁, h₂, h₃, h₄⟩ := h
   apply Fin.antitone_iff_succ_le.mpr
   intro i
@@ -23,7 +23,7 @@ private theorem antitone_of_ordered {lam : Spec5} (h : IsOrdered5 lam) : Antiton
   · exact h₃
   · exact h₄
 
-private theorem orthogonal_dot {Q : Mat} (hQ : Qᵀ * Q = 1) (x y : Spec5) :
+theorem orthogonal_dot {Q : Mat} (hQ : Qᵀ * Q = 1) (x y : Spec5) :
     (Q *ᵥ x) ⬝ᵥ (Q *ᵥ y) = x ⬝ᵥ y := by
   rw [← vecMul_transpose Q x, ← dotProduct_mulVec,
     mulVec_mulVec, hQ, one_mulVec]
@@ -54,7 +54,7 @@ private theorem le_rayleigh {M Q : Mat} {lam : Spec5} {t : ℝ}
   exact Finset.sum_le_sum fun i _ => by
     simpa only [pow_two] using mul_le_mul_of_nonneg_right (ht i) (sq_nonneg ((Q *ᵥ x) i))
 
-private theorem eigenvector_of_diagonalization {M Q : Mat} {lam : Spec5}
+theorem eigenvector_of_diagonalization {M Q : Mat} {lam : Spec5}
     (hQ : Qᵀ * Q = 1) (hM : M = Qᵀ * diagonal lam * Q) (k : Fin 5) :
     M *ᵥ (Qᵀ *ᵥ Pi.single k 1) = lam k • (Qᵀ *ᵥ Pi.single k 1) := by
   have hback : Q *ᵥ (Qᵀ *ᵥ Pi.single k 1) = Pi.single k 1 := by
@@ -82,7 +82,7 @@ private theorem rayleigh_lt_abs {M : Mat} (hpos : ∀ i j, 0 < M i j) (v : Spec5
 
 /-- A nonzero top eigenvector has no mixed signs and can be oriented
 to be strictly positive. -/
-private theorem positive_top_eigenvector {M Q : Mat} {lam : Spec5}
+theorem positive_top_eigenvector {M Q : Mat} {lam : Spec5}
     (hpos : ∀ i j, 0 < M i j) (hQ : Qᵀ * Q = 1)
     (hM : M = Qᵀ * diagonal lam * Q) (ho : Antitone lam) (v : Spec5) (hv : v ≠ 0)
     (heig : M *ᵥ v = lam 0 • v) : ∃ p : Spec5, (∀ i, 0 < p i) ∧ (p = v ∨ p = -v) := by

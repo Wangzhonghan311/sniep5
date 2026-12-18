@@ -217,7 +217,7 @@ theorem card_eigenvalues_lt_compression_le_of_diagonalization [DecidableEq m]
 
 end Rayleigh
 
-private theorem quadratic2_nonneg {A B D u v : ℝ} (hA : 0 < A)
+theorem quadratic2_nonneg {A B D u v : ℝ} (hA : 0 < A)
     (hdet : B ^ 2 ≤ A * D) : 0 ≤ A*u^2 + 2*B*u*v + D*v^2 := by
   apply nonneg_of_mul_nonneg_left _ hA
   calc
@@ -267,7 +267,7 @@ private theorem stdH_left_edge_sq {a b c d e f p r h : ℝ} {lam : Spec5}
   simp [stdH, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
   nlinarith only [hq, hp']
 
-private theorem stdH_edge_bounds {a b c d e f p r h : ℝ} {lam : Spec5}
+theorem stdH_edge_bounds {a b c d e f p r h : ℝ} {lam : Spec5}
     (hp : 0 < p) (hr : 0 < r) (hh : 0 ≤ h)
     (hs : HasSpectrum5 (stdH a b c d e f p r h) lam) (ho : IsOrdered5 lam)
     (ht : p+r+h < lam 2) :
@@ -278,7 +278,7 @@ private theorem stdH_edge_bounds {a b c d e f p r h : ℝ} {lam : Spec5}
   have hf := stdH_left_edge_sq hr hp hh (hrev.trans hs) ho (by linarith : r+p+h < lam 2)
   simpa only [add_comm r p] using hf
 
-private def hCertificate (q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ) : Mat :=
+def hCertificate (q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ) : Mat :=
   !![q₀,v₀,0,0,0; v₀,0,v₁,0,0; 0,v₁,k,v₂,0; 0,0,v₂,0,v₃; 0,0,0,v₃,q₄]
 
 private theorem certificate_shape {a b c d e f p r h : ℝ} {Y : Mat}
@@ -295,7 +295,7 @@ private theorem certificate_shape {a b c d e f p r h : ℝ} {Y : Mat}
     | exact zero _ _ (by first | exact ha.ne' | exact hb.ne' | exact hc.ne' | exact hd.ne'
                                | exact he.ne' | exact hf.ne' | exact hp.ne' | exact hr.ne')
 
-private structure HEquations (a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ) : Prop where
+structure HEquations (a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ) : Prop where
   e01 : a*v₁ = p*v₀
   e02 : a*(k-q₀)+b*v₂ = 0
   e03 : a*v₂+c*v₃-b*q₀-d*v₀ = 0
@@ -307,7 +307,7 @@ private structure HEquations (a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ 
   e24 : f*(q₄-k)-e*v₁ = 0
   e34 : r*v₃ = f*v₂
 
-private theorem hEquations_of_commute {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
+theorem hEquations_of_commute {a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ : ℝ}
     (hc : stdH a b c d e f p r h * hCertificate q₀ v₀ v₁ k v₂ v₃ q₄ =
       hCertificate q₀ v₀ v₁ k v₂ v₃ q₄ * stdH a b c d e f p r h) :
     HEquations a b c d e f p r h q₀ v₀ v₁ k v₂ v₃ q₄ := by
